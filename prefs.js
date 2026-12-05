@@ -29,7 +29,7 @@ const PREFS_KEYS = [
     'app-name-mapping', 'lyric-fade-enable', 'lyric-fade-duration', 'visualizer-bar-width', 'visualizer-height',
     'popup-visualizer-bars', 'popup-visualizer-bar-width', 'popup-visualizer-height', 'edge-margin', 'popup-vinyl-speed', 'sync-accent-color',
     'enable-custom-buttons', 'custom-button-1', 'custom-button-2', 'playback-history', 'has-seen-first-hint',
-    'show-hours-format', 'popup-show-album-title',
+    'show-hours-format', 'popup-show-album-title', 'popup-keep-dock-visible',
     'enable-blur-pill', 'enable-blur-popup', 'blur-blend-color', 'blur-sigma', 'light-mode',
     'bms-follow-pipeline',
 ];
@@ -853,6 +853,14 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
             icon: 'window-close-symbolic',
         });
         popupGroup.add(hideOnLeaveRow);
+
+        const { row: keepDockVisibleRow } = this._createSwitchRow(settings, {
+            key: 'popup-keep-dock-visible',
+            title: _('Keep Dock Visible When Open'),
+            subtitle: _('Prevent dock or taskbar autohide and intellihide while the pop-up is open'),
+            icon: 'view-pin-symbolic',
+        });
+        popupGroup.add(keepDockVisibleRow);
 
         const { row: popAlbumRow } = this._createSwitchRow(settings, {
             key: 'popup-show-album-title',

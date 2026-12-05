@@ -5,7 +5,7 @@ import Gio from 'gi://Gio';
 import GdkPixbuf from 'gi://GdkPixbuf';
 import St from 'gi://St';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
-import { formatTime, smartUnpack, disableDockAutohide, restoreDockAutohide, disableDashToDockAutohide, restoreDashToDockAutohide, getPlayerIcon } from './utils.js';
+import { formatTime, smartUnpack, disableDockAutohide, restoreDockAutohide, getPlayerIcon } from './utils.js';
 import {
     COPY_ICON_RESET_DELAY, COPY_ICON_FADE_IN_DURATION, COPY_ICON_FADE_OUT_DURATION,
     SUBPAGE_ANIM_IN_DURATION, SUBPAGE_ANIM_OUT_DURATION, SUBPAGE_BACK_BTN_WIDTH, SUBPAGE_HEADER_ICON_SIZE,
@@ -274,6 +274,13 @@ export const ExpandedPlayer = GObject.registerClass(
                 },
                 'changed::border-radius', () => {
                     if (this._blurController) this._blurController.updateRadius();
+                },
+                'changed::popup-keep-dock-visible', () => {
+                    if (this.visible && !this._isHiding) this._acquireAutohideInhibit();
+                    else this._releaseAutohideInhibit();
+                },
+                'changed::target-container', () => {
+                    if (this.visible && !this._isHiding) this._acquireAutohideInhibit();
                 },
                 this
             );
@@ -2464,8 +2471,29 @@ export const ExpandedPlayer = GObject.registerClass(
             });
         }
 
+        _acquireAutohideInhibit() {
+            if (!this._settings || !this._settings.get_boolean('popup-keep-dock-visible')) {
+                this._releaseAutohideInhibit();
+                return;
+            }
+            const mode = this._settings.get_int('target-container') === 0 ? 'dock' : 'panel';
+            if (this._autohideInhibitMode === mode)
+                return;
+            this._releaseAutohideInhibit();
+            disableDockAutohide(mode);
+            this._autohideInhibitMode = mode;
+        }
+
+        _releaseAutohideInhibit() {
+            if (!this._autohideInhibitMode)
+                return;
+            const mode = this._autohideInhibitMode;
+            this._autohideInhibitMode = null;
+            restoreDockAutohide(mode);
+        }
+
         showFor(player, artUrl) {
-            disableDockAutohide();
+            this._acquireAutohideInhibit();
             this.setPlayer(player);
             this._isOpening = true;
             this._isHiding = false;
@@ -2644,7 +2672,7 @@ export const ExpandedPlayer = GObject.registerClass(
                 this._resizeDebounceId = null;
             }
 
-            restoreDockAutohide();
+            this._releaseAutohideInhibit();
             this._stopTimer();
             this._stopVinyl();
             if (this._visualizer) {
@@ -2751,6 +2779,7 @@ export const ExpandedPlayer = GObject.registerClass(
 
         _cleanup() {
             this._isSpinning = false;
+            this._releaseAutohideInhibit();
             this._clearSubpageAsync();
             if (this._currentSubPage) {
                 this._currentSubPage.remove_all_transitions();

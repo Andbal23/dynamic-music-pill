@@ -233,16 +233,20 @@ export function restoreDashToDockAutohide() {
     }
 }
 
-let stbDisableRequests = 0;
-let _stbAutohideDisabled = false;
+let stbDockDisableRequests = 0;
+let stbPanelDisableRequests = 0;
+let _stbDockAutohideDisabled = false;
+let _stbPanelAutohideDisabled = false;
 
-function _patchSimpleTaskbarAutoHide(autoHideCtrl) {
+function _patchSimpleTaskbarAutoHide(autoHideCtrl, isDock) {
     if (!autoHideCtrl) return;
+    autoHideCtrl._dmpIsDock = isDock;
     if (!autoHideCtrl._dmpOrigIsBlockedCallback && autoHideCtrl._isBlockedCallback) {
         const origCb = autoHideCtrl._isBlockedCallback.bind(autoHideCtrl);
         autoHideCtrl._dmpOrigIsBlockedCallback = origCb;
         autoHideCtrl._isBlockedCallback = function() {
-            if (_stbAutohideDisabled) return true;
+            if (autoHideCtrl._dmpIsDock ? _stbDockAutohideDisabled : _stbPanelAutohideDisabled)
+                return true;
             return origCb();
         };
     }
@@ -252,16 +256,18 @@ function _patchSimpleTaskbarAutoHide(autoHideCtrl) {
         autoHideCtrl.show(true);
 }
 
-function _patchSimpleTaskbarController(panelCtrl) {
+function _patchSimpleTaskbarController(panelCtrl, isDock) {
     if (!panelCtrl) return;
+    panelCtrl._dmpIsDock = isDock;
     if (!panelCtrl._origInteractionIsBlocked && panelCtrl._interactionIsBlocked) {
         panelCtrl._origInteractionIsBlocked = panelCtrl._interactionIsBlocked.bind(panelCtrl);
         panelCtrl._interactionIsBlocked = function(includePreviews) {
-            if (_stbAutohideDisabled) return true;
+            if (panelCtrl._dmpIsDock ? _stbDockAutohideDisabled : _stbPanelAutohideDisabled)
+                return true;
             return panelCtrl._origInteractionIsBlocked(includePreviews);
         };
     }
-    _patchSimpleTaskbarAutoHide(panelCtrl._autoHideController);
+    _patchSimpleTaskbarAutoHide(panelCtrl._autoHideController, isDock);
 }
 
 function _getSimpleTaskbarInstance() {
@@ -270,67 +276,89 @@ function _getSimpleTaskbarInstance() {
     return ext.stateObj || ext;
 }
 
-function _applySimpleTaskbarDisable() {
+function _applySimpleTaskbarDisable(mode) {
     let inst = _getSimpleTaskbarInstance();
     if (!inst) return;
 
     if (inst._panelInteractionIsBlocked && !inst._origPanelInteractionIsBlocked) {
         inst._origPanelInteractionIsBlocked = inst._panelInteractionIsBlocked.bind(inst);
         inst._panelInteractionIsBlocked = function(includePreviews) {
-            if (_stbAutohideDisabled) return true;
+            if (_stbPanelAutohideDisabled) return true;
             return inst._origPanelInteractionIsBlocked(includePreviews);
         };
     }
-    let panelCtrl = inst._panelController;
-    _patchSimpleTaskbarAutoHide(panelCtrl ? panelCtrl._autoHideController : null);
-
-    let dockPanelMgr = inst._dockPanelManager;
-    if (dockPanelMgr && dockPanelMgr._panels) {
-        for (const p of dockPanelMgr._panels) {
-            _patchSimpleTaskbarController(p);
+    if (mode === 'panel') {
+        let panelCtrl = inst._panelController;
+        _patchSimpleTaskbarAutoHide(panelCtrl ? panelCtrl._autoHideController : null, false);
+        let secPanelMgr = inst._secondaryPanelManager;
+        if (secPanelMgr && secPanelMgr._panels) {
+            for (const p of secPanelMgr._panels)
+                _patchSimpleTaskbarController(p, false);
         }
-    }
-    let secPanelMgr = inst._secondaryPanelManager;
-    if (secPanelMgr && secPanelMgr._panels) {
-        for (const p of secPanelMgr._panels) {
-            _patchSimpleTaskbarController(p);
+    } else {
+        let dockPanelMgr = inst._dockPanelManager;
+        if (dockPanelMgr && dockPanelMgr._panels) {
+            for (const p of dockPanelMgr._panels)
+                _patchSimpleTaskbarController(p, true);
+        } else {
+            let panelCtrl = inst._panelController;
+            _patchSimpleTaskbarAutoHide(panelCtrl ? panelCtrl._autoHideController : null, true);
         }
     }
 }
 
-export function disableSimpleTaskbarAutohide() {
-    stbDisableRequests++;
-    _stbAutohideDisabled = true;
-    _applySimpleTaskbarDisable();
+export function disableSimpleTaskbarAutohide(mode = 'dock') {
+    if (mode === 'panel') {
+        stbPanelDisableRequests++;
+        _stbPanelAutohideDisabled = true;
+    } else {
+        stbDockDisableRequests++;
+        _stbDockAutohideDisabled = true;
+    }
+    _applySimpleTaskbarDisable(mode);
 }
 
-export function restoreSimpleTaskbarAutohide() {
-    if (stbDisableRequests > 0) {
-        stbDisableRequests--;
-        if (stbDisableRequests === 0) {
-            _stbAutohideDisabled = false;
+export function restoreSimpleTaskbarAutohide(mode = 'dock') {
+    const restoreCtrl = (ah) => {
+        if (!ah) return;
+        if (ah.setMenuOpen)
+            ah.setMenuOpen(false);
+        if (ah._scheduleHide)
+            ah._scheduleHide();
+    };
+
+    if (mode === 'panel') {
+        if (stbPanelDisableRequests <= 0) return;
+        stbPanelDisableRequests--;
+        if (stbPanelDisableRequests === 0) {
+            _stbPanelAutohideDisabled = false;
             let inst = _getSimpleTaskbarInstance();
             if (inst) {
-                const restoreCtrl = (ah) => {
-                    if (!ah) return;
-                    if (ah.setMenuOpen)
-                        ah.setMenuOpen(false);
-                    if (ah._scheduleHide)
-                        ah._scheduleHide();
-                };
                 let panelCtrl = inst._panelController;
                 restoreCtrl(panelCtrl ? panelCtrl._autoHideController : null);
-                let dockPanelMgr = inst._dockPanelManager;
-                if (dockPanelMgr && dockPanelMgr._panels) {
-                    for (const p of dockPanelMgr._panels) {
-                        restoreCtrl(p ? p._autoHideController : null);
-                    }
-                }
                 let secPanelMgr = inst._secondaryPanelManager;
                 if (secPanelMgr && secPanelMgr._panels) {
-                    for (const p of secPanelMgr._panels) {
+                    for (const p of secPanelMgr._panels)
                         restoreCtrl(p ? p._autoHideController : null);
-                    }
+                }
+            }
+        }
+        return;
+    }
+
+    if (stbDockDisableRequests > 0) {
+        stbDockDisableRequests--;
+        if (stbDockDisableRequests === 0) {
+            _stbDockAutohideDisabled = false;
+            let inst = _getSimpleTaskbarInstance();
+            if (inst) {
+                let dockPanelMgr = inst._dockPanelManager;
+                if (dockPanelMgr && dockPanelMgr._panels) {
+                    for (const p of dockPanelMgr._panels)
+                        restoreCtrl(p ? p._autoHideController : null);
+                } else {
+                    let panelCtrl = inst._panelController;
+                    restoreCtrl(panelCtrl ? panelCtrl._autoHideController : null);
                 }
             }
         }
@@ -395,15 +423,23 @@ export function restoreDhruvaAutohide() {
     }
 }
 
-export function disableDockAutohide() {
+export function disableDockAutohide(mode = 'dock') {
+    if (mode === 'panel') {
+        disableSimpleTaskbarAutohide('panel');
+        return;
+    }
     disableDashToDockAutohide();
-    disableSimpleTaskbarAutohide();
+    disableSimpleTaskbarAutohide('dock');
     disableDhruvaAutohide();
 }
 
-export function restoreDockAutohide() {
+export function restoreDockAutohide(mode = 'dock') {
+    if (mode === 'panel') {
+        restoreSimpleTaskbarAutohide('panel');
+        return;
+    }
     restoreDashToDockAutohide();
-    restoreSimpleTaskbarAutohide();
+    restoreSimpleTaskbarAutohide('dock');
     restoreDhruvaAutohide();
 }
 

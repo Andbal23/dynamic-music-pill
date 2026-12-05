@@ -505,5 +505,10 @@
       <summary>Show Album Title in Pop-up</summary>
       <description>Display album name next to the artist in the popup (Artist • Album).</description>
     </key>
+    <key name="popup-keep-dock-visible" type="b">
+      <default>true</default>
+      <summary>Keep dock visible while pop-up is open</summary>
+      <description>Prevent dock or taskbar autohide and intellihide while the pop-up menu or player selector is open.</description>
+    </key>
   </schema>
 </schemalist>

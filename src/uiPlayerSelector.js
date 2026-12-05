@@ -110,6 +110,13 @@ export const PlayerSelectorMenu = GObject.registerClass(
                 'changed::bms-follow-pipeline', () => {
                     if (this._blurController) this._blurController._refreshEffect();
                 },
+                'changed::popup-keep-dock-visible', () => {
+                    if (this.visible && !this._isHiding) this._acquireAutohideInhibit();
+                    else this._releaseAutohideInhibit();
+                },
+                'changed::target-container', () => {
+                    if (this.visible && !this._isHiding) this._acquireAutohideInhibit();
+                },
                 this
             );
 
@@ -157,6 +164,7 @@ export const PlayerSelectorMenu = GObject.registerClass(
         }
 
         _cleanup() {
+            this._releaseAutohideInhibit();
             if (this._leaveHideTimeoutId) {
                 GLib.Source.remove(this._leaveHideTimeoutId);
                 this._leaveHideTimeoutId = null;
@@ -387,8 +395,29 @@ export const PlayerSelectorMenu = GObject.registerClass(
             }
         }
 
+        _acquireAutohideInhibit() {
+            if (!this._settings || !this._settings.get_boolean('popup-keep-dock-visible')) {
+                this._releaseAutohideInhibit();
+                return;
+            }
+            const mode = this._settings.get_int('target-container') === 0 ? 'dock' : 'panel';
+            if (this._autohideInhibitMode === mode)
+                return;
+            this._releaseAutohideInhibit();
+            disableDockAutohide(mode);
+            this._autohideInhibitMode = mode;
+        }
+
+        _releaseAutohideInhibit() {
+            if (!this._autohideInhibitMode)
+                return;
+            const mode = this._autohideInhibitMode;
+            this._autohideInhibitMode = null;
+            restoreDockAutohide(mode);
+        }
+
         showMenu() {
-            disableDockAutohide();
+            this._acquireAutohideInhibit();
             this.populate();
             this.visible = true;
             this.opacity = 0;
@@ -468,7 +497,7 @@ export const PlayerSelectorMenu = GObject.registerClass(
 
         hide() {
             if (this._isHiding) return;
-            restoreDockAutohide();
+            this._releaseAutohideInhibit();
 
             if (this._leaveHideTimeoutId) {
                 GLib.Source.remove(this._leaveHideTimeoutId);

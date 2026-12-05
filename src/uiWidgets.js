@@ -7,6 +7,8 @@ import { TextFadeEffect } from './uiEffects.js';
 
 const PixelSnappedBox = St.BoxLayout;
 
+const isRTLText = text => Pango.find_base_dir(text || '', -1) === Pango.Direction.RTL;
+
 export const CrossfadeArt = GObject.registerClass(
     class CrossfadeArt extends St.Widget {
         _init(params = {}) {
@@ -121,6 +123,9 @@ export const ScrollLabel = GObject.registerClass(
             this._settings = settings;
             this._isPopup = isPopup;
             this._text = "";
+            this._rtl = false;
+            this._rtlPreScrollAnchor = false;
+            this._rtlNeedsStageInit = false;
             this._gameMode = false;
             this._playerPaused = false;
             this._paused = false;
@@ -130,7 +135,9 @@ export const ScrollLabel = GObject.registerClass(
             this._forceScroll = false;
             this._pendingScrollStop = false;
             this._lastAllocatedWidth = 0;
+            this.set_text_direction(Clutter.TextDirection.LTR);
             this._container = new PixelSnappedBox({ x_expand: true, y_expand: true, x_align: Clutter.ActorAlign.CENTER, y_align: Clutter.ActorAlign.CENTER });
+            this._container.set_text_direction(Clutter.TextDirection.LTR);
             this._container.layout_manager.orientation = Clutter.Orientation.HORIZONTAL;
             this.add_child(this._container);
 
@@ -160,9 +167,30 @@ export const ScrollLabel = GObject.registerClass(
             }, this);
 
             this.connectObject('notify::allocation', () => {
+                let allocW = 0;
                 if (this.has_allocation()) {
-                    let allocW = this.get_allocation_box().get_width();
+                    allocW = this.get_allocation_box().get_width();
                     if (allocW > 1) this._lastAllocatedWidth = allocW;
+                }
+                if (this._rtlNeedsStageInit && allocW > 1 && this._label1 && this._label1.get_stage()) {
+                    this._rtlNeedsStageInit = false;
+                    let natW = this.getNaturalTextWidth();
+                    let overflows = natW > allocW + 2;
+                    let scrollOn = this._settings ? this._settings.get_boolean('scroll-text') : false;
+                    let canScroll = !this._hoverOnly || this._hovered || this._forceScroll || this._lyricTime > 0;
+                    if (overflows && (scrollOn || this._lyricTime > 0) && canScroll) {
+                        this._container.x_align = Clutter.ActorAlign.START;
+                        this._label1.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
+                        this._label1.x_expand = false;
+                        this._label1.x_align = Clutter.ActorAlign.START;
+                        this._rtlPreScrollAnchor = true;
+                        this._container.translation_x = -Math.max(0, natW - allocW);
+                        if (this._lyricTime <= 0) this._setFadeOutEffect(true, false, false);
+                    } else {
+                        this._applyStaticAlignment(overflows);
+                    }
+                } else if (this._rtlPreScrollAnchor && !this._isScrolling && allocW > 1) {
+                    this._container.translation_x = -Math.max(0, this.getNaturalTextWidth() - allocW);
                 }
                 if (this._ignoreResizeUntil && Date.now() < this._ignoreResizeUntil) return;
                 if (this._resizeTimer) { GLib.Source.remove(this._resizeTimer); this._resizeTimer = null; }
@@ -268,9 +296,20 @@ export const ScrollLabel = GObject.registerClass(
                     let overflows = (boxWidth > 1) && (textWidth > boxWidth + 2);
 
                     this._stopAnimation(true);
+                    this._label2.hide();
+                    this._separator.hide();
                     this._container.x_align = overflows ? Clutter.ActorAlign.START : Clutter.ActorAlign.CENTER;
                     if (overflows) {
-                        this._setFadeOutEffect(false, true, true);
+                        this._label1.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
+                        this._label1.x_expand = false;
+                        this._label1.x_align = Clutter.ActorAlign.START;
+                        if (this._rtl) {
+                            this._rtlPreScrollAnchor = true;
+                            this._container.translation_x = -Math.max(0, textWidth - boxWidth);
+                        }
+                        this._setFadeOutEffect(this._rtl, !this._rtl, true);
+                    } else {
+                        this._applyStaticAlignment(false);
                     }
                 }
             } else {
@@ -329,8 +368,10 @@ export const ScrollLabel = GObject.registerClass(
         }
 
         _applyStaticAlignment(overflows) {
+            this._rtlPreScrollAnchor = false;
             const align = overflows ? Clutter.ActorAlign.START : Clutter.ActorAlign.CENTER;
             this._container.x_align = align;
+            this._container.translation_x = 0;
             this._label1.clutter_text.ellipsize = Pango.EllipsizeMode.END;
             this._label1.x_expand = true;
             this._label1.x_align = align;
@@ -366,11 +407,7 @@ export const ScrollLabel = GObject.registerClass(
                     this._container.x_align = Clutter.ActorAlign.START;
                     if (this._lyricTime > 0) this._startLyricScroll(textWidth);
                     else if (!this._hoverOnly || this._hovered || this._forceScroll) this._startInfiniteScroll(textWidth);
-                    else {
-                        this._label1.clutter_text.ellipsize = Pango.EllipsizeMode.END;
-                        this._label1.x_expand = true;
-                        this._label1.x_align = Clutter.ActorAlign.START;
-                    }
+                    else this._applyStaticAlignment(overflows);
                 } else if (!needsScroll && isScrolling) {
                     this._stopAnimation(true);
                     this._label2.hide();
@@ -398,8 +435,13 @@ export const ScrollLabel = GObject.registerClass(
         setText(text, force = false, lyricTime = 0) {
             if (!force && this._text === text) return;
             this._text = text || "";
+            this._rtl = isRTLText(this._text);
             this._lyricTime = lyricTime;
             this._pendingScrollStop = false;
+
+            const textDir = this._rtl ? Clutter.TextDirection.RTL : Clutter.TextDirection.LTR;
+            this._label1.set_text_direction(textDir);
+            this._label2.set_text_direction(textDir);
 
             this._stopAnimation(true);
             this._lyricFinished = false;
@@ -419,15 +461,25 @@ export const ScrollLabel = GObject.registerClass(
             let measureWidth = (isDynamic && lyricTime <= 0) ? Math.max(boxWidth, maxAvailableWidth) : boxWidth;
             let overflows = (measureWidth > 1) ? (textWidth > measureWidth + 2) : (textWidth > maxAvailableWidth);
             let scrollSetting = this._settings ? this._settings.get_boolean('scroll-text') : false;
-            let willScroll = overflows && (scrollSetting || lyricTime > 0);
+            let canScrollNow = !this._hoverOnly || this._hovered || this._forceScroll || lyricTime > 0;
+            let willScroll = overflows && (scrollSetting || lyricTime > 0) && canScrollNow;
+            this._rtlNeedsStageInit = Boolean(this._rtl && this._text.length > 0 && (textWidth <= 0 || boxWidth <= 1));
 
             if (willScroll) {
                 this._container.x_align = Clutter.ActorAlign.START;
                 this._label1.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
                 this._label1.x_expand = false;
                 this._label1.x_align = Clutter.ActorAlign.START;
+                if (this._rtl) {
+                    this._rtlPreScrollAnchor = true;
+                    if (boxWidth > 1) {
+                        this._container.translation_x = -Math.max(0, textWidth - boxWidth);
+                    }
+                } else {
+                    this._rtlPreScrollAnchor = false;
+                }
                 if (lyricTime <= 0) {
-                    this._setFadeOutEffect(false, true, false);
+                    this._setFadeOutEffect(this._rtl, !this._rtl, false);
                 } else {
                     this._clearFadeOutEffect();
                 }
@@ -522,9 +574,7 @@ export const ScrollLabel = GObject.registerClass(
                 } else if (!this._hoverOnly || this._hovered || this._forceScroll) {
                     this._startInfiniteScroll(textWidth);
                 } else {
-                    this._label1.clutter_text.ellipsize = Pango.EllipsizeMode.END;
-                    this._label1.x_expand = true;
-                    this._label1.x_align = Clutter.ActorAlign.START;
+                    this._applyStaticAlignment(overflows);
                 }
             } else {
                 this._stopAnimation(true);
@@ -534,6 +584,7 @@ export const ScrollLabel = GObject.registerClass(
 
         _startInfiniteScroll(textWidth) {
             this._stopAnimation(true);
+            this._rtlPreScrollAnchor = false;
             this._isScrolling = true;
             this._label2.show();
             this._separator.show();
@@ -544,11 +595,19 @@ export const ScrollLabel = GObject.registerClass(
             this._label2.x_expand = false;
             const distance = textWidth + 30;
             const duration = (distance / 30) * 1000;
+            const rtl = this._rtl;
+            const getStartOffset = () => {
+                if (!rtl) return 0;
+                let bw = this.has_allocation() ? this.get_allocation_box().get_width() : (this._lastAllocatedWidth || 0);
+                return -Math.max(0, 2 * textWidth + 30 - bw);
+            };
+            this._container.translation_x = getStartOffset();
 
             const loop = () => {
                 if (this._gameMode || !this.get_parent()) return;
 
-                this._setFadeOutEffect(false, true, true);
+                this._container.translation_x = getStartOffset();
+                this._setFadeOutEffect(rtl, !rtl, true);
 
                 if (this._scrollTimer) GLib.Source.remove(this._scrollTimer);
                 this._scrollTimer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 2000, () => {
@@ -569,9 +628,12 @@ export const ScrollLabel = GObject.registerClass(
                         return GLib.SOURCE_REMOVE;
                     }
 
+                    const startX = getStartOffset();
+                    const targetX = rtl ? (startX + distance) : -distance;
+                    this._container.translation_x = startX;
                     this._setFadeOutEffect(true, true, true);
 
-                    this._animateTranslationX(-distance, duration, (isFinished) => {
+                    this._animateTranslationX(targetX, duration, (isFinished) => {
                         const wasPendingStop = this._pendingScrollStop;
                         if (!isFinished || this._gameMode || this._paused || wasPendingStop) {
                             this._isScrolling = false;
@@ -590,7 +652,7 @@ export const ScrollLabel = GObject.registerClass(
                             return;
                         }
 
-                        this._container.translation_x = 0;
+                        this._container.translation_x = getStartOffset();
                         loop();
                     });
                     return GLib.SOURCE_REMOVE;
@@ -601,6 +663,7 @@ export const ScrollLabel = GObject.registerClass(
 
         _startLyricScroll(textWidth) {
             this._stopAnimation(true);
+            this._rtlPreScrollAnchor = false;
             this._clearFadeOutEffect();
             this._isScrolling = true;
             this._label2.hide();
@@ -610,16 +673,27 @@ export const ScrollLabel = GObject.registerClass(
             this._label1.x_align = Clutter.ActorAlign.START;
 
             let boxWidth = this.get_allocation_box().get_width();
-            const distance = Math.max(0, textWidth - boxWidth + 6);
+            const rtl = this._rtl;
+            const rawOverflow = Math.max(0, textWidth - boxWidth);
+            const distance = rtl ? rawOverflow : Math.max(0, textWidth - boxWidth + 6);
+            const startX = rtl ? -rawOverflow : 0;
+            const targetX = rtl ? 0 : -distance;
+            this._container.translation_x = startX;
 
-            if (distance <= 5) return;
+            if (distance <= 5) {
+                this._isScrolling = false;
+                return;
+            }
 
             const totalDurationMs = this._lyricTime * 1000;
             const pauseTime = Math.min(350, Math.max(150, totalDurationMs * 0.10));
             const tailTime = Math.min(1200, Math.max(600, totalDurationMs * 0.25));
             const scrollDuration = Math.max(300, totalDurationMs - pauseTime - tailTime);
 
-            if (scrollDuration <= 0) return;
+            if (scrollDuration <= 0) {
+                this._isScrolling = false;
+                return;
+            }
 
             if (this._scrollTimer) GLib.Source.remove(this._scrollTimer);
 
@@ -627,7 +701,7 @@ export const ScrollLabel = GObject.registerClass(
                 this._scrollTimer = null;
                 if (this._gameMode || !this.get_parent()) return GLib.SOURCE_REMOVE;
 
-                this._animateTranslationX(-distance, scrollDuration, (isFinished) => {
+                this._animateTranslationX(targetX, scrollDuration, (isFinished) => {
                     this._isScrolling = false;
                     if (isFinished) {
                         this._lyricFinished = true;
