@@ -683,10 +683,10 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
 
         const monitorsRow = this._createIntComboRow(settings, {
             key: 'dock-monitors',
-            title: _('Multi-Monitor Docks'),
-            subtitle: _('Which docks show the pill when the dock is on all monitors'),
+            title: _('Multiple Monitors'),
+            subtitle: _('Which monitors show the pill (dock or top bar)'),
             icon: 'video-display-symbolic',
-            labels: [_('Main Dock Only'), _('All Docks'), _('Secondary Docks Only')],
+            labels: [_('Main Monitor Only'), _('All Monitors'), _('Secondary Monitors Only')],
         });
         posGroup.add(monitorsRow);
 
@@ -821,7 +821,6 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
 
         const updateGroupVisibility = () => {
             const isDock = settings.get_int('target-container') === 0;
-            monitorsRow.set_visible(isDock);
             dockDimGroup.set_visible(isDock);
             panelDimGroup.set_visible(!isDock);
         };
