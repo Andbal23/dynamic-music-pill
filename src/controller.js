@@ -15,6 +15,7 @@ import { LyricsClient } from './LyricsClient.js';
 import { Extension, gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 import { SharedVisualizerEngine } from './visualizerEngine.js';
 import { getDockContainer, getSecondaryDockContainers } from './dockIntegration.js';
+import { getPanelContainers, pruneOwnBars } from './panelIntegration.js';
 import { checkBlurRequirements } from './blurHelper.js';
 
 
@@ -189,6 +190,7 @@ export class MusicController {
 
         Main.extensionManager.connectObject('extension-state-changed', (_mgr, ext) => {
             if (!ext) return;
+            if (this._settings.get_int('target-container') > 0) this._queueInject();
             if (ext.uuid === 'dash-to-dock@micxgx.gmail.com' || ext.uuid === 'ubuntu-dock@ubuntu.com') {
                 resetDTDModule();
                 if (ext.state === 1) {
@@ -258,16 +260,15 @@ export class MusicController {
         this._watchdog = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 5, () => {
             this._monitorGameMode();
             let target = this._settings ? this._settings.get_int('target-container') : 0;
-            let expectedContainer = null;
-            if (target === 0) {
-                let docks = this._dockContainers();
-                expectedContainer = docks[0] || null;
-            } else if (target === 1) expectedContainer = Main.panel._leftBox;
-            else if (target === 2) expectedContainer = Main.panel._centerBox;
-            else if (target === 3) expectedContainer = Main.panel._rightBox;
+            let containers = this._containers(target);
+            let expectedContainer = containers[0] || null;
 
             let parent = this._pill ? this._pill.get_parent() : null;
             if (!this._pill || !parent || (expectedContainer && parent !== expectedContainer)) {
+                this._inject();
+            } else if (target > 0 && (this._mirrorPills.size !== containers.length - 1 ||
+                containers.slice(1).some(c => !this._mirrorPills.has(c)))) {
+                // A panel appeared or disappeared on another monitor
                 this._inject();
             } else if (this._settings.get_boolean('always-show-pill') && !this._pill._gameModeActive && (!this._pill._isActiveState || this._pill.opacity === 0)) {
                 this._updateUI();
@@ -459,6 +460,7 @@ export class MusicController {
             this._pill.destroy();
             this._pill = null;
         }
+        pruneOwnBars();
         for (let name of this._proxies.keys()) {
             this._removeProxy(name);
         }
@@ -943,16 +945,11 @@ export class MusicController {
         if (!this._pill) return;
 
         let target = this._settings ? this._settings.get_int('target-container') : 0;
-        let container = null;
-        let docks = target === 0 ? this._dockContainers() : [];
-
-        if (target === 0) {
-            container = docks[0];
-        } else if (target === 1) container = Main.panel._leftBox;
-        else if (target === 2) container = Main.panel._centerBox;
-        else if (target === 3) container = Main.panel._rightBox;
+        let containers = this._containers(target);
+        let container = containers[0];
 
         if (!container) {
+            pruneOwnBars();
             if (target === 0 && this._settings) {
                 if (!this._dockRetryCount) this._dockRetryCount = 0;
                 if (this._dockRetryCount < 10) {
@@ -1014,8 +1011,15 @@ export class MusicController {
             this._pill._updateDimensions();
         }
 
-        this._syncMirrorPills(docks.slice(1));
+        this._syncMirrorPills(containers.slice(1));
+        pruneOwnBars(containers);
         this._updateUI();
+    }
+
+    _containers(target) {
+        if (target === 0) return this._dockContainers();
+        let mode = this._settings ? this._settings.get_int('dock-monitors') : 0;
+        return getPanelContainers(target, mode).filter(Boolean);
     }
 
     _dockContainers() {
@@ -1924,12 +1928,7 @@ export class MusicController {
             }
 
             let target = this._settings ? this._settings.get_int('target-container') : 0;
-            let container = null;
-            if (target === 0) {
-                container = this._dockContainers()[0];
-            } else if (target === 1) container = Main.panel._leftBox;
-            else if (target === 2) container = Main.panel._centerBox;
-            else if (target === 3) container = Main.panel._rightBox;
+            let container = this._containers(target)[0];
 
             if (container) {
                 let moved = this._ensurePosition(container);
