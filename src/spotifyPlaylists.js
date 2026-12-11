@@ -218,7 +218,8 @@ export class SpotifyPlaylistMenu {
     _startLogin() {
         if (!this._config.client_id) this._config = this._loadConfig(); // may have been set in Settings
         if (!this._config.client_id) {
-            Main.notify('Add to playlist', "Spotify isn't set up yet. Add your Client ID in Settings → Pop-up Menu → Spotify.");
+            Main.notify('Add to playlist', "Spotify isn't set up yet. Follow \"How to connect Spotify\" in Settings → Pop-up Menu → Spotify.");
+            try { this._controller?.openSettings(); } catch (e) { /* settings window unavailable */ }
             return;
         }
         this._stopServer();

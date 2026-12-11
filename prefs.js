@@ -1177,9 +1177,36 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
             GLib.file_set_contents_full(configFile, JSON.stringify(cfg, null, 2), GLib.FileSetContentsFlags.CONSISTENT, 0o600);
         };
 
+        // Step-by-step setup, since each user needs their own Spotify app.
+        const help = new Adw.ExpanderRow({
+            title: _('How to connect Spotify'),
+            subtitle: _('One-time setup, about 2 minutes'),
+        });
+        const steps = [
+            _('1. Open the Spotify Developer Dashboard (button on the right) and log in.'),
+            _('2. Click "Create app". Any name and description is fine.'),
+            _('3. Redirect URI: http://127.0.0.1:8898/callback (click "Add").'),
+            _('4. Under "Which API/SDKs are you planning to use?" tick "Web API", accept the terms and save.'),
+            _('5. Copy the "Client ID" from the app page and paste it in the box below, then press ✓.'),
+            _('6. Turn on a Spotify button above, open the pop-up player, press it and choose "Connect Spotify…". Log in in the browser.'),
+            _('Note: Spotify requires the account that creates the app to have Premium.'),
+        ];
+        for (const step of steps) {
+            const r = new Adw.ActionRow({ title: this._escapeMarkup(step) });
+            r.title_lines = 0;
+            help.add_row(r);
+        }
+        const dashBtn = new Gtk.Button({ label: _('Open Dashboard'), valign: Gtk.Align.CENTER });
+        dashBtn.connect('clicked', () => {
+            try { Gio.AppInfo.launch_default_for_uri('https://developer.spotify.com/dashboard', null); } catch (e) { console.error(e); }
+        });
+        help.add_suffix(dashBtn);
+        group.add(help);
+        this._spotifyHelpRow = help;
+
         // Each user brings their own Spotify app (developer.spotify.com/dashboard).
         const clientRow = new Adw.EntryRow({
-            title: _('Spotify Client ID (redirect URI: http://127.0.0.1:8898/callback)'),
+            title: _('Spotify Client ID'),
             show_apply_button: true,
             text: readConfig().client_id || '',
         });
