@@ -4,6 +4,7 @@ import GLib from 'gi://GLib';
 import Gio from 'gi://Gio';
 import GdkPixbuf from 'gi://GdkPixbuf';
 import St from 'gi://St';
+import Pango from 'gi://Pango';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import { formatTime, smartUnpack, disableDockAutohide, restoreDockAutohide, disableDashToDockAutohide, restoreDashToDockAutohide, getPlayerIcon } from './utils.js';
 import {
@@ -468,6 +469,11 @@ export const ExpandedPlayer = GObject.registerClass(
             this._infoBox.add_child(this._titleLabel);
             this._infoBox.add_child(this._artistLabel);
 
+            // Spotify: which of your playlists this song is in (only when a Spotify button is enabled).
+            this._inPlaylistsLabel = new St.Label({ text: '', visible: false, style: 'font-size: 8pt; margin-top: 2px;' });
+            this._inPlaylistsLabel.clutter_text.ellipsize = Pango.EllipsizeMode.END;
+            this._infoBox.add_child(this._inPlaylistsLabel);
+
             topRow.add_child(this._infoBox);
             topRow.add_child(this._visBin);
 
@@ -681,9 +687,10 @@ export const ExpandedPlayer = GObject.registerClass(
                     this.updateContent(title, artist, artUrl, this._lastStatus);
                 }
             }, this);
-            this._settings.connectObject('changed::enable-custom-buttons', () => this._updateCustomButtons(), this);
-            this._settings.connectObject('changed::custom-button-1', () => this._updateCustomButtons(), this);
-            this._settings.connectObject('changed::custom-button-2', () => this._updateCustomButtons(), this);
+            this._settings.connectObject('changed::enable-custom-buttons', () => { this._updateCustomButtons(); this._updateInPlaylists(true); }, this);
+            this._settings.connectObject('changed::custom-button-1', () => { this._updateCustomButtons(); this._updateInPlaylists(true); }, this);
+            this._settings.connectObject('changed::custom-button-2', () => { this._updateCustomButtons(); this._updateInPlaylists(true); }, this);
+            this._settings.connectObject('changed::show-in-playlists', () => this._updateInPlaylists(true), this);
             this._settings.connectObject('changed::light-mode', () => {
                 let c = (this._pill && this._pill._displayedColor) ? this._pill._displayedColor : null;
                 this.updateStyle(c ? c.r : undefined, c ? c.g : undefined, c ? c.b : undefined);
@@ -1179,6 +1186,7 @@ export const ExpandedPlayer = GObject.registerClass(
 
             if (this._titleLabel) this._titleLabel.setLabelStyle(`color: ${textColor};`);
             if (this._artistLabel) this._artistLabel.setLabelStyle(`color: ${textAlpha};`);
+            if (this._inPlaylistsLabel) this._inPlaylistsLabel.set_style(`color: ${textAlpha}; font-size: 8pt; margin-top: 2px;`);
             if (this._currentTimeLabel) this._currentTimeLabel.set_style(`color: ${textColor}; font-weight: bold;`);
             if (this._totalTimeLabel) this._totalTimeLabel.set_style(`color: ${textAlpha}; font-weight: bold;`);
 
@@ -1340,6 +1348,7 @@ export const ExpandedPlayer = GObject.registerClass(
                 this._artistLabel.setText(displayArtist, false);
             }
             this._setCoverArt(artUrl);
+            this._updateInPlaylists();
 
             if (this.visible && !this._isOpening && (isLiveTrackChange || hasRealTextChange)) {
                 this.animateResize(false);
@@ -1355,6 +1364,8 @@ export const ExpandedPlayer = GObject.registerClass(
             'sleep_timer': { icon: 'alarm-symbolic' },
             'playback_speed': { icon: 'power-profile-performance-symbolic' },
             'history': { icon: 'document-open-recent-symbolic' },
+            'add_to_playlist': { icon: 'list-add-symbolic' },
+            'play_playlist': { icon: 'view-list-bullet-symbolic' },
         };
 
 
@@ -1843,8 +1854,249 @@ export const ExpandedPlayer = GObject.registerClass(
                 case 'sleep_timer': this._showSleepTimerPopup(); break;
                 case 'playback_speed': this._showSpeedPopup(); break;
                 case 'history': this._showHistoryPopup(); break;
+                case 'add_to_playlist': this._showPlaylistPage(); break;
+                case 'play_playlist': this._showPlayPlaylistPage(); break;
             }
         }
+        // True when the user put a Spotify playlist button in one of the custom-button slots.
+        _spotifyButtonsEnabled() {
+            if (!this._settings.get_boolean('enable-custom-buttons')) return false;
+            return ['custom-button-1', 'custom-button-2'].some(k =>
+                ['add_to_playlist', 'play_playlist'].includes(this._settings.get_string(k)));
+        }
+
+        // Show "In: Playlist A · Playlist B" under the artist. force=true re-checks the same song.
+        _updateInPlaylists(force = false) {
+            const pm = this._controller?._playlistMenu;
+            const label = this._inPlaylistsLabel;
+            if (!pm || !label) return;
+            if (!this._settings.get_boolean('show-in-playlists') || !this._spotifyButtonsEnabled()) {
+                this._inPlaylistsKey = null;
+                if (label.visible) {
+                    label.visible = false;
+                    if (this.visible && !this._isOpening) this.animateResize(false);
+                }
+                return;
+            }
+            const track = pm.currentTrack();
+            const key = track?.uri || '';
+            if (!force && key === this._inPlaylistsKey) return;
+            this._inPlaylistsKey = key;
+            if (!key) { label.visible = false; return; }
+            pm.playlistsContaining(track).then(names => {
+                if (this._inPlaylistsKey !== key || !this._inPlaylistsLabel) return;
+                const wasVisible = label.visible;
+                label.text = names.length ? `${_('In')}: ${names.join(' · ')}` : '';
+                label.visible = names.length > 0;
+                if (label.visible !== wasVisible && this.visible && !this._isOpening) this.animateResize(false);
+            }).catch(() => {
+                if (this._inPlaylistsKey === key && this._inPlaylistsLabel) label.visible = false;
+            });
+        }
+
+        // Shared row for the playlist pages: icon, label (+ optional sublabel), state icon on the right.
+        _makeListRow(contentBox, page, tc, ta, label, icon, onClick, sublabel = null, insertAt = -1) {
+            const inner = new St.BoxLayout({ style: 'spacing: 10px;', x_expand: true });
+            inner.add_child(new St.Icon({ icon_name: icon, icon_size: 16, style: `color:${tc};`, y_align: Clutter.ActorAlign.CENTER }));
+            const lb = new St.Label({ text: label, x_expand: true, y_align: Clutter.ActorAlign.CENTER, style: `color:${tc};font-weight:600;font-size:9.5pt;` });
+            lb.clutter_text.ellipsize = Pango.EllipsizeMode.END;
+            if (sublabel) {
+                const col = new St.BoxLayout({ orientation: Clutter.Orientation.VERTICAL, x_expand: true, y_align: Clutter.ActorAlign.CENTER });
+                col.add_child(lb);
+                const sl = new St.Label({ text: sublabel, style: `color:${ta};font-size:8pt;` });
+                sl.clutter_text.ellipsize = Pango.EllipsizeMode.END;
+                col.add_child(sl);
+                inner.add_child(col);
+            } else {
+                inner.add_child(lb);
+            }
+            const stateIcon = new St.Icon({ icon_name: 'list-add-symbolic', icon_size: 14, style: `color:${ta};`, opacity: 150, y_align: Clutter.ActorAlign.CENTER });
+            inner.add_child(stateIcon);
+            const btn = new St.Button({
+                child: inner, x_expand: true, reactive: true, can_focus: false,
+                style_class: 'subpage-action-btn',
+                style: 'background-color: rgba(128,128,128,0.12); border-radius:10px; padding:8px 10px;',
+            });
+            _addBtnPressAnim(btn);
+            const fire = () => onClick(stateIcon, btn);
+            btn.connectObject('button-press-event', () => Clutter.EVENT_STOP, page);
+            btn.connectObject('button-release-event', (a, e) => {
+                if (e.get_button() === 8) return Clutter.EVENT_PROPAGATE;
+                fire();
+                return Clutter.EVENT_STOP;
+            }, page);
+            btn.connectObject('touch-event', (a, e) => {
+                if (e.type() === Clutter.EventType.TOUCH_END) { fire(); return Clutter.EVENT_STOP; }
+                return Clutter.EVENT_PROPAGATE;
+            }, page);
+            btn._stateIcon = stateIcon;
+            btn._label = lb;
+            if (insertAt >= 0) contentBox.insert_child_at_index(btn, insertAt);
+            else contentBox.add_child(btn);
+            return btn;
+        }
+
+        // Spotify: pick a playlist to play.
+        _showPlayPlaylistPage() {
+            const pm = this._controller._playlistMenu;
+            if (!pm) return;
+            this._pushPage(_('Play a Playlist'), 'view-list-bullet-symbolic', (contentBox, tc, ta, page) => {
+                contentBox.set_style('spacing: 4px;');
+                const makeRow = (...args) => this._makeListRow(contentBox, page, tc, ta, ...args);
+                const status = new St.Label({ text: '', style: `color:${ta};font-size:8.5pt;`, x_align: Clutter.ActorAlign.CENTER });
+                status.clutter_text.ellipsize = Pango.EllipsizeMode.END;
+                contentBox.add_child(status);
+
+                if (pm.state !== 'ok') {
+                    makeRow(pm.state === 'no_client' ? _('Set up Spotify…') : _('Connect Spotify…'), 'system-users-symbolic', () => {
+                        pm.startLogin();
+                        status.text = _('Finish logging in in your browser, then open this again');
+                    });
+                    return;
+                }
+
+                const play = (p) => (stateIcon, btn) => {
+                    if (btn._busy) return;
+                    btn._busy = true;
+                    stateIcon.icon_name = 'content-loading-symbolic';
+                    pm.playPlaylist(p).then(() => {
+                        if (this._currentSubPage !== page) return;
+                        stateIcon.icon_name = 'media-playback-start-symbolic';
+                        stateIcon.opacity = 255;
+                        status.text = `${_('Playing')} ${p.name}`;
+                        if (this._subpageActionTimeoutId) GLib.Source.remove(this._subpageActionTimeoutId);
+                        this._subpageActionTimeoutId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 600, () => {
+                            this._subpageActionTimeoutId = null;
+                            if (this._currentSubPage === page) this._popPage();
+                            return GLib.SOURCE_REMOVE;
+                        });
+                    }).catch(e => {
+                        if (this._currentSubPage !== page) return;
+                        btn._busy = false;
+                        stateIcon.icon_name = 'dialog-warning-symbolic';
+                        status.text = e.message;
+                    });
+                };
+
+                const loading = new St.Label({ text: _('Loading playlists…'), style: `color:${ta};font-size:9pt;padding:6px;` });
+                contentBox.add_child(loading);
+                pm.getAllPlaylists().then(playlists => {
+                    if (this._currentSubPage !== page) return;
+                    loading.destroy();
+                    if (playlists.length === 0)
+                        contentBox.add_child(new St.Label({ text: _('No playlists yet'), style: `color:${ta};padding:6px;` }));
+                    for (const p of playlists) {
+                        const count = p.items?.total ?? p.tracks?.total;
+                        const sub = count !== undefined ? `${count} ${count === 1 ? _('song') : _('songs')}` : null;
+                        const row = makeRow(p.name || _('Untitled'), 'view-list-symbolic', play(p), sub);
+                        row._stateIcon.icon_name = 'media-playback-start-symbolic';
+                    }
+                }).catch(e => {
+                    if (this._currentSubPage !== page) return;
+                    loading.text = e.message === 'NOT_LOGGED_IN' ? _('Login expired — reopen to reconnect') : e.message;
+                    if (e.message === 'NOT_LOGGED_IN') pm.startLogin();
+                });
+            });
+        }
+
+        // Spotify: inline "Add to playlist" page backed by src/spotifyPlaylists.js
+        _showPlaylistPage() {
+            const pm = this._controller._playlistMenu;
+            if (!pm) return;
+            this._pushPage(_('Add to Playlist'), 'list-add-symbolic', (contentBox, tc, ta, page) => {
+                contentBox.set_style('spacing: 4px;');
+                const track = pm.currentTrack();
+
+                const status = new St.Label({
+                    text: track ? `${track.title}${track.artist ? ` — ${track.artist}` : ''}` : _('Nothing playing'),
+                    style: `color:${ta};font-size:8.5pt;margin-bottom:4px;`,
+                    x_align: Clutter.ActorAlign.CENTER,
+                });
+                status.clutter_text.ellipsize = Pango.EllipsizeMode.END;
+                contentBox.add_child(status);
+                if (!track) return;
+
+                const makeRow = (...args) => this._makeListRow(contentBox, page, tc, ta, ...args);
+
+                if (pm.state !== 'ok') {
+                    makeRow(pm.state === 'no_client' ? _('Set up Spotify…') : _('Connect Spotify…'), 'system-users-symbolic', () => {
+                        pm.startLogin();
+                        status.text = _('Finish logging in in your browser, then open this again');
+                    });
+                    return;
+                }
+
+                const addTo = (target) => (stateIcon, btn) => {
+                    if (btn._busy) return;
+                    btn._busy = true;
+                    stateIcon.icon_name = 'content-loading-symbolic';
+                    pm.addTrack(target, track).then(msg => {
+                        if (this._currentSubPage !== page) return;
+                        stateIcon.icon_name = 'object-select-symbolic';
+                        stateIcon.opacity = 255;
+                        status.text = msg;
+                        this._updateInPlaylists(true);
+                        if (this._subpageActionTimeoutId) GLib.Source.remove(this._subpageActionTimeoutId);
+                        this._subpageActionTimeoutId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 800, () => {
+                            this._subpageActionTimeoutId = null;
+                            if (this._currentSubPage === page) this._popPage();
+                            return GLib.SOURCE_REMOVE;
+                        });
+                    }).catch(e => {
+                        if (this._currentSubPage !== page) return;
+                        btn._busy = false;
+                        stateIcon.icon_name = 'dialog-warning-symbolic';
+                        status.text = e.message;
+                    });
+                };
+
+                const likedRow = makeRow(_('Liked Songs'), 'emblem-favorite-symbolic', addTo('liked'));
+                const loading = new St.Label({ text: _('Loading playlists…'), style: `color:${ta};font-size:9pt;padding:6px;` });
+                contentBox.add_child(loading);
+                pm.getPlaylists().then(playlists => {
+                    if (this._currentSubPage !== page) return;
+                    loading.destroy();
+                    if (playlists.length === 0)
+                        contentBox.add_child(new St.Label({ text: _('No playlists you can edit'), style: `color:${ta};padding:6px;` }));
+                    const rows = new Map();
+                    for (const p of playlists)
+                        rows.set(p.id, makeRow(p.name || _('Untitled'), 'view-list-symbolic', addTo(p)));
+
+                    const finding = new St.Label({ text: _('Finding the best playlist…'), style: `color:${ta};font-size:8pt;padding:2px 6px;` });
+                    contentBox.insert_child_above(finding, likedRow);
+                    return pm.suggest(track, playlists).then(({ suggestions, alreadyIn, liked }) => {
+                        if (this._currentSubPage !== page) return;
+                        finding.destroy();
+                        if (liked) {
+                            likedRow._busy = true;
+                            likedRow.opacity = 140;
+                            likedRow._stateIcon.icon_name = 'object-select-symbolic';
+                            likedRow._label.text += `  ·  ${_('already liked')}`;
+                        }
+                        for (const id of alreadyIn) {
+                            const row = rows.get(id);
+                            if (!row) continue;
+                            row._busy = true;
+                            row.opacity = 140;
+                            row._stateIcon.icon_name = 'object-select-symbolic';
+                            row._label.text += `  ·  ${_('already added')}`;
+                        }
+                        // Suggested rows go right under Liked Songs, best first.
+                        let at = contentBox.get_children().indexOf(likedRow) + 1;
+                        for (const sg of suggestions)
+                            makeRow(sg.playlist.name, 'starred-symbolic', addTo(sg.playlist), `${_('Suggested')} · ${sg.reason}`, at++);
+                    }).catch(e => {
+                        if (finding.get_parent()) finding.text = '';
+                        console.debug(`[Dynamic Music Pill] suggestions failed: ${e.message}`);
+                    });
+                }).catch(e => {
+                    if (this._currentSubPage !== page) return;
+                    loading.text = e.message === 'NOT_LOGGED_IN' ? _('Login expired — reopen to reconnect') : e.message;
+                    if (e.message === 'NOT_LOGGED_IN') pm.startLogin();
+                });
+            });
+        }
+
         _showVolumePopup() {
             this._pushPage(_('Volume'), 'audio-volume-high-symbolic', (contentBox, tc, ta, subpage) => {
                 let mixer = getMixerControl();
