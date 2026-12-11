@@ -28,7 +28,7 @@ const PREFS_KEYS = [
     'local-lyrics-folder', 'lyrics-cache-revision',
     'app-name-mapping', 'lyric-fade-enable', 'lyric-fade-duration', 'visualizer-bar-width', 'visualizer-height',
     'popup-visualizer-bars', 'popup-visualizer-bar-width', 'popup-visualizer-height', 'edge-margin', 'popup-vinyl-speed', 'sync-accent-color',
-    'enable-custom-buttons', 'custom-button-1', 'custom-button-2', 'playback-history', 'has-seen-first-hint',
+    'enable-custom-buttons', 'custom-button-1', 'custom-button-2', 'show-in-playlists', 'enable-playlist-suggestions', 'playback-history', 'has-seen-first-hint',
     'show-hours-format', 'popup-show-album-title',
     'enable-blur-pill', 'enable-blur-popup', 'blur-blend-color', 'blur-sigma', 'light-mode',
     'bms-follow-pipeline',
@@ -1073,8 +1073,10 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
             _('Sleep Timer'),
             _('Playback Speed'),
             _('Track History'),
+            _('Add to Playlist (Spotify)'),
+            _('Play a Playlist (Spotify)'),
         ];
-        const actionValues = ['none', 'volume', 'seek_step', 'output_switch', 'sleep_timer', 'playback_speed', 'history'];
+        const actionValues = ['none', 'volume', 'seek_step', 'output_switch', 'sleep_timer', 'playback_speed', 'history', 'add_to_playlist', 'play_playlist'];
 
         customBtnsExpander.add_row(this._createStringComboRow(settings, {
             key: 'custom-button-1',
@@ -1096,7 +1098,134 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
 
         customBtnGroup.add(customBtnsExpander);
         popupPage.add(customBtnGroup);
+        popupPage.add(this._buildSpotifyGroup(settings));
         window.add(popupPage);
+    }
+
+    // Optional Spotify playlist features: on/off switches, Client ID and account.
+    _buildSpotifyGroup(settings) {
+        const group = new Adw.PreferencesGroup({
+            title: _('Spotify'),
+            description: _('Playlist features in the pop-up player'),
+        });
+
+        // A switch that puts an action into one of the two custom-button slots (or removes it).
+        const slotSwitch = (action, title, subtitle, preferredSlot) => {
+            const row = new Adw.ActionRow({ title: this._escapeMarkup(title), subtitle: this._escapeMarkup(subtitle) });
+            const toggle = new Gtk.Switch({ valign: Gtk.Align.CENTER });
+            const slots = ['custom-button-1', 'custom-button-2'];
+            const isOn = () => settings.get_boolean('enable-custom-buttons') && slots.some(k => settings.get_string(k) === action);
+            let syncing = false;
+            const sync = () => {
+                syncing = true;
+                toggle.active = isOn();
+                syncing = false;
+            };
+            toggle.connect('notify::active', () => {
+                if (syncing) return;
+                if (toggle.active) {
+                    if (!slots.some(k => settings.get_string(k) === action)) {
+                        const free = slots.find(k => settings.get_string(k) === 'none');
+                        settings.set_string(free || preferredSlot, action);
+                    }
+                    settings.set_boolean('enable-custom-buttons', true);
+                } else {
+                    for (const k of slots) {
+                        if (settings.get_string(k) === action) settings.set_string(k, 'none');
+                    }
+                }
+            });
+            for (const k of ['enable-custom-buttons', ...slots])
+                settings.connect(`changed::${k}`, sync);
+            sync();
+            row.add_suffix(toggle);
+            row.activatable_widget = toggle;
+            group.add(row);
+            return { row, toggle };
+        };
+
+        this._spotifySwitches = {
+            add: slotSwitch('add_to_playlist', _('Add to Playlist button (+)'), _('Adds the current song to Liked Songs or a playlist'), 'custom-button-2'),
+            play: slotSwitch('play_playlist', _('Play a Playlist button'), _('Pick a playlist and start it in Spotify'), 'custom-button-1'),
+        };
+
+        const { row: inRow } = this._createSwitchRow(settings, {
+            key: 'show-in-playlists',
+            title: _('Show playlists under the artist'),
+            subtitle: _('"In: Liked Songs · My Playlist" in the pop-up'),
+        });
+        group.add(inRow);
+
+        const { row: suggestRow } = this._createSwitchRow(settings, {
+            key: 'enable-playlist-suggestions',
+            title: _('Playlist suggestions'),
+            subtitle: _('★ best-matching playlists at the top of the Add to Playlist page'),
+        });
+        group.add(suggestRow);
+
+        // Account status + disconnect
+        const configFile = GLib.build_filenamev([GLib.get_user_config_dir(), 'dynamic-music-pill', 'spotify.json']);
+        const readConfig = () => {
+            try {
+                const [ok, bytes] = GLib.file_get_contents(configFile);
+                if (ok) return JSON.parse(new TextDecoder().decode(bytes));
+            } catch (e) { /* missing */ }
+            return {};
+        };
+        const writeConfig = (cfg) => {
+            GLib.mkdir_with_parents(GLib.path_get_dirname(configFile), 0o700);
+            GLib.file_set_contents_full(configFile, JSON.stringify(cfg, null, 2), GLib.FileSetContentsFlags.CONSISTENT, 0o600);
+        };
+
+        // Each user brings their own Spotify app (developer.spotify.com/dashboard).
+        const clientRow = new Adw.EntryRow({
+            title: _('Spotify Client ID (redirect URI: http://127.0.0.1:8898/callback)'),
+            show_apply_button: true,
+            text: readConfig().client_id || '',
+        });
+        clientRow.connect('apply', () => {
+            const id = clientRow.text.trim();
+            const cfg = readConfig();
+            if ((cfg.client_id || '') === id) return;
+            if (id) cfg.client_id = id;
+            else delete cfg.client_id;
+            // A different app means the old login is no longer valid.
+            delete cfg.access_token;
+            delete cfg.refresh_token;
+            delete cfg.expires_at;
+            delete cfg.scope;
+            try { writeConfig(cfg); } catch (e) { console.error(e); }
+            settings.set_int('spotify-disconnect-request', settings.get_int('spotify-disconnect-request') + 1);
+            refreshAccount();
+        });
+        group.add(clientRow);
+        this._spotifyClientRow = clientRow;
+
+        const accountRow = new Adw.ActionRow({ title: _('Spotify account') });
+        const disconnectBtn = new Gtk.Button({ label: _('Disconnect'), valign: Gtk.Align.CENTER, css_classes: ['destructive-action'] });
+        const refreshAccount = () => {
+            const cfg = readConfig();
+            const connected = !!cfg.refresh_token;
+            accountRow.subtitle = !cfg.client_id ? _('Not set up') : connected ? _('Connected') : _('Not connected — use Connect Spotify… in the pop-up');
+            disconnectBtn.sensitive = connected;
+        };
+        disconnectBtn.connect('clicked', () => {
+            // Tell the running extension to log out (it rewrites the file); also clear the file directly
+            // in case the extension is turned off.
+            settings.set_int('spotify-disconnect-request', settings.get_int('spotify-disconnect-request') + 1);
+            const cfg = readConfig();
+            delete cfg.access_token;
+            delete cfg.refresh_token;
+            delete cfg.expires_at;
+            try { writeConfig(cfg); } catch (e) { /* nothing to clear */ }
+            refreshAccount();
+        });
+        accountRow.add_suffix(disconnectBtn);
+        refreshAccount();
+        group.add(accountRow);
+        this._spotifyAccount = { row: accountRow, button: disconnectBtn, refresh: refreshAccount };
+
+        return group;
     }
 
     // =========================================================================
@@ -1124,6 +1253,7 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
             _('Select Player'),
             _('Open Settings'),
             _('Close Player App'),
+            _('Add to Playlist (Spotify)'),
         ];
         const mouseActionValues = [
             'none',
@@ -1135,6 +1265,7 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
             'open_player_menu',
             'open_settings',
             'close_app',
+            'add_to_playlist',
         ];
 
         actionGroup.add(this._createStringComboRow(settings, {

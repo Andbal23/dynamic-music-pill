@@ -12,6 +12,7 @@ import { smartUnpack, initDTDModule, resetDTDModule, getDockManager, getPlayerIc
 import { getMixerControl } from 'resource:///org/gnome/shell/ui/status/volume.js';
 import { MusicPill, ExpandedPlayer, PlayerSelectorMenu } from './ui.js';
 import { LyricsClient } from './LyricsClient.js';
+import { SpotifyPlaylistMenu } from './spotifyPlaylists.js';
 import { Extension, gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 import { SharedVisualizerEngine } from './visualizerEngine.js';
 import { getDockContainer, getSecondaryDockContainers } from './dockIntegration.js';
@@ -88,6 +89,7 @@ export class MusicController {
         GLib.mkdir_with_parents(this._ownArtCacheDir, 0o755);
         this._soupSession = new Soup.Session();
         this._downloadingArts = new Set();
+        this._playlistMenu = new SpotifyPlaylistMenu(this);
 
         this._NodeInfo = Gio.DBusNodeInfo.new_for_xml(MPRIS_IFACE);
         this._PlayerInterfaceInfo = this._NodeInfo.interfaces.find(i => i.name === 'org.mpris.MediaPlayer2.Player');
@@ -448,6 +450,10 @@ export class MusicController {
 
         this.closeMenu();
         this.closePlayerMenu();
+        if (this._playlistMenu) {
+            this._playlistMenu.destroy();
+            this._playlistMenu = null;
+        }
         for (const pill of this._mirrorPills.values()) {
             pill.disconnectObject(this);
             pill.destroy();
@@ -485,6 +491,7 @@ export class MusicController {
         else if (action === 'open_player_menu') this.togglePlayerMenu();
         else if (action === 'open_settings') this.openSettings();
         else if (action === 'close_app') this.closeApp();
+        else if (action === 'add_to_playlist') this._playlistMenu?.open(this._activePill || this._pill);
     }
 
     openSettings() {
