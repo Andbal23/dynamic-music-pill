@@ -195,6 +195,21 @@ The Real-Time visualizer mode (`visualizer-style = 3`) uses the `cava` CLI packa
 
 ---
 
+### Spotify Playlist Buttons (Optional)
+
+Two optional custom buttons for the pop-up player: **Add to Playlist (+)** (Liked Songs or any of your playlists, with suggestions) and **Play a Playlist**. They are off by default and nothing runs until you turn one on.
+
+Spotify needs a free developer app (one-time setup, ~2 minutes; the account that creates it must have Premium):
+
+1. Go to the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard) and log in.
+2. Click **Create app**. Any name and description is fine.
+3. Add the Redirect URI `http://127.0.0.1:8898/callback`.
+4. Tick **Web API**, accept the terms and save.
+5. Copy the **Client ID** and paste it in **Settings → Pop-up Menu → Spotify → Spotify Client ID**, then press ✓.
+6. Turn on a Spotify button in the same section, open the pop-up player, press the button and choose **Connect Spotify…**. Log in in your browser.
+
+Your login is stored only on your computer (`~/.config/dynamic-music-pill/spotify.json`). Use **Disconnect** in the same settings section to log out.
+
 ## Configuration (Preferences)
 
 The Libadwaita preferences window is organized into **7 searchable tabs**:

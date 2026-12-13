@@ -510,5 +510,18 @@
       <summary>Keep dock visible while pop-up is open</summary>
       <description>Prevent dock or taskbar autohide and intellihide while the pop-up menu or player selector is open.</description>
     </key>
+    <!-- Optional Spotify playlist features -->
+    <key name="show-in-playlists" type="b">
+      <default>true</default>
+      <summary>Show which of your playlists the song is in, under the artist</summary>
+    </key>
+    <key name="enable-playlist-suggestions" type="b">
+      <default>true</default>
+      <summary>Suggest playlists on the Add to Playlist page</summary>
+    </key>
+    <key name="spotify-disconnect-request" type="i">
+      <default>0</default>
+      <summary>Bumped by the settings window to ask the extension to log out of Spotify</summary>
+    </key>
   </schema>
 </schemalist>
