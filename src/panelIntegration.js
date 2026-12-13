@@ -57,6 +57,9 @@ function _destroyOwnBar(index) {
 }
 
 function _getOwnBar(index, target) {
+    const monitor = Main.layoutManager.monitors[index];
+    if (!monitor) return null;
+
     let entry = _ownBars.get(index);
     if (!entry) {
         const bar = new St.Widget({
@@ -71,7 +74,6 @@ function _getOwnBar(index, target) {
         _ownBars.set(index, entry);
     }
 
-    const monitor = Main.layoutManager.monitors[index];
     entry.bar.set_position(monitor.x, monitor.y);
     entry.bar.set_size(monitor.width, Main.panel.height);
     entry.box.x_align = ALIGN[target];

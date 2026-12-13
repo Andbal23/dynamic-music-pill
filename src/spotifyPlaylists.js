@@ -57,6 +57,8 @@ export class SpotifyPlaylistMenu {
         this._menuManager = null;
         this._server = null;
         this._authTimeoutId = null;
+        this._deferStopTimeoutId = null;
+        this._closeMenuIdleId = null;
         this._ranker = new PlaylistRanker((method, path) => this._api(method, path));
         this._settings = controller._settings;
         // The settings window's "Disconnect" button bumps this key.
@@ -131,6 +133,8 @@ export class SpotifyPlaylistMenu {
     // ---------- HTTP ----------
 
     async _send(msg) {
+        if (!this._session)
+            throw new Error('Extension disabled');
         const bytes = await this._session.send_and_read_async(msg, GLib.PRIORITY_DEFAULT, null);
         const data = bytes.get_data();
         const text = data && data.length ? new TextDecoder().decode(data) : '';
@@ -282,7 +286,12 @@ export class SpotifyPlaylistMenu {
 
     _deferStopServer() {
         // Let the response flush before shutting the server down.
-        GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 2, () => {
+        if (this._deferStopTimeoutId) {
+            GLib.Source.remove(this._deferStopTimeoutId);
+            this._deferStopTimeoutId = null;
+        }
+        this._deferStopTimeoutId = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 2, () => {
+            this._deferStopTimeoutId = null;
             this._stopServer();
             return GLib.SOURCE_REMOVE;
         });
@@ -292,6 +301,10 @@ export class SpotifyPlaylistMenu {
         if (this._authTimeoutId) {
             GLib.Source.remove(this._authTimeoutId);
             this._authTimeoutId = null;
+        }
+        if (this._deferStopTimeoutId) {
+            GLib.Source.remove(this._deferStopTimeoutId);
+            this._deferStopTimeoutId = null;
         }
         if (this._server) {
             try { Soup.Server.prototype.disconnect.call(this._server); } catch (e) { /* ignore */ }
@@ -428,6 +441,10 @@ export class SpotifyPlaylistMenu {
     // ---------- "Add to playlist" mouse-action menu ----------
 
     _closeMenu() {
+        if (this._closeMenuIdleId) {
+            GLib.Source.remove(this._closeMenuIdleId);
+            this._closeMenuIdleId = null;
+        }
         if (this._menu) {
             const menu = this._menu;
             this._menu = null;
@@ -495,10 +512,17 @@ export class SpotifyPlaylistMenu {
         this._menuManager.addMenu(menu);
         this._menu = menu;
         menu.connect('open-state-changed', (m, isOpen) => {
-            if (!isOpen) GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
-                if (this._menu === m) this._closeMenu();
-                return GLib.SOURCE_REMOVE;
-            });
+            if (!isOpen) {
+                if (this._closeMenuIdleId) {
+                    GLib.Source.remove(this._closeMenuIdleId);
+                    this._closeMenuIdleId = null;
+                }
+                this._closeMenuIdleId = GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
+                    this._closeMenuIdleId = null;
+                    if (this._menu === m) this._closeMenu();
+                    return GLib.SOURCE_REMOVE;
+                });
+            }
         });
 
         const track = this._currentTrack();
