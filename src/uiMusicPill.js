@@ -1011,7 +1011,9 @@ export const MusicPill = GObject.registerClass(
                 }
             }
             this._isSidePanel = isSidePanel;
-            if (this.width !== -1) {
+            // A fixed width set before: reading this.width instead measures the whole pill, an error while its dock
+            // is not in the stage yet (login, unlock).
+            if (this.natural_width_set || this.min_width_set) {
                 this.set_width(-1);
             }
 
@@ -1671,7 +1673,9 @@ export const MusicPill = GObject.registerClass(
                         let finalWidth = this._targetWidth;
                         let finalHeight = this._targetHeight;
 
-                        if (this.width !== -1) {
+                        // A fixed width set before: reading this.width instead measures the whole pill, an error while its dock
+                        // is not in the stage yet (login, unlock).
+                        if (this.natural_width_set || this.min_width_set) {
                             this.set_width(-1);
                         }
                         if (this._isSidePanel) {
@@ -1874,7 +1878,9 @@ export const MusicPill = GObject.registerClass(
                 let finalWidth = this._targetWidth;
                 let finalHeight = this._targetHeight;
 
-                if (this.width !== -1) {
+                // A fixed width set before: reading this.width instead measures the whole pill, an error while its dock
+                // is not in the stage yet (login, unlock).
+                if (this.natural_width_set || this.min_width_set) {
                     this.set_width(-1);
                 }
 
