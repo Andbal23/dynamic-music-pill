@@ -36,9 +36,21 @@ const PREFS_KEYS = [
 
 const CHANGELOG_ENTRIES = [
     {
+        version: '1.8',
+        subtitle: 'Multi-Monitor Top Bar, Optional Spotify Playlist Buttons & RTL/Dock Fixes',
+        expanded: true,
+        notes: 'New Features:\n' +
+            '• Multi-Monitor Top Bar Support (#218): Top bar targets (Left / Center / Right) now support Main, All, or Secondary monitors, reusing panels from Dash to Panel / Multi Monitor Bar or creating a minimal top bar when none exists.\n' +
+            '• Optional Spotify Playlist Buttons (#220): Added opt-in "Add to Playlist (+)" (with smart playlist suggestions, Liked Songs, and "In:" indicator) and "Play a Playlist" custom pop-up buttons plus a mouse action via Spotify Web API (OAuth PKCE).\n' +
+            '• Keep Dock Visible Toggle (#213): Added "Keep Dock Visible When Open" setting in Pop-up Appearance and prevented top-bar pills from forcing Dash-to-Dock intellihide open.\n\n' +
+            'Bug Fixes:\n' +
+            '• Fixed Arabic / RTL lyrics and titles clipping at the wrong end and scrolling backwards (#216).\n' +
+            '• Fixed Clutter stage measurement log errors at login, unlock, and dock rebuild when resetting pill width (#217).',
+    },
+    {
         version: '1.7.4',
         subtitle: 'Dynamic Pill Width Smoothness & Centered Alignment Fix',
-        expanded: true,
+        expanded: false,
         notes: 'Improvements & Bug Fixes:\n' +
             '• Fixed title and artist labels shifting off-center when using centered alignment with dynamic pill width.\n' +
             '• Improved dynamic pill width resize smoothness and prevented backdrop/dock size transitions from jumping ahead of the pill during rapid track changes.',
