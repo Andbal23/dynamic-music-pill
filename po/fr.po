@@ -4,8 +4,8 @@ msgstr ""
 "Project-Id-Version: Dynamic Music Pill\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-13 16:30+0100\n"
-"PO-Revision-Date: 2026-12-17 17:51+0000\n"
-"Last-Translator: Arka Khorchidian <arkakhorchidianbrand@gmail.com>\n"
+"PO-Revision-Date: 2026-12-22 09:51+0000\n"
+"Last-Translator: Ocin4ever <85343782+Ocin4ever@users.noreply.github.com>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/dynamic-music-"
 "pill/settings/fr/>\n"
 "Language: fr\n"
@@ -132,10 +132,8 @@ msgid "Panel: Right Box"
 msgstr "Top Bar : Droite"
 
 #: prefs.js:698
-#, fuzzy
-#| msgid "Multi-Monitor Docks"
 msgid "Multiple Monitors"
-msgstr "Docks multi-écrans"
+msgstr "Multi-écrans"
 
 #: prefs.js:699
 #, fuzzy
@@ -145,22 +143,16 @@ msgstr ""
 "Quels docks affichent la pilule lorsque le dock est sur tous les écrans"
 
 #: prefs.js:701
-#, fuzzy
-#| msgid "Main Dock Only"
 msgid "Main Monitor Only"
-msgstr "Dock principal uniquement"
+msgstr "Écran principal uniquement"
 
 #: prefs.js:701
-#, fuzzy
-#| msgid "All Controls"
 msgid "All Monitors"
-msgstr "Toutes les commandes"
+msgstr "Toutes les écrans"
 
 #: prefs.js:701
-#, fuzzy
-#| msgid "Secondary Docks Only"
 msgid "Secondary Monitors Only"
-msgstr "Docks secondaires uniquement"
+msgstr "Écrans secondaires uniquement"
 
 #: prefs.js:707
 msgid "Dynamic Width"
@@ -648,10 +640,8 @@ msgid "Disconnect"
 msgstr "Déconnecter"
 
 #: prefs.js:1255
-#, fuzzy
-#| msgid "Not supported"
 msgid "Not set up"
-msgstr "Non pris en charge"
+msgstr "Non configuré"
 
 #: prefs.js:1255
 msgid "Connected"
@@ -949,16 +939,12 @@ msgid "Local Lyrics Folder"
 msgstr "Dossier de paroles local"
 
 #: prefs.js:1556 prefs.js:1573 prefs.js:1588 prefs.js:1592
-#, fuzzy
-#| msgid "No image selected"
 msgid "No folder selected"
-msgstr "Aucune image sélectionnée"
+msgstr "Aucun dossier sélectionné"
 
 #: prefs.js:1566
-#, fuzzy
-#| msgid "Select Media Player"
 msgid "Select Lyrics Folder"
-msgstr "Sélectionnez un Lecteur Multimédia"
+msgstr "Sélectionnez un dossier pour les paroles"
 
 #: prefs.js:1611
 msgid "Target Song"
@@ -971,10 +957,8 @@ msgstr ""
 "personnalisés"
 
 #: prefs.js:1617
-#, fuzzy
-#| msgid "Track History"
 msgid "Track Title"
-msgstr "Historique des morceaux"
+msgstr "Titre du morceau"
 
 #: prefs.js:1620
 msgid "Artist Name"
@@ -989,10 +973,8 @@ msgid "Custom / Detect from File"
 msgstr "Personnalisé / Détecter depuis le fichier"
 
 #: prefs.js:1687
-#, fuzzy
-#| msgid "Import Settings"
 msgid "Imported Lyrics"
-msgstr "Importer les paramètres"
+msgstr "Importer les paroles"
 
 #: prefs.js:1700
 msgid "No manually imported lyrics yet"
@@ -1007,10 +989,8 @@ msgstr ""
 "fichier .lrc, .ttml ou .txt à un morceau."
 
 #: prefs.js:1711
-#, fuzzy
-#| msgid "Unknown"
 msgid "Unknown Track"
-msgstr "Inconnu"
+msgstr "Piste inconnue"
 
 #: prefs.js:1750
 msgid "Import Lyrics File (.lrc, .ttml, .txt)"
@@ -1021,16 +1001,13 @@ msgid "Lyrics Files (*.lrc, *.ttml, *.txt)"
 msgstr "Fichiers de paroles (*.lrc, *.ttml, *.txt)"
 
 #: prefs.js:1840
-#, fuzzy, javascript-format
-#| msgid "Import Settings"
+#, javascript-format
 msgid "Imported lyrics for \"%s\""
-msgstr "Importer les paramètres"
+msgstr "Importer les paroles pour \"%s\""
 
 #: prefs.js:1846
-#, fuzzy
-#| msgid "Import Settings"
 msgid "Import Lyrics File…"
-msgstr "Importer les paramètres"
+msgstr "Importer le fichier avec les paroles…"
 
 #: prefs.js:1847
 msgid "Select a local .lrc, .ttml, or .txt lyrics file for the target song"
@@ -1684,10 +1661,8 @@ msgid "In"
 msgstr "Dans"
 
 #: src/uiExpandedPlayer.js:1950
-#, fuzzy
-#| msgid "Play / Pause"
 msgid "Play a Playlist"
-msgstr "Lecture/Pause"
+msgstr "Lancer une playlist"
 
 #: src/uiExpandedPlayer.js:1958 src/uiExpandedPlayer.js:2029
 msgid "Set up Spotify…"
@@ -1702,20 +1677,16 @@ msgid "Finish logging in in your browser, then open this again"
 msgstr "Terminez la connexion dans votre navigateur, puis rouvrez ceci"
 
 #: src/uiExpandedPlayer.js:1973
-#, fuzzy
-#| msgid "Player"
 msgid "Playing"
-msgstr "Lecteur"
+msgstr "En cours"
 
 #: src/uiExpandedPlayer.js:1988 src/uiExpandedPlayer.js:2061
 msgid "Loading playlists…"
 msgstr "Chargement des playlists…"
 
 #: src/uiExpandedPlayer.js:1994
-#, fuzzy
-#| msgid "No history yet"
 msgid "No playlists yet"
-msgstr "Aucun historique pour le moment"
+msgstr "Aucunes playlists pour le moment"
 
 #: src/uiExpandedPlayer.js:1997
 msgid "song"
