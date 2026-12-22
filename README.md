@@ -99,7 +99,7 @@ Beyond Play/Pause, Next, Previous, Seek Bar, Shuffle, and Repeat, the pop-up inc
 ## Synchronized Karaoke Lyrics
 
 - **Word-by-Word Karaoke Highlighting** — Displays live synced lyrics in both the **Expanded Pop-up** and directly inline on the **Dock or Top Panel Pill** with smooth timing and configurable fade transitions.
-- **Multi-Source & Preferred Script** — Automatic lyrics lookup (Apple Music, LRCLib, optional NetEase, and MPRIS metadata) with your own source priority, plus auto, original script (CJK/Hangul), or romanized/Latin preference.
+- **Multi-Source & Preferred Script** — Automatic lyrics lookup (Apple Music, LRCLib, optional NetEase and Genius, and MPRIS metadata) with your own source priority, plus auto, original script (CJK/Hangul), or romanized/Latin preference.
 - **Local Sidecar & Manual Import** — Automatically detects `.lrc`, `.ttml`, and `.txt` files placed alongside local audio, or lets you pick a custom folder and import lyrics manually for any song.
 
 ---
@@ -280,7 +280,7 @@ The Libadwaita preferences window is organized into **7 searchable tabs**:
 |---|---|
 | Lyrics Display & Fade | Toggle live synchronized lyrics and configure line transition duration (`50–2000 ms`). |
 | Word-Level Karaoke | Enable per-word karaoke highlight progression directly on the pill and pop-up. |
-| Lyrics Sources | Turn **Apple Music**, **LRCLib**, and **NetEase** on or off and set their priority; optionally let word-by-word lyrics override the order. |
+| Lyrics Sources | Turn **Apple Music**, **LRCLib**, **NetEase**, and **Genius** (plain text, pop-up only) on or off and set their priority; optionally let word-by-word lyrics override the order. |
 | Preferred Script | Choose **Auto**, **Prefer Original Script (CJK/Hangul)**, or **Prefer Latin / Romanized**. |
 | Local Lyrics Folder | Point to a folder of `.lrc`, `.ttml`, or `.txt` files for automatic offline lookup. |
 | Manual Lyrics Import | Attach a local `.lrc`, `.ttml`, or `.txt` file to the currently playing track or any custom title/artist. |

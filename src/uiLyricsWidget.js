@@ -88,11 +88,12 @@ export const LyricsWidget = GObject.registerClass(
             this.queue_repaint();
         }
 
-        setLyrics(lyrics, provider = null) {
+        setLyrics(lyrics, provider = null, isSynced = true) {
             if (!lyrics || lyrics.length === 0) { this.showEmpty(); return; }
             this._fullReset('lyrics');
             this._lyrics = lyrics;
             this._providerName = provider;
+            this._isSynced = isSynced;
             this._lineAlpha = new Array(lyrics.length).fill(0.22);
             this._lineScale = new Array(lyrics.length).fill(1.0);
             this._hoverExtras = new Array(lyrics.length).fill(0.0);
@@ -102,7 +103,7 @@ export const LyricsWidget = GObject.registerClass(
 
         updatePosition(timeMs) {
             this._currentTimeMs = timeMs;
-            if (this._state !== 'lyrics') return;
+            if (this._state !== 'lyrics' || !this._isSynced) return;
             let newIndex = -1;
             for (let i = 0; i < this._lyrics.length; i++) {
                 if (this._lyrics[i].time <= timeMs) newIndex = i;
@@ -181,6 +182,7 @@ export const LyricsWidget = GObject.registerClass(
 
 
         _targetAlpha(i) {
+            if (!this._isSynced) return 0.85;
             if (this._activeIndex < 0) return 0.28;
             let d = Math.abs(i - this._activeIndex);
             if (d === 0) return 1.00;
@@ -327,7 +329,7 @@ export const LyricsWidget = GObject.registerClass(
 
 
         _onMotion(_actor, event) {
-            if (this._state !== 'lyrics' || !this._seekCallback || !this._geomBuilt)
+            if (this._state !== 'lyrics' || !this._isSynced || !this._seekCallback || !this._geomBuilt)
                 return Clutter.EVENT_PROPAGATE;
             let [sx, sy] = event.get_coords();
             let [ok, , ly] = this.transform_stage_point(sx, sy);
@@ -421,7 +423,7 @@ export const LyricsWidget = GObject.registerClass(
 
 
         _onClick(_actor, event) {
-            if (this._state !== 'lyrics' || !this._seekCallback) return Clutter.EVENT_PROPAGATE;
+            if (this._state !== 'lyrics' || !this._isSynced || !this._seekCallback) return Clutter.EVENT_PROPAGATE;
             if (event.get_button() !== 1) return Clutter.EVENT_PROPAGATE;
             let [sx, sy] = event.get_coords();
             let [ok, , ly] = this.transform_stage_point(sx, sy);

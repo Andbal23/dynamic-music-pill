@@ -434,7 +434,7 @@
     <key name="lyrics-sources" type="as">
       <default>['apple-music', 'lrclib']</default>
       <summary>Enabled lyrics sources in priority order</summary>
-      <description>Online lyrics sources to search, highest priority first. Known values: apple-music, lrclib, netease.</description>
+      <description>Online lyrics sources to search, highest priority first. Known values: apple-music, lrclib, netease, genius.</description>
     </key>
     <key name="lyrics-prefer-word-level" type="b">
       <default>true</default>

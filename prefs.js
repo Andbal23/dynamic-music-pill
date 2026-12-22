@@ -42,7 +42,8 @@ const CHANGELOG_ENTRIES = [
         notes: 'New Features:\n' +
             '• Lyrics Sources (#223): Turn each online lyrics source on or off and set the order they are used in, ' +
             'see which ones often have word-by-word lyrics, and choose whether word-by-word lyrics may override that ' +
-            'order. NetEase is available as an optional extra source.\n' +
+            'order. NetEase and Genius are available as optional extra sources.\n' +
+            '• Lyrics without timing no longer pretend to follow the song: they are shown as plain text you can scroll.\n' +
             '• Album Name in the Pill (#185): Choose what the top and bottom lines show, for example the album above the artist.\n\n' +
             'Bug Fixes & Other Changes:\n' +
             '• Fixed word-by-word lyrics from LRCLib being split into one line per word, and showing up as line-by-line only.\n' +
@@ -466,11 +467,18 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
         }).row);
 
         const sources = [
-            { id: 'apple-music', name: 'Apple Music', badge: _('Often word-by-word'), wordLevel: true },
+            {
+                id: 'apple-music', name: 'Apple Music', badge: _('Often word-by-word'), wordLevel: true,
+                subtitle: _('Includes BetterLyrics and lrc.red (formerly BiniLyrics)'),
+            },
             { id: 'lrclib', name: 'LRCLib', badge: _('Often word-by-word'), wordLevel: true },
             {
-                id: 'netease', name: 'NetEase', badge: _('Line-by-line'), wordLevel: false,
+                id: 'netease', name: 'NetEase', badge: _('Often word-by-word'), wordLevel: true,
                 subtitle: _('Large Asian catalog. Not reachable from every country.'),
+            },
+            {
+                id: 'genius', name: 'Genius', badge: _('No timing'), wordLevel: false,
+                subtitle: _('Pop-up only, used when no other source has timed lyrics'),
             },
         ];
         const getEnabled = () => [...new Set(settings.get_strv('lyrics-sources'))]

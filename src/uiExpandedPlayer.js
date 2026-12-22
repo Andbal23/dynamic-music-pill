@@ -1773,7 +1773,8 @@ export const ExpandedPlayer = GObject.registerClass(
                 this._controller._fetchedTrackKey === trackKey &&
                 Array.isArray(this._controller._fetchedLyricsData) &&
                 this._controller._fetchedLyricsData.length > 0) {
-                lyricsWidget.setLyrics(this._controller._fetchedLyricsData, this._controller._fetchedLyricsProvider);
+                lyricsWidget.setLyrics(
+                    this._controller._fetchedLyricsData, this._controller._fetchedLyricsProvider, this._controller._fetchedLyricsSynced);
                 lyricsWidget.updatePosition(this._getCurrentPositionMs());
                 return;
             }
@@ -1796,7 +1797,7 @@ export const ExpandedPlayer = GObject.registerClass(
                             this._controller._onLyricsTick();
                         }
                     }
-                    lyricsWidget.setLyrics(lines, provider);
+                    lyricsWidget.setLyrics(lines, provider, isSynced);
                     lyricsWidget.updatePosition(this._getCurrentPositionMs());
                 } else {
                     lyricsWidget.showEmpty();

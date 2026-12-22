@@ -1220,6 +1220,28 @@ class NeteaseProvider {
     return JSON.parse(decode(bytes.get_data()));
   }
 
+  // Word-by-word format: [lineStart,duration](wordStart,duration,0)word(wordStart,duration,0)word...
+  _parseWordLyrics(text) {
+    const lines = [];
+    for (const row of text.split("\n")) {
+      const line = row.match(/^\[(\d+),(\d+)\](.*)$/);
+      if (!line) continue;
+      const rawWords = [...line[3].matchAll(/\((\d+),(\d+),\d+\)((?:(?!\(\d+,\d+,\d+\)).)*)/g)]
+        .map(([, start, length, word]) => ({
+          time: parseInt(start),
+          duration: Math.max(0.1, parseInt(length) / 1000),
+          rawText: word,
+        }));
+      const words = finalizeWordSpacing(rawWords);
+      const lineText = words.map(w => w.text + (w.hasSpace ? " " : "")).join("").trim();
+      if (!lineText) continue;
+      lines.push({ time: parseInt(line[1]), duration: parseInt(line[2]) / 1000, text: lineText, words, isWordLevel: true });
+    }
+    lines.sort((a, b) => a.time - b.time);
+    ensureWordDurationFloor(lines);
+    return { lines, hasWordLevel: lines.length > 0 };
+  }
+
   _rankSongs(songs, title, artist, album, duration) {
     const wantTitle = normalizeCompare(cleanTitle(title, artist));
     const wantArtist = normalizeCompare(artist);
@@ -1267,26 +1289,107 @@ class NeteaseProvider {
       if (!Array.isArray(songs)) return null;
 
       const rankTitle = artist ? title : queryTitle;
+      let lineLevel = null;
       for (const song of this._rankSongs(songs, rankTitle, queryArtist, album, duration).slice(0, 3)) {
         const lyricData = await this._getJson(
-          `https://music.163.com/api/song/lyric?os=pc&id=${song.id}&lv=-1&kv=-1&tv=-1`,
+          `https://music.163.com/api/song/lyric?os=pc&id=${song.id}&lv=-1&kv=-1&tv=-1&yv=-1`,
         );
-        const text = lyricData?.lrc?.lyric;
+        const wordText = lyricData?.yrc?.lyric;
+        const text = wordText || lyricData?.lrc?.lyric;
         if (typeof text !== "string" || NETEASE_PLACEHOLDER_RE.test(text)) continue;
 
-        const parsed = parseLyricsInput(text);
+        const parsed = wordText ? this._parseWordLyrics(wordText) : parseLyricsInput(text);
         parsed.lines = parsed.lines.filter(l => !NETEASE_CREDIT_RE.test(l.text) && !NETEASE_LABEL_RE.test(l.text));
         if (parsed.lines.length === 0 || !parsedMatchesDuration(parsed, duration)) continue;
-        return {
+        const result = {
           payload: text,
           parsed,
           provider: this.name,
           isSynced: true,
           hasWordLevel: parsed.hasWordLevel,
         };
+        if (parsed.hasWordLevel) return result;
+        lineLevel ??= result;
       }
+      return lineLevel;
     } catch (e) {
       console.debug(`[LyricsClient] NetEase error: ${e.message}`);
+    }
+    return null;
+  }
+}
+
+const LATIN_LETTERS = { ß: "ss", æ: "ae", œ: "oe", ø: "o", đ: "d", ð: "d", ł: "l", þ: "th", ı: "i" };
+
+// Genius lyrics have no timing. Pages are opened directly by their "Artist-title-lyrics" address.
+class GeniusProvider {
+  constructor(session, cancellable) {
+    this.id = "genius";
+    this.name = "Genius";
+    this.plainOnly = true;
+    this._session = session;
+    this._cancellable = cancellable;
+  }
+
+  // Empty when the text has letters that Genius addresses can't contain, e.g. Japanese
+  _slug(text) {
+    const latin = text
+      .toLowerCase()
+      .replace(/[ßæœøđðłþı]/g, c => LATIN_LETTERS[c])
+      .normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/&/g, "and")
+      .replace(/['’.]/g, "");
+    if (/[^\p{Script=Latin}\P{L}]/u.test(latin)) return "";
+    return latin.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+
+  _extractText(html) {
+    let text = "";
+    let depth = 0;
+    let skipDepth = 0;
+    let last = 0;
+    for (const tag of html.matchAll(/<(\/?)div\b([^>]*)>/g)) {
+      if (depth > 0 && skipDepth === 0) text += html.slice(last, tag.index);
+      last = tag.index + tag[0].length;
+      if (tag[1]) {
+        if (depth === 0) continue;
+        if (depth === skipDepth) skipDepth = 0;
+        depth--;
+        if (depth === 0) text += "\n";
+      } else if (depth > 0 || tag[2].includes('data-lyrics-container="true"')) {
+        depth++;
+        if (skipDepth === 0 && tag[2].includes('data-exclude-from-selection="true"')) skipDepth = depth;
+      }
+    }
+    return unescapeXml(text.replace(/<br\s*\/?>/g, "\n").replace(/<[^>]+>/g, ""))
+      .replace(/\u00a0|&nbsp;/g, " ")
+      .replace(/^\[[^\]]*\]$/gm, "");
+  }
+
+  async fetchLyrics(title, artist) {
+    const alt = extractAltArtistTitle(title, artist);
+    const names = [{ artist: cleanArtist(artist), title: cleanTitle(title, artist) }];
+    if (alt) names.push(alt);
+
+    try {
+      for (const name of names) {
+        const artistSlug = this._slug(name.artist.split(/,|\s(?:&|x|feat\.?|ft\.?)\s/i)[0]);
+        const titleSlug = this._slug(name.title);
+        if (!artistSlug || !titleSlug) continue;
+
+        const address = `${artistSlug[0].toUpperCase()}${artistSlug.slice(1)}-${titleSlug}-lyrics`;
+        const msg = Soup.Message.new("GET", `https://genius.com/${address}`);
+        const bytes = await this._session.send_and_read_async(msg, GLib.PRIORITY_DEFAULT, this._cancellable);
+        if (msg.status_code !== Soup.Status.OK) continue;
+
+        const text = this._extractText(decode(bytes.get_data()));
+        const parsed = parseLyricsInput(text, true);
+        if (parsed.lines.length > 0)
+          return { payload: text, parsed, isSynced: false, provider: this.name };
+      }
+    } catch (e) {
+      console.debug(`[LyricsClient] Genius error: ${e.message}`);
     }
     return null;
   }
@@ -1343,6 +1446,7 @@ export class LyricsClient {
       new AppleMusicProvider(this._session, this._cancellable),
       new LrclibProvider(this._session, this._cancellable),
       new NeteaseProvider(this._session, this._cancellable),
+      new GeniusProvider(this._session, this._cancellable),
     ];
   }
 
@@ -1485,13 +1589,14 @@ export class LyricsClient {
 
     // All enabled sources are queried at once, but the answers are read in priority order
     // so a slow low-priority source never delays a result that is already decided.
-    const pending = this._getEnabledProviders(settings).map(p =>
-      p.fetchLyrics(title, artist, album, duration || 0, pref)
-        .catch(e => {
-          console.debug(`[LyricsClient] Provider ${p.name} failed: ${e.message}`);
-          return null;
-        })
-    );
+    // Sources without timing are only asked when nothing timed was found.
+    const providers = this._getEnabledProviders(settings);
+    const fetchFrom = (p) => p.fetchLyrics(title, artist, album, duration || 0, pref)
+      .catch(e => {
+        console.debug(`[LyricsClient] Provider ${p.name} failed: ${e.message}`);
+        return null;
+      });
+    const pending = providers.filter(p => !p.plainOnly).map(fetchFrom);
 
     const toResult = (item) => ({
       lines: item.lines,
@@ -1522,7 +1627,15 @@ export class LyricsClient {
     const best = items.find(item => item.type === 'word-level') || items.find(item => item.type === 'synced');
     if (best) return toResult(best);
     if (mprisPlainFallback) return mprisPlainFallback;
-    return items.length > 0 ? toResult(items[0]) : null;
+
+    for (const p of providers) {
+      const found = items.find(item => item.provider === p.name);
+      if (found) return toResult(found);
+      if (!p.plainOnly) continue;
+      const res = await fetchFrom(p);
+      if (res) return toResult({ lines: res.parsed.lines, provider: res.provider, type: 'plain' });
+    }
+    return null;
   }
 
   _getEnabledProviders(settings) {

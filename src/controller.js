@@ -1707,7 +1707,7 @@ export class MusicController {
 
             if (this._expandedPlayer && this._expandedPlayer._lyricsWidget && this._expandedPlayer._lyricsWidget.get_parent()) {
                 if (this._fetchedLyricsData && this._fetchedLyricsData.length > 0) {
-                    this._expandedPlayer._lyricsWidget.setLyrics(this._fetchedLyricsData, this._fetchedLyricsProvider);
+                    this._expandedPlayer._lyricsWidget.setLyrics(this._fetchedLyricsData, this._fetchedLyricsProvider, this._fetchedLyricsSynced);
                     this._expandedPlayer._lyricsWidget.updatePosition(this._expandedPlayer._getCurrentPositionMs());
                 }
             }
