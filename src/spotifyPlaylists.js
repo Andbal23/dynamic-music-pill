@@ -140,7 +140,8 @@ export class SpotifyPlaylistMenu {
         const text = data && data.length ? new TextDecoder().decode(data) : '';
         let json = null;
         try { json = text ? JSON.parse(text) : null; } catch (e) { /* not JSON */ }
-        return { status: msg.get_status(), json };
+        const retryAfter = parseInt(msg.get_response_headers().get_one('Retry-After') || '', 10) || 0;
+        return { status: msg.get_status(), json, retryAfter };
     }
 
     async _tokenRequest(params) {
@@ -149,7 +150,7 @@ export class SpotifyPlaylistMenu {
             new GLib.Bytes(new TextEncoder().encode(formEncode(params))));
         const { status, json } = await this._send(msg);
         if (status !== 200 || !json?.access_token)
-            throw new Error(json?.error_description || json?.error || `Spotify login failed (HTTP ${status})`);
+            throw Object.assign(new Error(json?.error_description || json?.error || `Spotify login failed (HTTP ${status})`), { code: json?.error });
         this._config.access_token = json.access_token;
         this._config.expires_at = Date.now() + (json.expires_in - 60) * 1000;
         if (json.refresh_token) this._config.refresh_token = json.refresh_token;
@@ -161,13 +162,17 @@ export class SpotifyPlaylistMenu {
         if (this._config.access_token && Date.now() < (this._config.expires_at || 0))
             return this._config.access_token;
         if (!this._config.refresh_token) throw new Error('NOT_LOGGED_IN');
+        // Spotify may replace the refresh token each time, so parallel callers must share one refresh.
+        this._refreshing ??= this._tokenRequest({
+            grant_type: 'refresh_token',
+            refresh_token: this._config.refresh_token,
+            client_id: this._config.client_id,
+        }).finally(() => { this._refreshing = null; });
         try {
-            await this._tokenRequest({
-                grant_type: 'refresh_token',
-                refresh_token: this._config.refresh_token,
-                client_id: this._config.client_id,
-            });
+            await this._refreshing;
         } catch (e) {
+            // Only a rejected login is final: offline, timeout or server errors must keep it.
+            if (e.code !== 'invalid_grant') throw e;
             delete this._config.refresh_token;
             delete this._config.access_token;
             this._saveConfig();
@@ -186,12 +191,13 @@ export class SpotifyPlaylistMenu {
         } else if (method === 'PUT' || method === 'POST') {
             msg.get_request_headers().set_content_length(0);
         }
-        const { status, json } = await this._send(msg);
+        const { status, json, retryAfter } = await this._send(msg);
         if (status === 401 && !retried) {
             this._config.expires_at = 0;
             return this._api(method, path, body, true);
         }
-        if (status === 429) throw new Error('Spotify says too many requests, try again in a bit');
+        if (status === 429)
+            throw Object.assign(new Error('Spotify says too many requests, try again in a bit'), { status, retryAfter });
         if (status < 200 || status >= 300)
             throw new Error(json?.error?.message || `Spotify error (HTTP ${status})`);
         return json;
@@ -256,7 +262,9 @@ export class SpotifyPlaylistMenu {
                 this._userId = null;
                 this._playlists = null;
                 Main.notify('Add to playlist', 'Connected to Spotify.');
-            }).catch(e => Main.notify('Add to playlist', e.message));
+            }).catch(e => {
+                if (this._session) Main.notify('Add to playlist', e.message);
+            });
         });
         try {
             this._server.listen_local(PORT, Soup.ServerListenOptions.IPV4_ONLY);
@@ -307,7 +315,7 @@ export class SpotifyPlaylistMenu {
             this._deferStopTimeoutId = null;
         }
         if (this._server) {
-            try { Soup.Server.prototype.disconnect.call(this._server); } catch (e) { /* ignore */ }
+            Soup.Server.prototype.disconnect.call(this._server);
             this._server = null;
         }
     }
@@ -441,15 +449,16 @@ export class SpotifyPlaylistMenu {
     // ---------- "Add to playlist" mouse-action menu ----------
 
     _closeMenu() {
-        if (this._closeMenuIdleId) {
-            GLib.Source.remove(this._closeMenuIdleId);
-            this._closeMenuIdleId = null;
-        }
         if (this._menu) {
             const menu = this._menu;
             this._menu = null;
             if (this._menuManager) this._menuManager.removeMenu(menu);
             menu.destroy();
+        }
+        // Destroying an open menu closes it first, which schedules this idle again
+        if (this._closeMenuIdleId) {
+            GLib.Source.remove(this._closeMenuIdleId);
+            this._closeMenuIdleId = null;
         }
         this._menuManager = null;
     }
@@ -493,7 +502,9 @@ export class SpotifyPlaylistMenu {
         item.connect('activate', () => {
             this.addTrack(target, track)
                 .then(msg => Main.notify(msg, `${track.title}${track.artist ? ` — ${track.artist}` : ''}`))
-                .catch(e => Main.notify('Couldn\'t add song', e.message));
+                .catch(e => {
+                    if (this._session) Main.notify('Couldn\'t add song', e.message);
+                });
         });
         return item;
     }

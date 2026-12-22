@@ -8,7 +8,7 @@ import Pango from 'gi://Pango';
 import Shell from 'gi://Shell';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as Mpris from 'resource:///org/gnome/shell/ui/mpris.js';
-import { smartUnpack, initDTDModule, resetDTDModule, getDockManager, getPlayerIcon } from './utils.js';
+import { smartUnpack, initDTDModule, resetDTDModule, getDockManager, getPlayerIcon, unpatchSimpleTaskbar } from './utils.js';
 import { getMixerControl } from 'resource:///org/gnome/shell/ui/status/volume.js';
 import { MusicPill, ExpandedPlayer, PlayerSelectorMenu } from './ui.js';
 import { LyricsClient } from './LyricsClient.js';
@@ -300,6 +300,8 @@ export class MusicController {
         }, this);
         this._settings.connectObject(
             'changed::lyrics-language-preference', () => this._refetchCurrentLyrics(),
+            'changed::lyrics-sources', () => this._refetchCurrentLyrics(),
+            'changed::lyrics-prefer-word-level', () => this._refetchCurrentLyrics(),
             'changed::lyrics-cache-revision', () => this._refetchCurrentLyrics(),
             'changed::local-lyrics-folder', () => this._refetchCurrentLyrics(),
             this
@@ -429,9 +431,7 @@ export class MusicController {
         }
 
         if (this._lyricObjectId && this._connection) {
-            try {
-                this._connection.unregister_object(this._lyricObjectId);
-            } catch (_) {}
+            this._connection.unregister_object(this._lyricObjectId);
             this._lyricObjectId = null;
         }
 
@@ -451,6 +451,7 @@ export class MusicController {
 
         this.closeMenu();
         this.closePlayerMenu();
+        unpatchSimpleTaskbar();
         if (this._playlistMenu) {
             this._playlistMenu.destroy();
             this._playlistMenu = null;
@@ -1678,13 +1679,15 @@ export class MusicController {
         this._fetchedLyricsData = null;
         this._fetchedLyricsSynced = false;
         this._fetchingLyrics = true;
+        // The same track can be requested again when a lyrics setting changes: only the newest request counts.
+        const requestId = this._lyricsRequestId = (this._lyricsRequestId || 0) + 1;
         this._lastLyricIndex = -1;
 
         try {
             let res = await this._lyricsClient.getLyrics(
                 title, artist, album, durationSec, this._settings, asText, trackUrl
             );
-            if (this._fetchedTrackKey !== trackKey) return;
+            if (this._lyricsRequestId !== requestId || this._fetchedTrackKey !== trackKey) return;
 
             if (res && res.lines) {
                 this._fetchedLyricsData = res.lines;
@@ -1718,11 +1721,12 @@ export class MusicController {
             }
         } catch (e) {
             console.debug(`[DynamicMusicPill] Network lyrics fetch error: ${e}`);
+            if (this._lyricsRequestId !== requestId) return;
             this._fetchedLyricsData = null;
             this._fetchedLyricsProvider = null;
             this._fetchedLyricsSynced = false;
         } finally {
-            if (this._fetchedTrackKey === trackKey) {
+            if (this._lyricsRequestId === requestId) {
                 this._fetchingLyrics = false;
             }
         }
@@ -1957,7 +1961,7 @@ export class MusicController {
                 this._lastWinnerName = active._busName;
 
                 let m = active.Metadata;
-                let title = null, artist = null, artUrl = null;
+                let title = null, artist = null, album = null, artUrl = null;
                 let currentArt = null;
                 let trackFileUrl = null;
 
@@ -1966,6 +1970,7 @@ export class MusicController {
                     title = smartUnpack(metaObj['xesam:title']);
                     artist = smartUnpack(metaObj['xesam:artist']);
                     if (Array.isArray(artist)) artist = artist.map(a => smartUnpack(a)).join(', ');
+                    album = smartUnpack(metaObj['xesam:album']);
                     currentArt = smartUnpack(metaObj['mpris:artUrl']);
                     trackFileUrl = smartUnpack(metaObj['xesam:url']);
                 }
@@ -1975,6 +1980,7 @@ export class MusicController {
                     if (last && last.title) {
                         title = last.title;
                         artist = last.artist || '';
+                        album = last.album || null;
                         if (!currentArt && last.artUrl) currentArt = last.artUrl;
                     } else if (active._busName) {
                         title = active._identity || _("Unknown Player");
@@ -2173,7 +2179,7 @@ export class MusicController {
                 }
 
                 if (title && (active.PlaybackStatus === 'Playing' || !this._trackHistory.length || (this._trackHistory[0] && this._trackHistory[0].title !== title))) {
-                    this._recordHistory(title, artist, artUrl, active, trackFileUrl);
+                    this._recordHistory(title, artist, artUrl, active, trackFileUrl, album);
                 }
 
                 let needsRetry = false;
@@ -2258,7 +2264,7 @@ export class MusicController {
                     }
                 }
 
-                this._pills().forEach(p => p.updateDisplay(title, artist, finalDisplayArt, active.PlaybackStatus, active._busName, isSkipActive, active));
+                this._pills().forEach(p => p.updateDisplay(title, artist, finalDisplayArt, active.PlaybackStatus, active._busName, isSkipActive, active, album));
             } else {
                 this._stopLyricsTimer();
                 this._fetchedTrackKey = null;
@@ -2279,7 +2285,8 @@ export class MusicController {
                         'Stopped',
                         last.busName || '',
                         false,
-                        null
+                        null,
+                        last.album || null
                     ));
                 } else {
                     this._pills().forEach(p => p.updateDisplay(null, null, null, 'Stopped', null, false));
@@ -2978,7 +2985,7 @@ export class MusicController {
         return null;
     }
 
-    _recordHistory(title, artist, artUrl, active = null, trackUrl = null) {
+    _recordHistory(title, artist, artUrl, active = null, trackUrl = null, album = null) {
         if (!title) return;
         let now = Date.now();
         let foundIdx = -1;
@@ -3003,6 +3010,8 @@ export class MusicController {
                 if (ident) existing.identity = ident;
                 if (desktop) existing.desktopEntry = desktop;
                 if (url) existing.url = url;
+                const albumChanged = Boolean(album) && existing.album !== album;
+                if (albumChanged) existing.album = album;
                 if (foundIdx > 0) {
                     this._trackHistory.splice(foundIdx, 1);
                     this._trackHistory.unshift(existing);
@@ -3033,8 +3042,11 @@ export class MusicController {
                         existing.artUrl = localArtUrl;
                         existing.avgColor = null;
                         this._settings.set_string('playback-history', JSON.stringify(this._trackHistory));
+                        return;
                     }
                 }
+                if (albumChanged)
+                    this._settings.set_string('playback-history', JSON.stringify(this._trackHistory));
                 return;
             }
         }
@@ -3062,6 +3074,7 @@ export class MusicController {
         this._trackHistory.unshift({
             title,
             artist: artist || '',
+            album: album || '',
             artUrl: localArtUrl,
             time: now,
             avgColor: null,

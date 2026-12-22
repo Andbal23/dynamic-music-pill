@@ -251,6 +251,18 @@
       <summary>Show Artist</summary>
       <description>Show the artist name in the main music pill.</description>
     </key>
+    <key name="pill-top-line" type="i">
+      <default>0</default>
+      <range min="0" max="2"/>
+      <summary>Top line of the pill</summary>
+      <description>0=title, 1=album, 2=title and album. Falls back to the title when the player reports no album.</description>
+    </key>
+    <key name="pill-bottom-line" type="i">
+      <default>0</default>
+      <range min="0" max="2"/>
+      <summary>Bottom line of the pill</summary>
+      <description>0=artist, 1=album, 2=artist and album. Falls back to the artist when the player reports no album.</description>
+    </key>
 
     <key name="dock-art-size" type="i">
       <default>44</default>
@@ -418,6 +430,16 @@
       <default>0</default>
       <summary>Preferred lyrics script</summary>
       <description>0=auto, 1=prefer original script (CJK/Hangul), 2=prefer Latin (romanized or translated)</description>
+    </key>
+    <key name="lyrics-sources" type="as">
+      <default>['apple-music', 'lrclib']</default>
+      <summary>Enabled lyrics sources in priority order</summary>
+      <description>Online lyrics sources to search, highest priority first. Known values: apple-music, lrclib, netease.</description>
+    </key>
+    <key name="lyrics-prefer-word-level" type="b">
+      <default>true</default>
+      <summary>Prefer word-by-word lyrics over source priority</summary>
+      <description>Use word-by-word lyrics from any enabled source before line-by-line lyrics from a higher priority source.</description>
     </key>
     <key name="local-lyrics-folder" type="s">
       <default>''</default>

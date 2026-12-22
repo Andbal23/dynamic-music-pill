@@ -9,11 +9,13 @@
 // Playlist contents are cached on disk and only re-downloaded when Spotify's
 // snapshot_id for that playlist changes.
 
+import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 
 const CACHE_DIR = GLib.build_filenamev([GLib.get_user_cache_dir(), 'dynamic-music-pill']);
 const CACHE_FILE = GLib.build_filenamev([CACHE_DIR, 'playlist-index.json']);
 const CACHE_VERSION = 1;
+const DEFAULT_RETRY_SECONDS = 60;
 
 const norm = s => (s || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim();
 
@@ -34,6 +36,7 @@ export class PlaylistRanker {
         this._api = api;
         this._cache = this._load();
         this._building = null;
+        this._retryAt = 0;
     }
 
     _load() {
@@ -80,6 +83,7 @@ export class PlaylistRanker {
     // Bring the on-disk index up to date with the given playlists (sequential, to be gentle on rate limits).
     async refresh(playlists) {
         if (this._building) return this._building;
+        if (Date.now() < this._retryAt) return;
         this._building = (async () => {
             let changed = false;
             const keep = new Set(playlists.map(p => p.id));
@@ -94,6 +98,11 @@ export class PlaylistRanker {
                     changed = true;
                 } catch (e) {
                     if (e.message === 'NOT_LOGGED_IN') throw e;
+                    if (e instanceof GLib.Error && e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED)) return;
+                    if (e.status === 429) {
+                        this._retryAt = Date.now() + (e.retryAfter || DEFAULT_RETRY_SECONDS) * 1000;
+                        break;
+                    }
                     console.debug(`[Dynamic Music Pill] couldn't index playlist ${p.name}: ${e.message}`);
                 }
             }

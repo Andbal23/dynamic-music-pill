@@ -7,6 +7,8 @@ import Clutter from 'gi://Clutter';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 const BOXES = { 1: '_leftBox', 2: '_centerBox', 3: '_rightBox' };
+// Simple Desktop's own panels use the same names without the underscore
+const _getBox = (panel, target) => panel[BOXES[target]] ?? panel[BOXES[target].slice(1)];
 const ALIGN = {
     1: Clutter.ActorAlign.START,
     2: Clutter.ActorAlign.CENTER,
@@ -32,8 +34,9 @@ function _findPanels() {
     panels.set(mainIndex, Main.panel);
 
     const visit = (actor, depth) => {
-        if (actor !== Main.panel && actor._leftBox && actor._centerBox && actor._rightBox) {
-            const index = actor.monitorIndex ?? Main.layoutManager.findIndexForActor(actor);
+        if (actor._simpleTaskbarPanelBox === 'dock') return;
+        if (actor !== Main.panel && [1, 2, 3].every(target => _getBox(actor, target))) {
+            const index = actor.monitorIndex ?? actor.get_parent()._simpleTaskbarMonitorIndex ?? Main.layoutManager.findIndexForActor(actor);
             if (index >= 0 && !panels.has(index) && actor.visible)
                 panels.set(index, actor);
             return;
@@ -75,7 +78,8 @@ function _getOwnBar(index, target) {
     }
 
     entry.bar.set_position(monitor.x, monitor.y);
-    entry.bar.set_size(monitor.width, Main.panel.height);
+    // A vertical main panel is as tall as the monitor, so use its thickness
+    entry.bar.set_size(monitor.width, Math.min(Main.panel.width, Main.panel.height));
     entry.box.x_align = ALIGN[target];
     return entry.box;
 }
@@ -91,7 +95,7 @@ export function getPanelContainers(target, mode) {
     for (let index = 0; index < monitors.length; index++) {
         const panel = panels.get(index);
         if (panel === Main.panel) continue;
-        const box = panel ? panel[BOXES[target]] : _getOwnBar(index, target);
+        const box = panel ? _getBox(panel, target) : _getOwnBar(index, target);
         if (box) secondary.push(box);
     }
 

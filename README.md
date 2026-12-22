@@ -31,20 +31,20 @@
         align="absmiddle"></a>
       &nbsp;&nbsp;×&nbsp;&nbsp;
       <a href="https://extensions.gnome.org/extension/10448/simple-taskbar/"><img
-        src="https://raw.githubusercontent.com/Sultech/simple-taskbar/main/docs/images/readme-card-logo.png"
-        alt="Simple Taskbar logo"
+        src="https://raw.githubusercontent.com/Sultech/simple-desktop/main/docs/images/readme-card-logo.png"
+        alt="Simple Desktop logo"
         width="56"
         align="absmiddle"></a>
       <p>
-        Works smoothest with <a href="https://github.com/Sultech/simple-taskbar"><b>Simple Taskbar</b></a> — dynamic pill width transitions glide cleanly inside Simple Taskbar's Dock and Taskbar modes without layout jumps.
+        Works smoothest with <a href="https://github.com/Sultech/simple-desktop"><b>Simple Desktop</b></a> — dynamic pill width transitions glide cleanly inside Simple Desktop's Dock and Taskbar modes without layout jumps.
       </p>
       <p>
         <a href="https://extensions.gnome.org/extension/10448/simple-taskbar/"><img
           src="https://img.shields.io/badge/GNOME%20Extensions-Install-0a72d6?style=flat-square&logo=gnome&logoColor=white"
-          alt="Install Simple Taskbar on GNOME Extensions"></a>
-        <a href="https://github.com/Sultech/simple-taskbar"><img
+          alt="Install Simple Desktop on GNOME Extensions"></a>
+        <a href="https://github.com/Sultech/simple-desktop"><img
           src="https://img.shields.io/badge/GitHub-Repository-24292f?style=flat-square&logo=github&logoColor=white"
-          alt="Simple Taskbar on GitHub"></a>
+          alt="Simple Desktop on GitHub"></a>
       </p>
     </td>
   </tr>
@@ -65,7 +65,7 @@
 
 ## Visual Modes & Placement
 
-Dynamic Music Pill fits naturally anywhere in GNOME Shell — inside your **Dock** (**Dash to Dock**, **Ubuntu Dock**, **Simple Taskbar**) or in any **Top Panel** zone (**Left**, **Center**, **Right**) with independent width, height, margin, and offset profiles.
+Dynamic Music Pill fits naturally anywhere in GNOME Shell — inside your **Dock** (**Dash to Dock**, **Ubuntu Dock**, **Simple Desktop**) or in any **Top Panel** zone (**Left**, **Center**, **Right**) with independent width, height, margin, and offset profiles.
 
 <p align="center">
   <img src="screenshots/showcase-modes.png" alt="Top Panel, Compact Mode, Circular Vinyl & Player Selector" width="100%">
@@ -99,7 +99,7 @@ Beyond Play/Pause, Next, Previous, Seek Bar, Shuffle, and Repeat, the pop-up inc
 ## Synchronized Karaoke Lyrics
 
 - **Word-by-Word Karaoke Highlighting** — Displays live synced lyrics in both the **Expanded Pop-up** and directly inline on the **Dock or Top Panel Pill** with smooth timing and configurable fade transitions.
-- **Multi-Source & Preferred Script** — Automatic lyrics lookup (LRCLib, Apple Music karaoke, and MPRIS metadata) with auto, original script (CJK/Hangul), or romanized/Latin preference.
+- **Multi-Source & Preferred Script** — Automatic lyrics lookup (Apple Music, LRCLib, optional NetEase, and MPRIS metadata) with your own source priority, plus auto, original script (CJK/Hangul), or romanized/Latin preference.
 - **Local Sidecar & Manual Import** — Automatically detects `.lrc`, `.ttml`, and `.txt` files placed alongside local audio, or lets you pick a custom folder and import lyrics manually for any song.
 
 ---
@@ -228,6 +228,7 @@ The Libadwaita preferences window is organized into **7 searchable tabs**:
 | Always ON | Retains the last known track and keeps the pill visible after the media player is closed. |
 | Show Album Art | Displays the cover art thumbnail inside the pill. |
 | Fallback Album Art | Sets a custom PNG or JPEG image when the current track provides no cover art. |
+| Top Line / Bottom Line | Choose what each text line shows: title or artist, album, or both (e.g. album above artist). |
 | Show Artist / Inline Artist | Displays the artist line or switches to `"Title • Artist"` when narrow. |
 | Compact Mode (Hide Text) | Hides title and artist text for a minimal cover + visualizer pill. |
 | Scrolling Text | Smoothly scrolls long titles/artists (with optional hover-only & freeze-on-pause). |
@@ -279,6 +280,7 @@ The Libadwaita preferences window is organized into **7 searchable tabs**:
 |---|---|
 | Lyrics Display & Fade | Toggle live synchronized lyrics and configure line transition duration (`50–2000 ms`). |
 | Word-Level Karaoke | Enable per-word karaoke highlight progression directly on the pill and pop-up. |
+| Lyrics Sources | Turn **Apple Music**, **LRCLib**, and **NetEase** on or off and set their priority; optionally let word-by-word lyrics override the order. |
 | Preferred Script | Choose **Auto**, **Prefer Original Script (CJK/Hangul)**, or **Prefer Latin / Romanized**. |
 | Local Lyrics Folder | Point to a folder of `.lrc`, `.ttml`, or `.txt` files for automatic offline lookup. |
 | Manual Lyrics Import | Attach a local `.lrc`, `.ttml`, or `.txt` file to the currently playing track or any custom title/artist. |

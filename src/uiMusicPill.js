@@ -425,6 +425,11 @@ export const MusicPill = GObject.registerClass(
                 }
             }, this);
             this._settings.connectObject('changed::inline-artist', () => this._updateTextDisplay(true), this);
+            this._settings.connectObject(
+                'changed::pill-top-line', () => { this._updateTextDisplay(true); this._updateDimensions(); },
+                'changed::pill-bottom-line', () => { this._updateTextDisplay(true); this._updateDimensions(); },
+                this
+            );
             this._settings.connectObject('changed::light-mode', () => {
                 if (!this._lastArtUrl) {
                     let isLight = this._settings.get_boolean('light-mode');
@@ -1544,17 +1549,18 @@ export const MusicPill = GObject.registerClass(
             }
         }
 
-        updateDisplay(title, artist, artUrl, status, busName, isSkipActive, player = null) {
+        updateDisplay(title, artist, artUrl, status, busName, isSkipActive, player = null, album = null) {
             if (!this.get_parent()) return;
 
             let statusChanged = this._currentStatus !== status;
             let busChanged = this._currentBusName !== busName;
             let titleChanged = this._origTitle !== title;
             let artistChanged = this._origArtist !== artist;
+            let albumChanged = (this._origAlbum || '') !== (album || '');
             let artChanged = this._lastArtUrl !== artUrl;
 
             let forceUpdate = busChanged;
-            let contentChanged = forceUpdate || statusChanged || titleChanged || artistChanged || artChanged;
+            let contentChanged = forceUpdate || statusChanged || titleChanged || artistChanged || albumChanged || artChanged;
 
             if (!contentChanged && this._isActiveState && this.opacity > 0) {
                 this._updatePlayingStates();
@@ -1589,6 +1595,7 @@ export const MusicPill = GObject.registerClass(
                 this._lastArtUrl = null;
                 this._origTitle = null;
                 this._origArtist = null;
+                this._origAlbum = null;
                 this._lyricObj = null;
                 if (this._hideGraceTimer) {
                     GLib.Source.remove(this._hideGraceTimer);
@@ -1602,6 +1609,7 @@ export const MusicPill = GObject.registerClass(
                 this._lyricObj = null;
                 let tempTitle = title || this._origTitle;
                 let tempArtist = artist || this._origArtist;
+                let tempAlbum = title ? album : this._origAlbum;
 
                 let anyPlaying = false;
                 if (this._controller && this._controller._proxies) {
@@ -1625,6 +1633,7 @@ export const MusicPill = GObject.registerClass(
                     if (last && last.title) {
                         tempTitle = last.title;
                         tempArtist = last.artist || '';
+                        tempAlbum = last.album || null;
                         if (!artUrl && last.artUrl) artUrl = last.artUrl;
                         if (last.avgColor) {
                             this._targetColor = last.avgColor;
@@ -1634,6 +1643,7 @@ export const MusicPill = GObject.registerClass(
                     } else {
                         tempTitle = _('No Media');
                         tempArtist = _('Waiting for playback...');
+                        tempAlbum = null;
 
                         let isLight = this._settings.get_boolean('light-mode');
                         this._targetColor = isLight ? { r: 242, g: 242, b: 245 } : { r: 40, g: 40, b: 40 };
@@ -1646,12 +1656,14 @@ export const MusicPill = GObject.registerClass(
                     }
                 }
 
-                if (this._titleScroll) this._titleScroll.setText(tempTitle || '', true, 0);
-                if (this._artistScroll) this._artistScroll.setText(tempArtist || '', true);
+                let [topLine, bottomLine] = this._composeLines(tempTitle, tempArtist, tempAlbum);
+                if (this._titleScroll) this._titleScroll.setText(topLine || '', true, 0);
+                if (this._artistScroll) this._artistScroll.setText(bottomLine || '', true);
 
                 if (shouldKeepOpen) {
                     this._origTitle = tempTitle;
                     this._origArtist = tempArtist;
+                    this._origAlbum = tempAlbum;
 
                     if (this._hideGraceTimer) {
                         GLib.Source.remove(this._hideGraceTimer);
@@ -1843,6 +1855,7 @@ export const MusicPill = GObject.registerClass(
             let origArtist = artist;
             this._origTitle = origTitle;
             this._origArtist = origArtist;
+            this._origAlbum = album;
             this._updateTextDisplay(forceUpdate);
 
             const artNeedsUpdate = Boolean(forceUpdate || artUrl !== this._lastArtUrl || titleChanged);
@@ -1974,9 +1987,23 @@ export const MusicPill = GObject.registerClass(
             }
         }
 
+        // What the two text lines show; anything the player does not report falls back to title / artist.
+        _composeLines(title, artist, album) {
+            const name = typeof album === 'string' ? album.trim() : '';
+            if (!title || !name) return [title, artist];
+
+            const pick = (mode, base) => {
+                if (mode === 1) return name;
+                if (mode === 2 && base && base !== name) return `${base} • ${name}`;
+                return base;
+            };
+            const top = pick(this._settings.get_int('pill-top-line'), title);
+            const bottom = pick(this._settings.get_int('pill-bottom-line'), artist);
+            return [top, bottom === top ? artist : bottom];
+        }
+
         _updateTextDisplay(forceUpdate = false) {
-            let t = this._origTitle;
-            let a = this._origArtist;
+            let [t, a] = this._composeLines(this._origTitle, this._origArtist, this._origAlbum);
             let lyricTime = 0;
 
             let target = this._settings.get_int('target-container');

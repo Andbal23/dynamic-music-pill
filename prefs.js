@@ -18,14 +18,14 @@ const PREFS_KEYS = [
     'popup-enable-shadow', 'popup-follow-transparency', 'popup-follow-radius',
     'popup-vinyl-rotate', 'visualizer-padding', 'scroll-action', 'volume-scroll-target', 'popup-vinyl-square', 'popup-vinyl-shadow',
     'popup-show-vinyl', 'show-shuffle-loop', 'use-custom-colors', 'custom-bg-color',
-    'custom-text-color', 'custom-vis-color', 'tablet-mode', 'pill-controls-position', 'inline-artist', 'show-artist', 'pill-dynamic-width',
+    'custom-text-color', 'custom-vis-color', 'tablet-mode', 'pill-controls-position', 'inline-artist', 'show-artist', 'pill-top-line', 'pill-bottom-line', 'pill-dynamic-width',
     'popup-use-custom-width', 'popup-custom-width', 'player-filter-mode', 'player-filter-list', 'hide-text',
     'fallback-art-path', 'popup-show-visualizer', 'popup-hide-pill-visualizer', 'compatibility-delay',
     'popup-follow-custom-bg', 'popup-follow-custom-text', 'action-hover', 'hover-delay', 'selected-player-bus',
     'popup-show-player-selector', 'hide-auto-smart-selection', 'popup-player-selector-position', 'show-pill-border', 'invert-scroll-direction', 'always-show-pill', 'popup-hide-on-leave',
     'popup-vertical-offset', 'popup-horizontal-offset',
     'visualizer-bars', 'enable-lyrics', 'pill-enable-word-level', 'lyrics-language-preference',
-    'local-lyrics-folder', 'lyrics-cache-revision',
+    'lyrics-sources', 'lyrics-prefer-word-level', 'local-lyrics-folder', 'lyrics-cache-revision',
     'app-name-mapping', 'lyric-fade-enable', 'lyric-fade-duration', 'visualizer-bar-width', 'visualizer-height',
     'popup-visualizer-bars', 'popup-visualizer-bar-width', 'popup-visualizer-height', 'edge-margin', 'popup-vinyl-speed', 'sync-accent-color',
     'enable-custom-buttons', 'custom-button-1', 'custom-button-2', 'show-in-playlists', 'enable-playlist-suggestions', 'playback-history', 'has-seen-first-hint',
@@ -36,12 +36,32 @@ const PREFS_KEYS = [
 
 const CHANGELOG_ENTRIES = [
     {
-        version: '1.8',
-        subtitle: 'Multi-Monitor Top Bar, Optional Spotify Playlist Buttons & RTL/Dock Fixes',
+        version: '1.9',
+        subtitle: 'Lyrics Source Priority & Album Name in the Pill',
         expanded: true,
         notes: 'New Features:\n' +
-            '• Multi-Monitor Top Bar Support (#218): Top bar targets (Left / Center / Right) now support Main, All, or Secondary monitors, reusing panels from Dash to Panel / Multi Monitor Bar or creating a minimal top bar when none exists.\n' +
-            '• Optional Spotify Playlist Buttons (#220): Added opt-in "Add to Playlist (+)" (with smart playlist suggestions, Liked Songs, and "In:" indicator) and "Play a Playlist" custom pop-up buttons plus a mouse action via Spotify Web API (OAuth PKCE).\n' +
+            '• Lyrics Sources (#223): Turn each online lyrics source on or off and set the order they are used in, ' +
+            'see which ones often have word-by-word lyrics, and choose whether word-by-word lyrics may override that ' +
+            'order. NetEase is available as an optional extra source.\n' +
+            '• Album Name in the Pill (#185): Choose what the top and bottom lines show, for example the album above the artist.\n\n' +
+            'Bug Fixes & Other Changes:\n' +
+            '• Fixed word-by-word lyrics from LRCLib being split into one line per word, and showing up as line-by-line only.\n' +
+            '• Changing a lyrics setting while a search is still running no longer lets the older result win.\n' +
+            '• Spotify stays connected after a network error, a timeout or a screen lock, and playlist indexing respects rate limits.\n' +
+            '• Pills on secondary monitors now use Simple Desktop panels instead of adding a second bar.\n' +
+            '• Simple Taskbar is now called Simple Desktop (#222).',
+    },
+    {
+        version: '1.8',
+        subtitle: 'Multi-Monitor Top Bar, Optional Spotify Playlist Buttons & RTL/Dock Fixes',
+        expanded: false,
+        notes: 'New Features:\n' +
+            '• Multi-Monitor Top Bar Support (#218): Top bar targets (Left / Center / Right) now support Main, All, ' +
+            'or Secondary monitors, reusing panels from Dash to Panel / Multi Monitor Bar or creating a minimal top ' +
+            'bar when none exists.\n' +
+            '• Optional Spotify Playlist Buttons (#220): Added opt-in "Add to Playlist (+)" (with smart playlist ' +
+            'suggestions, Liked Songs, and "In:" indicator) and "Play a Playlist" custom pop-up buttons plus a mouse ' +
+            'action via Spotify Web API (OAuth PKCE).\n' +
             '• Keep Dock Visible Toggle (#213): Added "Keep Dock Visible When Open" setting in Pop-up Appearance and prevented top-bar pills from forcing Dash-to-Dock intellihide open.\n\n' +
             'Bug Fixes:\n' +
             '• Fixed Arabic / RTL lyrics and titles clipping at the wrong end and scrolling backwards (#216).\n' +
@@ -433,6 +453,114 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
         return row;
     }
 
+    _createLyricsSourcesGroup(settings) {
+        const group = new Adw.PreferencesGroup({
+            title: this._escapeMarkup(_('Lyrics Sources')),
+            description: this._escapeMarkup(_('Online sources are used from top to bottom. Local, imported, and player-provided synced lyrics always come first.')),
+        });
+        settings.bind('enable-lyrics', group, 'sensitive', Gio.SettingsBindFlags.GET);
+
+        group.add(this._createSwitchRow(settings, {
+            key: 'lyrics-prefer-word-level',
+            title: _('Prefer Word-by-Word Lyrics'),
+            subtitle: _('Use word-by-word lyrics from any enabled source, even if a source above it only has line-by-line lyrics'),
+        }).row);
+
+        const sources = [
+            { id: 'apple-music', name: 'Apple Music', badge: _('Often word-by-word'), wordLevel: true },
+            { id: 'lrclib', name: 'LRCLib', badge: _('Often word-by-word'), wordLevel: true },
+            {
+                id: 'netease', name: 'NetEase', badge: _('Line-by-line'), wordLevel: false,
+                subtitle: _('Large Asian catalog. Not reachable from every country.'),
+            },
+        ];
+        const getEnabled = () => [...new Set(settings.get_strv('lyrics-sources'))]
+            .filter(id => sources.some(s => s.id === id));
+
+        const move = (id, delta) => {
+            const ids = getEnabled();
+            const from = ids.indexOf(id);
+            const to = from + delta;
+            if (from < 0 || to < 0 || to >= ids.length) return;
+            [ids[from], ids[to]] = [ids[to], ids[from]];
+            settings.set_strv('lyrics-sources', ids);
+
+            const { up, down } = sources.find(s => s.id === id);
+            const [clicked, other] = delta < 0 ? [up, down] : [down, up];
+            (clicked.sensitive ? clicked : other).grab_focus();
+        };
+
+        const list = new Gtk.ListBox({
+            selection_mode: Gtk.SelectionMode.NONE,
+            css_classes: ['boxed-list'],
+            margin_top: 12,
+        });
+        group.add(list);
+
+        for (const source of sources) {
+            const row = new Adw.ActionRow({ title: this._escapeMarkup(source.name) });
+            if (source.subtitle) row.subtitle = this._escapeMarkup(source.subtitle);
+
+            source.rank = new Gtk.Label({ width_chars: 2, css_classes: ['dim-label', 'numeric'] });
+            row.add_prefix(source.rank);
+            row.add_suffix(new Gtk.Label({
+                label: source.badge,
+                valign: Gtk.Align.CENTER,
+                css_classes: ['caption', source.wordLevel ? 'accent' : 'dim-label'],
+            }));
+
+            source.up = new Gtk.Button({
+                icon_name: 'go-up-symbolic', tooltip_text: _('Move Up'),
+                valign: Gtk.Align.CENTER, css_classes: ['flat'],
+            });
+            source.down = new Gtk.Button({
+                icon_name: 'go-down-symbolic', tooltip_text: _('Move Down'),
+                valign: Gtk.Align.CENTER, css_classes: ['flat'],
+            });
+            source.up.connect('clicked', () => move(source.id, -1));
+            source.down.connect('clicked', () => move(source.id, 1));
+            row.add_suffix(source.up);
+            row.add_suffix(source.down);
+
+            source.toggle = new Gtk.Switch({ valign: Gtk.Align.CENTER });
+            source.toggle.connect('notify::active', () => {
+                const ids = getEnabled();
+                if (source.toggle.active === ids.includes(source.id)) return;
+                settings.set_strv('lyrics-sources', source.toggle.active
+                    ? [...ids, source.id]
+                    : ids.filter(id => id !== source.id));
+            });
+            row.add_suffix(source.toggle);
+            row.activatable_widget = source.toggle;
+            source.row = row;
+            list.append(row);
+        }
+
+        const refresh = () => {
+            const ids = getEnabled();
+            const order = [
+                ...ids.map(id => sources.find(s => s.id === id)),
+                ...sources.filter(s => !ids.includes(s.id)),
+            ];
+            order.forEach((s, i) => {
+                if (s.row.get_index() === i) return;
+                list.remove(s.row);
+                list.insert(s.row, i);
+            });
+            for (const s of sources) {
+                const index = ids.indexOf(s.id);
+                s.rank.label = index < 0 ? '\u2013' : `${index + 1}.`;
+                s.up.sensitive = index > 0;
+                s.down.sensitive = index >= 0 && index < ids.length - 1;
+                s.toggle.active = index >= 0;
+            }
+        };
+        settings.connect('changed::lyrics-sources', refresh);
+        refresh();
+
+        return group;
+    }
+
     _createIntComboRow(settings, { key, title, subtitle = null, icon = null, labels, sensitiveKey = null }) {
         const model = new Gtk.StringList({ strings: labels });
         const props = {
@@ -628,6 +756,14 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
         genGroup.add(artExpander);
 
         // Artist & Text Display
+        genGroup.add(this._createIntComboRow(settings, {
+            key: 'pill-top-line',
+            title: _('Top Line'),
+            subtitle: _('Shows the title when the player reports no album'),
+            icon: 'format-justify-left-symbolic',
+            labels: [_('Title'), _('Album'), _('Title \u2022 Album')],
+        }));
+
         const { expander: artistExpander } = this._createExpanderSwitchRow(settings, {
             key: 'show-artist',
             title: _('Show Artist'),
@@ -641,6 +777,13 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
             subtitle: _('Show "Title • Artist" when the widget is squeezed'),
             sensitiveKey: 'show-artist',
         });
+        artistExpander.add_row(this._createIntComboRow(settings, {
+            key: 'pill-bottom-line',
+            title: _('Bottom Line'),
+            subtitle: _('Shows the artist when the player reports no album'),
+            labels: [_('Artist'), _('Album'), _('Artist \u2022 Album')],
+            sensitiveKey: 'show-artist',
+        }));
         artistExpander.add_row(inlineArtistRow);
         genGroup.add(artistExpander);
 
@@ -1117,12 +1260,12 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
 
         customBtnGroup.add(customBtnsExpander);
         popupPage.add(customBtnGroup);
-        popupPage.add(this._buildSpotifyGroup(settings));
+        popupPage.add(this._buildSpotifyGroup(window, settings));
         window.add(popupPage);
     }
 
     // Optional Spotify playlist features: on/off switches, Client ID and account.
-    _buildSpotifyGroup(settings) {
+    _buildSpotifyGroup(window, settings) {
         const group = new Adw.PreferencesGroup({
             title: _('Spotify'),
             description: _('Playlist features in the pop-up player'),
@@ -1160,13 +1303,10 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
             row.add_suffix(toggle);
             row.activatable_widget = toggle;
             group.add(row);
-            return { row, toggle };
         };
 
-        this._spotifySwitches = {
-            add: slotSwitch('add_to_playlist', _('Add to Playlist button (+)'), _('Adds the current song to Liked Songs or a playlist'), 'custom-button-2'),
-            play: slotSwitch('play_playlist', _('Play a Playlist button'), _('Pick a playlist and start it in Spotify'), 'custom-button-1'),
-        };
+        slotSwitch('add_to_playlist', _('Add to Playlist button (+)'), _('Adds the current song to Liked Songs or a playlist'), 'custom-button-2');
+        slotSwitch('play_playlist', _('Play a Playlist button'), _('Pick a playlist and start it in Spotify'), 'custom-button-1');
 
         const { row: inRow } = this._createSwitchRow(settings, {
             key: 'show-in-playlists',
@@ -1221,7 +1361,6 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
         });
         help.add_suffix(dashBtn);
         group.add(help);
-        this._spotifyHelpRow = help;
 
         // Each user brings their own Spotify app (developer.spotify.com/dashboard).
         const clientRow = new Adw.EntryRow({
@@ -1245,7 +1384,6 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
             refreshAccount();
         });
         group.add(clientRow);
-        this._spotifyClientRow = clientRow;
 
         const accountRow = new Adw.ActionRow({ title: _('Spotify account') });
         const disconnectBtn = new Gtk.Button({ label: _('Disconnect'), valign: Gtk.Align.CENTER, css_classes: ['destructive-action'] });
@@ -1269,7 +1407,10 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
         accountRow.add_suffix(disconnectBtn);
         refreshAccount();
         group.add(accountRow);
-        this._spotifyAccount = { row: accountRow, button: disconnectBtn, refresh: refreshAccount };
+        // The login happens in the browser, so check again when the user comes back
+        window.connect('notify::is-active', () => {
+            if (window.is_active) refreshAccount();
+        });
 
         return group;
     }
@@ -1542,7 +1683,10 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
         lyricsGroup.add(lyricsExpander);
         lyricsPage.add(lyricsGroup);
 
-        // --- Group 3: Local & Imported Lyrics ---
+        // --- Group 3: Online Lyrics Sources ---
+        lyricsPage.add(this._createLyricsSourcesGroup(settings));
+
+        // --- Group 4: Local & Imported Lyrics ---
         const localGroup = new Adw.PreferencesGroup({
             title: this._escapeMarkup(_('Local & Imported Lyrics')),
             description: this._escapeMarkup(_(

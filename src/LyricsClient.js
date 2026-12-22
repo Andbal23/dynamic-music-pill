@@ -490,7 +490,9 @@ function parseLyricsfile(yamlStr) {
     if (trimmed.startsWith("-")) {
       const afterDash = trimmed.slice(1).trim();
       const kv = afterDash.match(/^([a-zA-Z0-9_]+)\s*:(.*)$/);
-      if (!inWords || (lineItemIndent >= 0 && indent <= lineItemIndent) || (wordsKeyIndent >= 0 && indent <= wordsKeyIndent)) {
+      // YAML allows the items of "words:" at the same indent as the key itself (LRCLib writes them that way),
+      // so only a smaller indent ends the word list.
+      if (!inWords || (lineItemIndent >= 0 && indent <= lineItemIndent) || (wordsKeyIndent >= 0 && indent < wordsKeyIndent)) {
         if (lineItemIndent < 0) lineItemIndent = indent;
         currentLine = { text: "", start_ms: null, end_ms: null, words: [] };
         rawLines.push(currentLine);
@@ -627,6 +629,11 @@ function parseLyricsfile(yamlStr) {
   return { lines: mergedLines, hasWordLevel };
 }
 
+// Compressed LRC: one text sung at several times, e.g. "[00:45.01][02:33.46]text".
+// A stamp later in the text means word timing instead, so those lines must not match.
+const LINE_STAMP_RE = /\[(\d{2}):(\d{2})[.:](\d{2,3})\]/g;
+const REPEATED_LINE_RE = /^\s*((?:\[\d{2}:\d{2}[.:]\d{2,3}\]\s*){2,})((?:(?![<([]\d{2}:\d{2}[.:]\d{2,3}[>)\]]).)*)$/;
+
 function parseLyricsInput(input, allowPlain = false) {
   if (!input) return { lines: [], hasWordLevel: false };
 
@@ -722,6 +729,18 @@ function parseLyricsInput(input, allowPlain = false) {
   let hasWordLevel = false;
 
   for (const rawLine of input.split("\n")) {
+    const repeated = rawLine.match(REPEATED_LINE_RE);
+    if (repeated) {
+      let lastTime = -Infinity;
+      for (const [, min, sec, frac] of repeated[1].matchAll(LINE_STAMP_RE)) {
+        const time = parseInt(min) * 60 * 1000 + parseInt(sec) * 1000 + parseFloat("0." + frac) * 1000;
+        if (time - lastTime < 1000) continue;
+        lastTime = time;
+        all.push({ time, text: repeated[2].trim(), isWordLevel: false });
+      }
+      continue;
+    }
+
     const match = rawLine.match(lineRegex);
     if (match) {
       const lineTime =
@@ -779,6 +798,8 @@ function parseLyricsInput(input, allowPlain = false) {
     }
   }
 
+  all.sort((a, b) => a.time - b.time);
+
   const lines = [];
   for (let i = 0; i < all.length; i++) {
     const entry = all[i];
@@ -822,9 +843,11 @@ function getResultDurationSec(item) {
 }
 
 class AppleMusicProvider {
-  constructor(session) {
+  constructor(session, cancellable) {
+    this.id = "apple-music";
     this.name = "Apple Music";
     this._session = session;
+    this._cancellable = cancellable;
   }
 
   async fetchLyrics(title, artist, album, duration) {
@@ -842,7 +865,7 @@ class AppleMusicProvider {
       let msg = Soup.Message.new("GET", searchUrl);
       if (msg) {
         msg.request_headers.append("User-Agent", "BetterLyrics/1.0");
-        const bytes = await this._session.send_and_read_async(msg, GLib.PRIORITY_DEFAULT, null);
+        const bytes = await this._session.send_and_read_async(msg, GLib.PRIORITY_DEFAULT, this._cancellable);
         if (msg.status_code === Soup.Status.OK) {
           const rawText = decode(bytes.get_data());
           const directParsed = parseLyricsInput(rawText);
@@ -895,7 +918,7 @@ class AppleMusicProvider {
               let ttmlMsg = Soup.Message.new("GET", candidate.lyricsUrl);
               if (!ttmlMsg) continue;
               ttmlMsg.request_headers.append("User-Agent", "BetterLyrics/1.0");
-              const ttmlBytes = await this._session.send_and_read_async(ttmlMsg, GLib.PRIORITY_DEFAULT, null);
+              const ttmlBytes = await this._session.send_and_read_async(ttmlMsg, GLib.PRIORITY_DEFAULT, this._cancellable);
               if (ttmlMsg.status_code === Soup.Status.OK) {
                 const ttmlText = decode(ttmlBytes.get_data());
                 const parsed = parseLyricsInput(ttmlText);
@@ -919,6 +942,7 @@ class AppleMusicProvider {
         }
       }
     } catch (e) {
+      if (this._cancellable.is_cancelled()) return null;
       console.debug(`[LyricsClient] Apple Music lrc.red error: ${e.message}`);
     }
 
@@ -930,7 +954,7 @@ class AppleMusicProvider {
       let bMsg = Soup.Message.new("GET", url);
       if (bMsg) {
         bMsg.request_headers.append("User-Agent", "BetterLyrics/1.0");
-        const bytes = await this._session.send_and_read_async(bMsg, GLib.PRIORITY_DEFAULT, null);
+        const bytes = await this._session.send_and_read_async(bMsg, GLib.PRIORITY_DEFAULT, this._cancellable);
         if (bMsg.status_code === Soup.Status.OK) {
           const text = decode(bytes.get_data());
           const parsed = parseLyricsInput(text);
@@ -955,9 +979,11 @@ class AppleMusicProvider {
 }
 
 class LrclibProvider {
-  constructor(session) {
+  constructor(session, cancellable) {
+    this.id = "lrclib";
     this.name = "LRCLib";
     this._session = session;
+    this._cancellable = cancellable;
   }
 
   async fetchLyrics(title, artist, album, duration, pref) {
@@ -1130,7 +1156,7 @@ class LrclibProvider {
     try {
       let msg = Soup.Message.new("GET", url);
       if (!msg) return { item: null, failed: false };
-      const bytes = await this._session.send_and_read_async(msg, GLib.PRIORITY_DEFAULT, null);
+      const bytes = await this._session.send_and_read_async(msg, GLib.PRIORITY_DEFAULT, this._cancellable);
       if (msg.status_code === Soup.Status.OK) {
         return { item: JSON.parse(decode(bytes.get_data())), failed: false };
       }
@@ -1151,7 +1177,7 @@ class LrclibProvider {
       const url = `https://lrclib.net/api/search?q=${encodeURIComponent(query)}`;
       let msg = Soup.Message.new("GET", url);
       if (!msg) return { items: [], failed: false };
-      const bytes = await this._session.send_and_read_async(msg, GLib.PRIORITY_DEFAULT, null);
+      const bytes = await this._session.send_and_read_async(msg, GLib.PRIORITY_DEFAULT, this._cancellable);
       if (msg.status_code === Soup.Status.NOT_FOUND) {
         return { items: [], failed: false };
       }
@@ -1170,6 +1196,99 @@ class LrclibProvider {
       console.debug(`[LyricsClient] Lrclib search error: ${e.message}`);
       return { items: [], failed: true };
     }
+  }
+}
+
+const NETEASE_CREDIT_RE = /^(?:作词|作詞|作曲|词|詞|曲|编曲|編曲|制作人|製作人|监制|監製|混音|母带|录音|和声|合声|吉他|贝斯|鼓|出品|发行|[^\s:：]{0,8}(?:工程|助理|工程师|制作|编写|统筹|企划))\s*[:：]/;
+const NETEASE_LABEL_RE = /^(?:artist|title|album|by|composer|lyricist|producer|lyrics by|music by)\s*[:：]|^\[[^\]]+\]$/i;
+const NETEASE_PLACEHOLDER_RE = /暂无歌词|纯音乐，请欣赏|此歌曲为没有填词的纯音乐/;
+
+class NeteaseProvider {
+  constructor(session, cancellable) {
+    this.id = "netease";
+    this.name = "NetEase";
+    this._session = session;
+    this._cancellable = cancellable;
+  }
+
+  async _getJson(url) {
+    const msg = Soup.Message.new("GET", url);
+    if (!msg) return null;
+    msg.request_headers.append("Referer", "https://music.163.com");
+    const bytes = await this._session.send_and_read_async(msg, GLib.PRIORITY_DEFAULT, this._cancellable);
+    if (msg.status_code !== Soup.Status.OK) return null;
+    return JSON.parse(decode(bytes.get_data()));
+  }
+
+  _rankSongs(songs, title, artist, album, duration) {
+    const wantTitle = normalizeCompare(cleanTitle(title, artist));
+    const wantArtist = normalizeCompare(artist);
+    const ranked = [];
+    for (const song of songs) {
+      if (!song || !song.id) continue;
+      const names = Array.isArray(song.artists) ? song.artists.map(a => a?.name || "") : [];
+      const songTitle = normalizeCompare(cleanTitle(song.name || "", names[0] || ""));
+      if (!wantTitle || songTitle !== wantTitle) continue;
+
+      const diff = duration > 0 && song.duration > 0 ? Math.abs(song.duration / 1000 - duration) : null;
+      if (diff !== null && diff > 10) continue;
+
+      const artistMatches = Boolean(wantArtist) && names.some(n => {
+        const name = normalizeCompare(n);
+        return name && (` ${wantArtist} `.includes(` ${name} `) || ` ${name} `.includes(` ${wantArtist} `));
+      });
+      // Artist names are often written in another script there, so accept a near-exact length instead.
+      if (!artistMatches && (diff === null || diff > 2)) continue;
+
+      const qualifiers = scoreQualifierCompatibility(title, album, song.name, song.album?.name);
+      if (qualifiers < 0) continue;
+      ranked.push({ song, score: (artistMatches ? 50 : 0) + qualifiers - (diff ?? 5) * 2 });
+    }
+    return ranked.sort((a, b) => b.score - a.score).map(r => r.song);
+  }
+
+  async fetchLyrics(title, artist, album, duration) {
+    if (!title || !title.trim()) return null;
+    let queryArtist = cleanArtist(artist);
+    let queryTitle = cleanTitle(title, queryArtist);
+    if (!queryArtist) {
+      const alt = extractAltArtistTitle(title, "");
+      if (!alt) return null;
+      queryArtist = alt.artist;
+      queryTitle = alt.title;
+    }
+
+    try {
+      const query = `${queryTitle} ${queryArtist}`.trim();
+      const data = await this._getJson(
+        `https://music.163.com/api/search/get?s=${encodeURIComponent(query)}&type=1&limit=10`,
+      );
+      const songs = data?.result?.songs;
+      if (!Array.isArray(songs)) return null;
+
+      const rankTitle = artist ? title : queryTitle;
+      for (const song of this._rankSongs(songs, rankTitle, queryArtist, album, duration).slice(0, 3)) {
+        const lyricData = await this._getJson(
+          `https://music.163.com/api/song/lyric?os=pc&id=${song.id}&lv=-1&kv=-1&tv=-1`,
+        );
+        const text = lyricData?.lrc?.lyric;
+        if (typeof text !== "string" || NETEASE_PLACEHOLDER_RE.test(text)) continue;
+
+        const parsed = parseLyricsInput(text);
+        parsed.lines = parsed.lines.filter(l => !NETEASE_CREDIT_RE.test(l.text) && !NETEASE_LABEL_RE.test(l.text));
+        if (parsed.lines.length === 0 || !parsedMatchesDuration(parsed, duration)) continue;
+        return {
+          payload: text,
+          parsed,
+          provider: this.name,
+          isSynced: true,
+          hasWordLevel: parsed.hasWordLevel,
+        };
+      }
+    } catch (e) {
+      console.debug(`[LyricsClient] NetEase error: ${e.message}`);
+    }
+    return null;
   }
 }
 
@@ -1219,9 +1338,11 @@ export class LyricsClient {
       "send_and_read_finish",
     );
     this._session = new Soup.Session({ user_agent: USER_AGENT, timeout: 8 });
+    this._cancellable = new Gio.Cancellable();
     this._providers = [
-      new AppleMusicProvider(this._session),
-      new LrclibProvider(this._session),
+      new AppleMusicProvider(this._session, this._cancellable),
+      new LrclibProvider(this._session, this._cancellable),
+      new NeteaseProvider(this._session, this._cancellable),
     ];
   }
 
@@ -1360,8 +1481,11 @@ export class LyricsClient {
     if ((!artist || !artist.trim()) && !/\s+[-–—]\s+/.test(title)) return mprisPlainFallback;
     const pref = settings ? settings.get_int("lyrics-language-preference") : 0;
 
-    // Launch all providers concurrently in parallel
-    const promises = this._providers.map(p =>
+    const preferWordLevel = settings ? settings.get_boolean("lyrics-prefer-word-level") : true;
+
+    // All enabled sources are queried at once, but the answers are read in priority order
+    // so a slow low-priority source never delays a result that is already decided.
+    const pending = this._getEnabledProviders(settings).map(p =>
       p.fetchLyrics(title, artist, album, duration || 0, pref)
         .catch(e => {
           console.debug(`[LyricsClient] Provider ${p.name} failed: ${e.message}`);
@@ -1369,66 +1493,43 @@ export class LyricsClient {
         })
     );
 
-    const results = await Promise.all(promises);
+    const toResult = (item) => ({
+      lines: item.lines,
+      provider: item.provider,
+      type: item.type,
+      isSynced: item.type !== 'plain',
+    });
 
-    const parsedResults = [];
-    for (const res of results) {
-      if (res && res.parsed && res.parsed.lines && res.parsed.lines.length > 0) {
-        parsedResults.push({
-          lines: res.parsed.lines,
-          hasWordLevel: res.parsed.hasWordLevel,
-          provider: res.provider,
-          isAiWordSync: Boolean(res.isAiWordSync),
-          type: res.parsed.hasWordLevel ? 'word-level' : (res.isSynced ? 'synced' : 'plain'),
-        });
-      }
-    }
-
-    // TIER 1 (TOP PRIORITY): word-level (karaoke word-by-word) lyrics
-    // Genuine Apple Music > human LRCLib word-sync > AI-generated word-sync
-    const wordLevelItems = parsedResults.filter(item => item.type === 'word-level');
-    if (wordLevelItems.length > 0) {
-      const genuineAm = wordLevelItems.find(item => item.provider === 'Apple Music' && !item.isAiWordSync);
-      const lrclibWord = wordLevelItems.find(item => item.provider === 'LRCLib');
-      const aiAm = wordLevelItems.find(item => item.provider === 'Apple Music' && item.isAiWordSync);
-      const chosen = genuineAm || lrclibWord || aiAm || wordLevelItems[0];
-      return {
-        lines: chosen.lines,
-        provider: chosen.provider,
-        type: 'word-level',
-        isSynced: true,
+    const items = [];
+    for (const promise of pending) {
+      const res = await promise;
+      if (!res || !res.parsed || !res.parsed.lines || res.parsed.lines.length === 0) continue;
+      const item = {
+        lines: res.parsed.lines,
+        provider: res.provider,
+        isAiWordSync: Boolean(res.isAiWordSync),
+        type: res.parsed.hasWordLevel ? 'word-level' : (res.isSynced ? 'synced' : 'plain'),
       };
+      const decided = preferWordLevel
+        ? item.type === 'word-level' && !item.isAiWordSync
+        : item.type !== 'plain';
+      if (decided) return toResult(item);
+      items.push(item);
     }
 
-    // TIER 2: synced (line-by-line LRC) lyrics
-    // Apple Music is prioritized first
-    const syncedItems = parsedResults.filter(item => item.type === 'synced');
-    if (syncedItems.length > 0) {
-      const amItem = syncedItems.find(item => item.provider === 'Apple Music');
-      const chosen = amItem || syncedItems[0];
-      return {
-        lines: chosen.lines,
-        provider: chosen.provider,
-        type: 'synced',
-        isSynced: true,
-      };
-    }
-
-    // TIER 3: plain text fallback (embedded MPRIS plain text preferred over network plain text)
+    // Nothing decisive: AI-timed words, then line-by-line, then plain text
+    // (plain text embedded by the player is preferred over plain text from the network).
+    const best = items.find(item => item.type === 'word-level') || items.find(item => item.type === 'synced');
+    if (best) return toResult(best);
     if (mprisPlainFallback) return mprisPlainFallback;
+    return items.length > 0 ? toResult(items[0]) : null;
+  }
 
-    for (const item of parsedResults) {
-      if (item.type === 'plain') {
-        return {
-          lines: item.lines,
-          provider: item.provider,
-          type: 'plain',
-          isSynced: false,
-        };
-      }
-    }
-
-    return null;
+  _getEnabledProviders(settings) {
+    const ids = settings ? settings.get_strv("lyrics-sources") : ["apple-music", "lrclib"];
+    return [...new Set(ids)]
+      .map(id => this._providers.find(p => p.id === id))
+      .filter(Boolean);
   }
 
   _parseLRC(lrcText) {
@@ -1436,6 +1537,7 @@ export class LyricsClient {
   }
 
   destroy() {
+    this._cancellable.cancel();
     if (this._session) {
       this._session.abort();
       this._session = null;

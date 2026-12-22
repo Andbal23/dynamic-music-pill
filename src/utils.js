@@ -238,18 +238,38 @@ let stbPanelDisableRequests = 0;
 let _stbDockAutohideDisabled = false;
 let _stbPanelAutohideDisabled = false;
 
+const _stbPatches = [];
+
+// Makes a "may I hide now?" method of Simple Desktop answer "blocked" while our pop-up is open
+function _patchBlockedMethod(obj, key, isDock) {
+    if (!obj || !obj[key]) return;
+    const existing = _stbPatches.find(p => p.obj === obj && p.key === key);
+    if (existing) {
+        existing.isDock = isDock;
+        return;
+    }
+    const patch = { obj, key, isDock, original: obj[key], wasOwn: Object.hasOwn(obj, key) };
+    patch.wrapper = function (...args) {
+        if (patch.isDock ? _stbDockAutohideDisabled : _stbPanelAutohideDisabled)
+            return true;
+        return patch.original.apply(this, args);
+    };
+    obj[key] = patch.wrapper;
+    _stbPatches.push(patch);
+}
+
+export function unpatchSimpleTaskbar() {
+    for (const { obj, key, original, wasOwn, wrapper } of _stbPatches) {
+        if (obj[key] !== wrapper) continue;
+        if (wasOwn) obj[key] = original;
+        else delete obj[key];
+    }
+    _stbPatches.length = 0;
+}
+
 function _patchSimpleTaskbarAutoHide(autoHideCtrl, isDock) {
     if (!autoHideCtrl) return;
-    autoHideCtrl._dmpIsDock = isDock;
-    if (!autoHideCtrl._dmpOrigIsBlockedCallback && autoHideCtrl._isBlockedCallback) {
-        const origCb = autoHideCtrl._isBlockedCallback.bind(autoHideCtrl);
-        autoHideCtrl._dmpOrigIsBlockedCallback = origCb;
-        autoHideCtrl._isBlockedCallback = function() {
-            if (autoHideCtrl._dmpIsDock ? _stbDockAutohideDisabled : _stbPanelAutohideDisabled)
-                return true;
-            return origCb();
-        };
-    }
+    _patchBlockedMethod(autoHideCtrl, '_isBlockedCallback', isDock);
     if (autoHideCtrl._clearHideTimeout)
         autoHideCtrl._clearHideTimeout();
     if (autoHideCtrl.show)
@@ -258,15 +278,7 @@ function _patchSimpleTaskbarAutoHide(autoHideCtrl, isDock) {
 
 function _patchSimpleTaskbarController(panelCtrl, isDock) {
     if (!panelCtrl) return;
-    panelCtrl._dmpIsDock = isDock;
-    if (!panelCtrl._origInteractionIsBlocked && panelCtrl._interactionIsBlocked) {
-        panelCtrl._origInteractionIsBlocked = panelCtrl._interactionIsBlocked.bind(panelCtrl);
-        panelCtrl._interactionIsBlocked = function(includePreviews) {
-            if (panelCtrl._dmpIsDock ? _stbDockAutohideDisabled : _stbPanelAutohideDisabled)
-                return true;
-            return panelCtrl._origInteractionIsBlocked(includePreviews);
-        };
-    }
+    _patchBlockedMethod(panelCtrl, '_interactionIsBlocked', isDock);
     _patchSimpleTaskbarAutoHide(panelCtrl._autoHideController, isDock);
 }
 
@@ -280,13 +292,7 @@ function _applySimpleTaskbarDisable(mode) {
     let inst = _getSimpleTaskbarInstance();
     if (!inst) return;
 
-    if (inst._panelInteractionIsBlocked && !inst._origPanelInteractionIsBlocked) {
-        inst._origPanelInteractionIsBlocked = inst._panelInteractionIsBlocked.bind(inst);
-        inst._panelInteractionIsBlocked = function(includePreviews) {
-            if (_stbPanelAutohideDisabled) return true;
-            return inst._origPanelInteractionIsBlocked(includePreviews);
-        };
-    }
+    _patchBlockedMethod(inst, '_panelInteractionIsBlocked', false);
     if (mode === 'panel') {
         let panelCtrl = inst._panelController;
         _patchSimpleTaskbarAutoHide(panelCtrl ? panelCtrl._autoHideController : null, false);

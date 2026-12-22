@@ -3033,6 +3033,8 @@ export const ExpandedPlayer = GObject.registerClass(
             this._isSpinning = false;
             this._releaseAutohideInhibit();
             this._clearSubpageAsync();
+            this._inPlaylistsLabel = null;
+            this._inPlaylistsKey = null;
             if (this._currentSubPage) {
                 this._currentSubPage.remove_all_transitions();
                 this._currentSubPage = null;
