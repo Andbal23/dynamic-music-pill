@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 16:30+0100\n"
+"POT-Creation-Date: 2026-12-22 23:25+0000\n"
 "PO-Revision-Date: 2026-07-10 09:01+0000\n"
 "Last-Translator: penne <github@otibo.dev>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/dynamic-music-"
@@ -19,1028 +19,1104 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Weblate 2026.7.1.dev0\n"
 
-#: prefs.js:547
+#: prefs.js:458
+msgid "Lyrics Sources"
+msgstr ""
+
+#: prefs.js:459
+msgid ""
+"Online sources are used from top to bottom. Local, imported, and player-"
+"provided synced lyrics always come first."
+msgstr ""
+
+#: prefs.js:465
+msgid "Prefer Word-by-Word Lyrics"
+msgstr ""
+
+#: prefs.js:466
+msgid ""
+"Use word-by-word lyrics from any enabled source, even if a source above it "
+"only has line-by-line lyrics"
+msgstr ""
+
+#: prefs.js:470 prefs.js:471
+msgid "Often word-by-word"
+msgstr ""
+
+#: prefs.js:473
+msgid "Line-by-line"
+msgstr ""
+
+#: prefs.js:474
+msgid "Large Asian catalog. Not reachable from every country."
+msgstr ""
+
+#: prefs.js:513
+msgid "Move Up"
+msgstr ""
+
+#: prefs.js:517
+msgid "Move Down"
+msgstr ""
+
+#: prefs.js:675
 msgid "Main Pill"
 msgstr "メインのピル"
 
-#: prefs.js:553
+#: prefs.js:681
 msgid "General Settings"
 msgstr "一般設定"
 
-#: prefs.js:558
+#: prefs.js:686
 msgid "Always ON"
 msgstr "常に有効"
 
-#: prefs.js:559
+#: prefs.js:687
 msgid "Retain last known track and keep pill visible after closing the player"
 msgstr "最後に再生したトラックを保持し、閉じた後もピルを表示したままにする"
 
-#: prefs.js:567
+#: prefs.js:695
 msgid "Show Album Art"
 msgstr "アルバムカバーを表示"
 
-#: prefs.js:568
+#: prefs.js:696
 msgid "Display the cover art of the currently playing song"
 msgstr "再生中の曲のカバーアートを表示する"
 
-#: prefs.js:573
+#: prefs.js:701
 msgid "Fallback Album Art"
 msgstr "代替アルバムカバー"
 
-#: prefs.js:574 prefs.js:614 prefs.js:618
+#: prefs.js:702 prefs.js:742 prefs.js:746
 msgid "No image selected"
 msgstr "画像が選択されていません"
 
-#: prefs.js:584
+#: prefs.js:712
 msgid "Select Fallback Image"
 msgstr "代替画像を選択"
 
-#: prefs.js:633
+#: prefs.js:761
+msgid "Top Line"
+msgstr ""
+
+#: prefs.js:762
+msgid "Shows the title when the player reports no album"
+msgstr ""
+
+#: prefs.js:764
+msgid "Title"
+msgstr ""
+
+#: prefs.js:764 prefs.js:784
+msgid "Album"
+msgstr ""
+
+#: prefs.js:764
+msgid "Title • Album"
+msgstr ""
+
+#: prefs.js:769
 msgid "Show Artist"
 msgstr ""
 
-#: prefs.js:634
+#: prefs.js:770
 msgid "Show the artist name in the main music pill"
 msgstr ""
 
-#: prefs.js:640
+#: prefs.js:776
 msgid "Inline Artist"
 msgstr ""
 
-#: prefs.js:641
+#: prefs.js:777
 msgid "Show \"Title • Artist\" when the widget is squeezed"
 msgstr ""
 
-#: prefs.js:649
+#: prefs.js:782
+msgid "Bottom Line"
+msgstr ""
+
+#: prefs.js:783
+msgid "Shows the artist when the player reports no album"
+msgstr ""
+
+#: prefs.js:784
+msgid "Artist"
+msgstr ""
+
+#: prefs.js:784
+msgid "Artist • Album"
+msgstr ""
+
+#: prefs.js:792
 msgid "Compact Mode (Hide Text)"
 msgstr ""
 
-#: prefs.js:650
+#: prefs.js:793
 msgid "Hide title and artist"
 msgstr ""
 
-#: prefs.js:658
+#: prefs.js:801
 msgid "Scrolling Text"
 msgstr ""
 
-#: prefs.js:659
+#: prefs.js:802
 msgid "Animate long track titles and artist names"
 msgstr "長い曲名とアーティスト名をアニメーションする"
 
-#: prefs.js:665
+#: prefs.js:808
 msgid "Scroll Only on Hover"
 msgstr "ホバー時のみスクロールする"
 
-#: prefs.js:666
+#: prefs.js:809
 msgid "Text stays still until you hover the pill"
 msgstr ""
 
-#: prefs.js:673
+#: prefs.js:816
 msgid "Freeze Scroll on Pause"
 msgstr ""
 
-#: prefs.js:674
+#: prefs.js:817
 msgid "Stop the text scrolling animation when the media player is paused"
 msgstr ""
 
-#: prefs.js:684
+#: prefs.js:827
 msgid "Positioning"
 msgstr ""
 
-#: prefs.js:689
+#: prefs.js:832
 msgid "Container Target"
 msgstr ""
 
-#: prefs.js:690
+#: prefs.js:833
 msgid "Select which UI element should host the music pill"
 msgstr ""
 
-#: prefs.js:692
+#: prefs.js:835
 msgid "Dock"
 msgstr ""
 
-#: prefs.js:692
+#: prefs.js:835
 msgid "Panel: Left Box"
 msgstr ""
 
-#: prefs.js:692
+#: prefs.js:835
 msgid "Panel: Center Box"
 msgstr ""
 
-#: prefs.js:692
+#: prefs.js:835
 msgid "Panel: Right Box"
 msgstr ""
 
-#: prefs.js:698
+#: prefs.js:841
 #, fuzzy
 #| msgid "Multi-Monitor Docks"
 msgid "Multiple Monitors"
 msgstr "マルチモニタードック"
 
-#: prefs.js:699
+#: prefs.js:842
 #, fuzzy
 #| msgid "Which docks show the pill when the dock is on all monitors"
 msgid "Which monitors show the pill (dock or top bar)"
 msgstr ""
 "ドックがすべてのモニターに表示されている場合にどのドックにピルを表示するか"
 
-#: prefs.js:701
+#: prefs.js:844
 #, fuzzy
 #| msgid "Main Dock Only"
 msgid "Main Monitor Only"
 msgstr "メインドックのみ"
 
-#: prefs.js:701
+#: prefs.js:844
 msgid "All Monitors"
 msgstr ""
 
-#: prefs.js:701
+#: prefs.js:844
 #, fuzzy
 #| msgid "Secondary Docks Only"
 msgid "Secondary Monitors Only"
 msgstr "セカンダリドックのみ"
 
-#: prefs.js:707
+#: prefs.js:850
 msgid "Dynamic Width"
 msgstr ""
 
-#: prefs.js:708
+#: prefs.js:851
 msgid "Auto-adjust pill width (slider acts as max width)"
 msgstr ""
 
-#: prefs.js:715
+#: prefs.js:858
 msgid "Alignment Preset"
 msgstr ""
 
-#: prefs.js:716
+#: prefs.js:859
 msgid "How the widget aligns relative to other items"
 msgstr ""
 
-#: prefs.js:718
+#: prefs.js:861
 msgid "Manual Index"
 msgstr ""
 
-#: prefs.js:718
+#: prefs.js:861
 msgid "First (Start)"
 msgstr ""
 
-#: prefs.js:718
+#: prefs.js:861
 msgid "Center"
 msgstr ""
 
-#: prefs.js:718
+#: prefs.js:861
 msgid "Last (End)"
 msgstr ""
 
-#: prefs.js:724
+#: prefs.js:867
 msgid "Manual Index Position"
 msgstr ""
 
-#: prefs.js:725
+#: prefs.js:868
 msgid "Order in the list (0 is first). Only for Manual mode."
 msgstr ""
 
-#: prefs.js:739 prefs.js:964
+#: prefs.js:882 prefs.js:1107
 msgid "Vertical Offset (Y)"
 msgstr ""
 
-#: prefs.js:740 prefs.js:965
+#: prefs.js:883 prefs.js:1108
 msgid "Shift Up (-) or Down (+)"
 msgstr ""
 
-#: prefs.js:749 prefs.js:974
+#: prefs.js:892 prefs.js:1117
 msgid "Horizontal Offset (X)"
 msgstr ""
 
-#: prefs.js:750 prefs.js:975
+#: prefs.js:893 prefs.js:1118
 msgid "Shift Left (-) or Right (+)"
 msgstr ""
 
-#: prefs.js:759
+#: prefs.js:902
 msgid "Start Margin (Left / Top)"
 msgstr ""
 
-#: prefs.js:760
+#: prefs.js:903
 msgid "Outer spacing before the pill in the dock or panel"
 msgstr ""
 
-#: prefs.js:769
+#: prefs.js:912
 msgid "End Margin (Right / Bottom)"
 msgstr ""
 
-#: prefs.js:770
+#: prefs.js:913
 msgid "Outer spacing after the pill in the dock or panel"
 msgstr ""
 
-#: prefs.js:781
+#: prefs.js:924
 msgid "Dimensions (Dock Mode)"
 msgstr ""
 
-#: prefs.js:785 prefs.js:812
+#: prefs.js:928 prefs.js:955
 msgid "Album Art Size"
 msgstr ""
 
-#: prefs.js:792 prefs.js:819
+#: prefs.js:935 prefs.js:962
 msgid "Widget Width"
 msgstr ""
 
-#: prefs.js:799 prefs.js:826
+#: prefs.js:942 prefs.js:969
 msgid "Widget Height"
 msgstr ""
 
-#: prefs.js:808
+#: prefs.js:951
 msgid "Dimensions (Panel Mode)"
 msgstr ""
 
-#: prefs.js:827
+#: prefs.js:970
 msgid "Set to 32 or higher to display Title above Artist on two lines"
 msgstr ""
 
-#: prefs.js:851
+#: prefs.js:994
 msgid "Pop-up Menu"
 msgstr ""
 
-#: prefs.js:857
+#: prefs.js:1000
 msgid "Pop-up Appearance"
 msgstr ""
 
-#: prefs.js:862
+#: prefs.js:1005
 msgid "Close on Mouse Leave"
 msgstr ""
 
-#: prefs.js:863
+#: prefs.js:1006
 msgid "Automatically hide the pop-up when you move the cursor away"
 msgstr ""
 
-#: prefs.js:870
+#: prefs.js:1013
 msgid "Keep Dock Visible When Open"
 msgstr ""
 
-#: prefs.js:871
+#: prefs.js:1014
 msgid ""
 "Prevent dock or taskbar autohide and intellihide while the pop-up is open"
 msgstr ""
 
-#: prefs.js:878
+#: prefs.js:1021
 msgid "Show Album Title"
 msgstr ""
 
-#: prefs.js:879
+#: prefs.js:1022
 msgid "Display album name next to the artist (Artist • Album)"
 msgstr ""
 
-#: prefs.js:886
+#: prefs.js:1029
 msgid "Show HH:MM:SS"
 msgstr ""
 
-#: prefs.js:887
+#: prefs.js:1030
 msgid "Display hours in the time labels when media is longer than 60 minutes"
 msgstr ""
 
-#: prefs.js:894 prefs.js:2240
+#: prefs.js:1037 prefs.js:2384
 msgid "Enable Shadow"
 msgstr ""
 
-#: prefs.js:895
+#: prefs.js:1038
 msgid "Show drop shadow behind the pop-up menu"
 msgstr ""
 
-#: prefs.js:902
+#: prefs.js:1045
 msgid "Follow Transparency"
 msgstr ""
 
-#: prefs.js:903
+#: prefs.js:1046
 msgid "Inherit opacity settings from the main pill"
 msgstr ""
 
-#: prefs.js:910
+#: prefs.js:1053
 msgid "Follow Border Radius"
 msgstr ""
 
-#: prefs.js:911
+#: prefs.js:1054
 msgid "Inherit corner roundness from the main pill"
 msgstr ""
 
-#: prefs.js:918
+#: prefs.js:1061
 msgid "Follow Custom Background Color"
 msgstr ""
 
-#: prefs.js:919
+#: prefs.js:1062
 msgid "Use the custom background color for the pop-up (if active)"
 msgstr ""
 
-#: prefs.js:926
+#: prefs.js:1069
 msgid "Follow Custom Text Color"
 msgstr ""
 
-#: prefs.js:927
+#: prefs.js:1070
 msgid "Use the custom text color for the pop-up (if active)"
 msgstr ""
 
-#: prefs.js:935
+#: prefs.js:1078
 msgid "Use Custom Width"
 msgstr ""
 
-#: prefs.js:936
+#: prefs.js:1079
 msgid "Disable dynamic sizing for the pop-up"
 msgstr ""
 
-#: prefs.js:942
+#: prefs.js:1085
 msgid "Custom Width Value"
 msgstr ""
 
-#: prefs.js:985
+#: prefs.js:1128
 msgid "Show Vinyl"
 msgstr ""
 
-#: prefs.js:986
+#: prefs.js:1129
 msgid "Display the album art in the pop-up"
 msgstr ""
 
-#: prefs.js:992
+#: prefs.js:1135
 msgid "Square Vinyl Image"
 msgstr ""
 
-#: prefs.js:993
+#: prefs.js:1136
 msgid "Use a square album art (disables rotation)"
 msgstr ""
 
-#: prefs.js:1000
+#: prefs.js:1143
 msgid "Album Art Shadow"
 msgstr ""
 
-#: prefs.js:1001
+#: prefs.js:1144
 msgid "Show drop shadow behind the album art in the pop-up"
 msgstr ""
 
-#: prefs.js:1008
+#: prefs.js:1151
 msgid "Rotate Vinyl"
 msgstr ""
 
-#: prefs.js:1009
+#: prefs.js:1152
 msgid "Spin the album art when playing"
 msgstr ""
 
-#: prefs.js:1015
+#: prefs.js:1158
 msgid "Rotation Speed"
 msgstr ""
 
-#: prefs.js:1016
+#: prefs.js:1159
 msgid "Adjust the vinyl spin speed (Lower is slower, Default: 10)"
 msgstr ""
 
-#: prefs.js:1040
+#: prefs.js:1183
 msgid "Show Player Selector"
 msgstr ""
 
-#: prefs.js:1041
+#: prefs.js:1184
 msgid "Display active player icons in the pop-up"
 msgstr ""
 
-#: prefs.js:1047
+#: prefs.js:1190
 msgid "Player Selector Position"
 msgstr ""
 
-#: prefs.js:1048
+#: prefs.js:1191
 msgid "Where to place the player icons inside the pop-up"
 msgstr ""
 
-#: prefs.js:1049
+#: prefs.js:1192
 msgid "Top"
 msgstr ""
 
-#: prefs.js:1049
+#: prefs.js:1192
 msgid "Bottom"
 msgstr ""
 
-#: prefs.js:1049
+#: prefs.js:1192
 msgid "Left"
 msgstr ""
 
-#: prefs.js:1049
+#: prefs.js:1192
 msgid "Right"
 msgstr ""
 
-#: prefs.js:1056
+#: prefs.js:1199
 msgid "Hide Auto (Smart Selection)"
 msgstr ""
 
-#: prefs.js:1057
+#: prefs.js:1200
 msgid ""
 "Remove the automatic player selection entry from the player selector menu"
 msgstr ""
 
-#: prefs.js:1067
+#: prefs.js:1210
 msgid "Custom Control Buttons"
 msgstr ""
 
-#: prefs.js:1068
+#: prefs.js:1211
 msgid "Add up to two extra buttons in the expanded player's controls row."
 msgstr ""
 
-#: prefs.js:1069
+#: prefs.js:1212
 msgid ""
 "If both buttons are set to Seek, they act directly (Button 1 = −10s, Button "
 "2 = +10s). Otherwise Seek opens a sub-page."
 msgstr ""
 
-#: prefs.js:1074
+#: prefs.js:1217
 msgid "Show Shuffle and Loop"
 msgstr ""
 
-#: prefs.js:1075
+#: prefs.js:1218
 msgid "Display extra controls in the pop-up"
 msgstr ""
 
-#: prefs.js:1082
+#: prefs.js:1225
 msgid "Enable Custom Buttons"
 msgstr ""
 
-#: prefs.js:1083
+#: prefs.js:1226
 msgid "Show additional action buttons next to Shuffle and Loop"
 msgstr ""
 
-#: prefs.js:1088 prefs.js:1293
+#: prefs.js:1231 prefs.js:1434
 msgid "None"
 msgstr ""
 
-#: prefs.js:1089
+#: prefs.js:1232
 msgid "Volume Control"
 msgstr ""
 
-#: prefs.js:1090
+#: prefs.js:1233
 msgid "Seek ±10 Seconds"
 msgstr ""
 
-#: prefs.js:1091
+#: prefs.js:1234
 msgid "Audio Output Switcher"
 msgstr ""
 
-#: prefs.js:1092 src/uiExpandedPlayer.js:2370
+#: prefs.js:1235 src/uiExpandedPlayer.js:2370
 msgid "Sleep Timer"
 msgstr ""
 
-#: prefs.js:1093 src/uiExpandedPlayer.js:2448
+#: prefs.js:1236 src/uiExpandedPlayer.js:2448
 msgid "Playback Speed"
 msgstr ""
 
-#: prefs.js:1094
+#: prefs.js:1237
 msgid "Track History"
 msgstr ""
 
-#: prefs.js:1095 prefs.js:1302
+#: prefs.js:1238 prefs.js:1443
 msgid "Add to Playlist (Spotify)"
 msgstr ""
 
-#: prefs.js:1096
+#: prefs.js:1239
 msgid "Play a Playlist (Spotify)"
 msgstr ""
 
-#: prefs.js:1102
+#: prefs.js:1245
 msgid "Custom Button 1"
 msgstr ""
 
-#: prefs.js:1103
+#: prefs.js:1246
 msgid "Placed left of Shuffle."
 msgstr ""
 
-#: prefs.js:1111
+#: prefs.js:1254
 msgid "Custom Button 2"
 msgstr ""
 
-#: prefs.js:1112
+#: prefs.js:1255
 msgid "Placed right of Loop."
 msgstr ""
 
-#: prefs.js:1127
+#: prefs.js:1270
 msgid "Spotify"
 msgstr ""
 
-#: prefs.js:1128
+#: prefs.js:1271
 msgid "Playlist features in the pop-up player"
 msgstr ""
 
-#: prefs.js:1167
+#: prefs.js:1308
 msgid "Add to Playlist button (+)"
 msgstr ""
 
-#: prefs.js:1167
+#: prefs.js:1308
 msgid "Adds the current song to Liked Songs or a playlist"
 msgstr ""
 
-#: prefs.js:1168
+#: prefs.js:1309
 msgid "Play a Playlist button"
 msgstr ""
 
-#: prefs.js:1168
+#: prefs.js:1309
 msgid "Pick a playlist and start it in Spotify"
 msgstr ""
 
-#: prefs.js:1173
+#: prefs.js:1313
 msgid "Show playlists under the artist"
 msgstr ""
 
-#: prefs.js:1174
+#: prefs.js:1314
 msgid "\"In: Liked Songs · My Playlist\" in the pop-up"
 msgstr ""
 
-#: prefs.js:1180
+#: prefs.js:1320
 msgid "Playlist suggestions"
 msgstr ""
 
-#: prefs.js:1181
+#: prefs.js:1321
 msgid "★ best-matching playlists at the top of the Add to Playlist page"
 msgstr ""
 
-#: prefs.js:1201
+#: prefs.js:1341
 msgid "How to connect Spotify"
 msgstr ""
 
-#: prefs.js:1202
+#: prefs.js:1342
 msgid "One-time setup, about 2 minutes"
 msgstr ""
 
-#: prefs.js:1205
+#: prefs.js:1345
 msgid ""
 "1. Open the Spotify Developer Dashboard (button on the right) and log in."
 msgstr ""
 
-#: prefs.js:1206
+#: prefs.js:1346
 msgid "2. Click \"Create app\". Any name and description is fine."
 msgstr ""
 
-#: prefs.js:1207
+#: prefs.js:1347
 msgid "3. Redirect URI: http://127.0.0.1:8898/callback (click \"Add\")."
 msgstr ""
 
-#: prefs.js:1208
+#: prefs.js:1348
 msgid ""
 "4. Under \"Which API/SDKs are you planning to use?\" tick \"Web API\", "
 "accept the terms and save."
 msgstr ""
 
-#: prefs.js:1209
+#: prefs.js:1349
 msgid ""
 "5. Copy the \"Client ID\" from the app page and paste it in the box below, "
 "then press ✓."
 msgstr ""
 
-#: prefs.js:1210
+#: prefs.js:1350
 msgid ""
 "6. Turn on a Spotify button above, open the pop-up player, press it and "
 "choose \"Connect Spotify…\". Log in in the browser."
 msgstr ""
 
-#: prefs.js:1211
+#: prefs.js:1351
 msgid ""
 "Note: Spotify requires the account that creates the app to have Premium."
 msgstr ""
 
-#: prefs.js:1218
+#: prefs.js:1358
 msgid "Open Dashboard"
 msgstr ""
 
-#: prefs.js:1228
+#: prefs.js:1367
 msgid "Spotify Client ID"
 msgstr ""
 
-#: prefs.js:1250
+#: prefs.js:1388
 msgid "Spotify account"
 msgstr ""
 
-#: prefs.js:1251
+#: prefs.js:1389
 msgid "Disconnect"
 msgstr ""
 
-#: prefs.js:1255
+#: prefs.js:1393
 msgid "Not set up"
 msgstr ""
 
-#: prefs.js:1255
+#: prefs.js:1393
 msgid "Connected"
 msgstr ""
 
-#: prefs.js:1255
+#: prefs.js:1393
 msgid "Not connected — use Connect Spotify… in the pop-up"
 msgstr ""
 
-#: prefs.js:1283
+#: prefs.js:1424
 msgid "Controls"
 msgstr ""
 
-#: prefs.js:1289
+#: prefs.js:1430
 msgid "Mouse Actions"
 msgstr ""
 
-#: prefs.js:1294
+#: prefs.js:1435
 msgid "Play / Pause"
 msgstr ""
 
-#: prefs.js:1295
+#: prefs.js:1436
 msgid "Next Track"
 msgstr ""
 
-#: prefs.js:1296
+#: prefs.js:1437
 msgid "Previous Track"
 msgstr ""
 
-#: prefs.js:1297
+#: prefs.js:1438
 msgid "Open Player App"
 msgstr ""
 
-#: prefs.js:1298
+#: prefs.js:1439
 msgid "Open Menu"
 msgstr ""
 
-#: prefs.js:1299
+#: prefs.js:1440
 msgid "Select Player"
 msgstr ""
 
-#: prefs.js:1300
+#: prefs.js:1441
 msgid "Open Settings"
 msgstr ""
 
-#: prefs.js:1301
+#: prefs.js:1442
 msgid "Close Player App"
 msgstr ""
 
-#: prefs.js:1319
+#: prefs.js:1460
 msgid "Left Click"
 msgstr ""
 
-#: prefs.js:1325
+#: prefs.js:1466
 msgid "Double Click"
 msgstr ""
 
-#: prefs.js:1331
+#: prefs.js:1472
 msgid "Middle Click"
 msgstr ""
 
-#: prefs.js:1337
+#: prefs.js:1478
 msgid "Right Click"
 msgstr ""
 
-#: prefs.js:1344
+#: prefs.js:1485
 msgid "Hover Action"
 msgstr ""
 
-#: prefs.js:1352
+#: prefs.js:1493
 msgid "Hover Delay (ms)"
 msgstr ""
 
-#: prefs.js:1368
+#: prefs.js:1509
 msgid "Scroll Controls"
 msgstr ""
 
-#: prefs.js:1373
+#: prefs.js:1514
 msgid "Enable Scroll Controls"
 msgstr "スクロールによる操作を有効化"
 
-#: prefs.js:1374
+#: prefs.js:1515
 msgid "Change Tracks, Volume or Media Player using scroll wheel or touchpad"
 msgstr ""
 "ホイールやタッチパッドを使用して、トラック、音量、またはプレーヤーを変更する"
 
-#: prefs.js:1380
+#: prefs.js:1521
 msgid "Scroll Action"
 msgstr "スクロール操作"
 
-#: prefs.js:1381
+#: prefs.js:1522
 msgid "Choose what scrolling on the pill should do"
 msgstr "スクロール時のピルの挙動を選択してください"
 
-#: prefs.js:1382
+#: prefs.js:1523
 msgid "Change Track"
 msgstr "トラックを変更"
 
-#: prefs.js:1382
+#: prefs.js:1523
 msgid "Change Volume"
 msgstr "音量を変更"
 
-#: prefs.js:1382
+#: prefs.js:1523
 msgid "Switch Player"
 msgstr "プレーヤーを変える"
 
-#: prefs.js:1382
+#: prefs.js:1523
 msgid "Seek ±10s"
 msgstr ""
 
-#: prefs.js:1390
+#: prefs.js:1531
 msgid "Volume Scroll Target"
 msgstr ""
 
-#: prefs.js:1391
+#: prefs.js:1532
 msgid "Choose which sound source to control when scrolling volume"
 msgstr ""
 
-#: prefs.js:1392
+#: prefs.js:1533
 msgid "System Master Volume"
 msgstr ""
 
-#: prefs.js:1392
+#: prefs.js:1533
 msgid "Active Media App Volume"
 msgstr ""
 
-#: prefs.js:1407
+#: prefs.js:1548
 msgid "Invert Scroll Direction"
 msgstr "スクロール方向を反転"
 
-#: prefs.js:1408
+#: prefs.js:1549
 msgid "Swap up/down scrolling for track and volume actions"
 msgstr "トラックと音量の操作における上下スクロールを入れ替える"
 
-#: prefs.js:1415
+#: prefs.js:1556
 msgid "Scroll Animation"
 msgstr ""
 
-#: prefs.js:1416
+#: prefs.js:1557
 msgid "Animate the pill with a jump effect when scrolling"
 msgstr ""
 
-#: prefs.js:1422
+#: prefs.js:1563
 msgid "Invert Scroll Animation"
 msgstr "スクロールアニメーションを反転"
 
-#: prefs.js:1423
+#: prefs.js:1564
 msgid "Direction of the jump effect (Natural vs Traditional)"
 msgstr ""
 
-#: prefs.js:1442
+#: prefs.js:1583
 msgid "On-Pill Buttons (Tablet Mode)"
 msgstr ""
 
-#: prefs.js:1447
+#: prefs.js:1588
 msgid "Tablet Mode Controls"
 msgstr ""
 
-#: prefs.js:1448
+#: prefs.js:1589
 msgid "Show media buttons directly on the pill"
 msgstr ""
 
-#: prefs.js:1450
+#: prefs.js:1591
 msgid "Off"
 msgstr ""
 
-#: prefs.js:1450
+#: prefs.js:1591
 msgid "Skip Only"
 msgstr ""
 
-#: prefs.js:1450
+#: prefs.js:1591
 msgid "Play/Pause Only"
 msgstr ""
 
-#: prefs.js:1450
+#: prefs.js:1591
 msgid "All Controls"
 msgstr ""
 
-#: prefs.js:1456
+#: prefs.js:1597
 msgid "Controls Position"
 msgstr ""
 
-#: prefs.js:1457
+#: prefs.js:1598
 msgid "Where to place the tablet controls on the pill"
 msgstr ""
 
-#: prefs.js:1458
+#: prefs.js:1599
 msgid "Before Text"
 msgstr ""
 
-#: prefs.js:1458
+#: prefs.js:1599
 msgid "After Text"
 msgstr ""
 
-#: prefs.js:1458
+#: prefs.js:1599
 msgid "After Visualizer"
 msgstr ""
 
-#: prefs.js:1477
+#: prefs.js:1618
 msgid "Lyrics"
 msgstr ""
 
-#: prefs.js:1484
+#: prefs.js:1625
 msgid "Interactive Pop-up Lyrics"
 msgstr ""
 
-#: prefs.js:1485
+#: prefs.js:1626
 msgid ""
 "Tip: Clicking the album art or vinyl in the expanded player pop-up instantly "
 "opens the synchronized lyrics view!"
 msgstr ""
 
-#: prefs.js:1493
+#: prefs.js:1634
 msgid "Lyrics & Karaoke"
 msgstr ""
 
-#: prefs.js:1494
+#: prefs.js:1635
 msgid "Real-time synchronized lyrics with multi-provider karaoke support."
 msgstr ""
 
-#: prefs.js:1499
+#: prefs.js:1640
 msgid "Lyrics Display"
 msgstr ""
 
-#: prefs.js:1500
+#: prefs.js:1641
 msgid "Show real-time synchronized lyrics for current track."
 msgstr ""
 
-#: prefs.js:1506
+#: prefs.js:1647
 msgid "Word-level Karaoke in Pill"
 msgstr ""
 
-#: prefs.js:1507
+#: prefs.js:1648
 msgid ""
 "Highlight individual words on the main pill when available (pop-up always "
 "uses word-level)."
 msgstr ""
 
-#: prefs.js:1513
+#: prefs.js:1654
 msgid "Lyrics language preference"
 msgstr ""
 
-#: prefs.js:1514
+#: prefs.js:1655
 msgid "When multiple versions exist"
 msgstr ""
 
-#: prefs.js:1515
+#: prefs.js:1656
 msgid "Auto"
 msgstr ""
 
-#: prefs.js:1515
+#: prefs.js:1656
 msgid "Prefer original script"
 msgstr ""
 
-#: prefs.js:1515
+#: prefs.js:1656
 msgid "Prefer Latin"
 msgstr ""
 
-#: prefs.js:1521
+#: prefs.js:1662
 msgid "Lyrics Fade-in Effect"
 msgstr ""
 
-#: prefs.js:1522
+#: prefs.js:1663
 msgid "Smoothly fade in new lyric lines"
 msgstr ""
 
-#: prefs.js:1529
+#: prefs.js:1670
 msgid "Fade Duration (ms)"
 msgstr ""
 
-#: prefs.js:1547
+#: prefs.js:1691
 msgid "Local & Imported Lyrics"
 msgstr ""
 
-#: prefs.js:1549
+#: prefs.js:1693
 msgid ""
 "Sidecar .lrc, .ttml, and .txt files placed next to local audio files are "
 "detected automatically. You can also select a lyrics folder or manually "
 "import lyrics for any song below."
 msgstr ""
 
-#: prefs.js:1555
+#: prefs.js:1699
 msgid "Local Lyrics Folder"
 msgstr ""
 
-#: prefs.js:1556 prefs.js:1573 prefs.js:1588 prefs.js:1592
+#: prefs.js:1700 prefs.js:1717 prefs.js:1732 prefs.js:1736
 #, fuzzy
 #| msgid "No image selected"
 msgid "No folder selected"
 msgstr "画像が選択されていません"
 
-#: prefs.js:1566
+#: prefs.js:1710
 msgid "Select Lyrics Folder"
 msgstr ""
 
-#: prefs.js:1611
+#: prefs.js:1755
 msgid "Target Song"
 msgstr ""
 
-#: prefs.js:1612
+#: prefs.js:1756
 msgid "Choose a recent song or enter custom title & artist"
 msgstr ""
 
-#: prefs.js:1617
+#: prefs.js:1761
 msgid "Track Title"
 msgstr ""
 
-#: prefs.js:1620
+#: prefs.js:1764
 msgid "Artist Name"
 msgstr ""
 
-#: prefs.js:1641
+#: prefs.js:1785
 msgid "Current / Last: "
 msgstr ""
 
-#: prefs.js:1645
+#: prefs.js:1789
 msgid "Custom / Detect from File"
 msgstr ""
 
-#: prefs.js:1687
+#: prefs.js:1831
 msgid "Imported Lyrics"
 msgstr ""
 
-#: prefs.js:1700
+#: prefs.js:1844
 msgid "No manually imported lyrics yet"
 msgstr ""
 
-#: prefs.js:1701
+#: prefs.js:1845
 msgid ""
 "Use \"Import Lyrics File…\" above to attach a .lrc, .ttml, or .txt file to a "
 "song."
 msgstr ""
 
-#: prefs.js:1711
+#: prefs.js:1855
 msgid "Unknown Track"
 msgstr ""
 
-#: prefs.js:1750
+#: prefs.js:1894
 msgid "Import Lyrics File (.lrc, .ttml, .txt)"
 msgstr ""
 
-#: prefs.js:1752
+#: prefs.js:1896
 msgid "Lyrics Files (*.lrc, *.ttml, *.txt)"
 msgstr ""
 
-#: prefs.js:1840
+#: prefs.js:1984
 #, javascript-format
 msgid "Imported lyrics for \"%s\""
 msgstr ""
 
-#: prefs.js:1846
+#: prefs.js:1990
 msgid "Import Lyrics File…"
 msgstr ""
 
-#: prefs.js:1847
+#: prefs.js:1991
 msgid "Select a local .lrc, .ttml, or .txt lyrics file for the target song"
 msgstr ""
 
-#: prefs.js:1852
+#: prefs.js:1996
 msgid "Choose File…"
 msgstr ""
 
-#: prefs.js:1942
+#: prefs.js:2086
 msgid "Style & Layout"
 msgstr ""
 
-#: prefs.js:1948
+#: prefs.js:2092
 msgid "Custom Colors"
 msgstr ""
 
-#: prefs.js:1953
+#: prefs.js:2097
 msgid "Light Mode"
 msgstr "ライトモード"
 
-#: prefs.js:1954
+#: prefs.js:2098
 msgid "Use a bright pastel palette for dynamic backgrounds and dark text/icons"
 msgstr ""
 "動的な背景に明るいパステルパレットを使用し、暗いテキストとアイコンを使用しま"
 "す"
 
-#: prefs.js:1961
+#: prefs.js:2105
 msgid "Sync GNOME Accent Color"
 msgstr ""
 
-#: prefs.js:1962
+#: prefs.js:2106
 msgid "Dynamically change the GNOME Shell accent color to match the album art"
 msgstr ""
 
-#: prefs.js:1969
+#: prefs.js:2113
 msgid "Use Custom Colors"
 msgstr ""
 
-#: prefs.js:1970
+#: prefs.js:2114
 msgid "Override dynamic colors"
 msgstr ""
 
-#: prefs.js:1976
+#: prefs.js:2120
 msgid "Background Color"
 msgstr ""
 
-#: prefs.js:1981
+#: prefs.js:2125
 msgid "Text Color"
 msgstr ""
 
-#: prefs.js:1986
+#: prefs.js:2130
 msgid "Visualizer Color"
 msgstr ""
 
-#: prefs.js:2007
+#: prefs.js:2151
 #, javascript-format
 msgid "Please install %s for dynamic blur."
 msgstr ""
 
-#: prefs.js:2007 prefs.js:2026
+#: prefs.js:2151 prefs.js:2170
 msgid "and"
 msgstr ""
 
-#: prefs.js:2015
+#: prefs.js:2159
 msgid "Dynamic Blur (Blur my Shell)"
 msgstr "動的ブラー (Blur my Shell)"
 
-#: prefs.js:2017
+#: prefs.js:2161
 msgid "Apply native Dual Kawase Gaussian blur behind the pill and pop-up."
 msgstr ""
 
-#: prefs.js:2018
+#: prefs.js:2162
 msgid ""
 "Apply Gaussian blur behind the pill and pop-up using Blur my Shell or gnome-"
 "rounded-blur."
@@ -1048,32 +1124,32 @@ msgstr ""
 "Blur my Shell または gnome-rounded-blur を使用して、ピルとポップアップの背後"
 "にガウスぼかしを適用します。"
 
-#: prefs.js:2026
+#: prefs.js:2170
 #, javascript-format
 msgid "Note: Dynamic blur requires %s to be installed."
 msgstr ""
 
-#: prefs.js:2040
+#: prefs.js:2184
 msgid "Enable Blur for Pill"
 msgstr "ピルのブラーを有効化"
 
-#: prefs.js:2041
+#: prefs.js:2185
 msgid "Blur the background behind the music pill"
 msgstr "ミュージックピルの背後の背景をぼかす"
 
-#: prefs.js:2052
+#: prefs.js:2196
 msgid "Enable Blur for Pop-up"
 msgstr "ポップアップのブラーを有効化"
 
-#: prefs.js:2053
+#: prefs.js:2197
 msgid "Blur the background behind the expanded player pop-up"
 msgstr "展開されたプレーヤーポップアップの背後の背景をぼかす"
 
-#: prefs.js:2064
+#: prefs.js:2208
 msgid "Tint Blur with Album Art Color"
 msgstr "アルバムアートの色でブラーを着色"
 
-#: prefs.js:2065
+#: prefs.js:2209
 msgid ""
 "Blend dynamic album colors over the blurred background instead of neutral "
 "frosted glass"
@@ -1081,293 +1157,293 @@ msgstr ""
 "無彩色のすりガラスの代わりに、ぼかした背景に動的なアルバムカラーをブレンドし"
 "ます"
 
-#: prefs.js:2071
+#: prefs.js:2215
 msgid "Blur Radius (Sigma)"
 msgstr "ブラー半径 (Sigma)"
 
-#: prefs.js:2072 prefs.js:2091
+#: prefs.js:2216 prefs.js:2235
 msgid "Strength of the Gaussian blur effect"
 msgstr "ガウスぼかし効果の強さ"
 
-#: prefs.js:2081
+#: prefs.js:2225
 msgid "Follow Blur my Shell Pipelines"
 msgstr ""
 
-#: prefs.js:2082
+#: prefs.js:2226
 msgid "Use the blur pipelines and effects configured in Blur my Shell"
 msgstr ""
 
-#: prefs.js:2090
+#: prefs.js:2234
 msgid "Controlled by Blur my Shell pipeline"
 msgstr ""
 
-#: prefs.js:2100
+#: prefs.js:2244
 msgid "Blur my Shell Extension"
 msgstr "Blur my Shell 拡張機能"
 
-#: prefs.js:2102
+#: prefs.js:2246
 msgid "Native Dual Kawase blur backend active (v76+)"
 msgstr ""
 
-#: prefs.js:2103
+#: prefs.js:2247
 msgid "Recommended for native Wayland dynamic blur"
 msgstr "Wayland ネイティブの動的ブラーに推奨"
 
-#: prefs.js:2106
+#: prefs.js:2250
 msgid "GitHub"
 msgstr "GitHub"
 
-#: prefs.js:2116
+#: prefs.js:2260
 msgid "gnome-rounded-blur Library"
 msgstr "gnome-rounded-blur ライブラリ"
 
-#: prefs.js:2117
+#: prefs.js:2261
 msgid "Installation guide for native rounded corners blur"
 msgstr "ネイティブ角丸ブラーのインストールガイド"
 
-#: prefs.js:2120
+#: prefs.js:2264
 msgid "Guide"
 msgstr "ガイド"
 
-#: prefs.js:2167
+#: prefs.js:2311
 msgid "Background and Transparency"
 msgstr ""
 
-#: prefs.js:2172
+#: prefs.js:2316
 msgid "Enable Transparency"
 msgstr ""
 
-#: prefs.js:2173
+#: prefs.js:2317
 msgid "Switch between a solid theme background and a custom transparent look"
 msgstr ""
 
-#: prefs.js:2179
+#: prefs.js:2323
 msgid "Background Opacity"
 msgstr ""
 
-#: prefs.js:2180
+#: prefs.js:2324
 msgid "Adjust transparency level"
 msgstr ""
 
-#: prefs.js:2189
+#: prefs.js:2333
 msgid "Apply to Album Art"
 msgstr ""
 
-#: prefs.js:2195
+#: prefs.js:2339
 msgid "Apply to Text"
 msgstr ""
 
-#: prefs.js:2201
+#: prefs.js:2345
 msgid "Apply to Visualizer"
 msgstr ""
 
-#: prefs.js:2210
+#: prefs.js:2354
 msgid "Main Pill Shadow"
 msgstr ""
 
-#: prefs.js:2215
+#: prefs.js:2359
 msgid "Corner Radius"
 msgstr ""
 
-#: prefs.js:2216
+#: prefs.js:2360
 msgid "Roundness of the widget edges (0 = Square, 25 = Pill)"
 msgstr ""
 
-#: prefs.js:2225
+#: prefs.js:2369
 msgid "Outer Edge Margin"
 msgstr ""
 
-#: prefs.js:2226
+#: prefs.js:2370
 msgid "Spacing before the album art and after the visualizer"
 msgstr ""
 
-#: prefs.js:2234
+#: prefs.js:2378
 msgid "Show Pill Outline"
 msgstr ""
 
-#: prefs.js:2235
+#: prefs.js:2379
 msgid "Display a subtle border around the main pill"
 msgstr ""
 
-#: prefs.js:2246
+#: prefs.js:2390
 msgid "Shadow Intensity"
 msgstr ""
 
-#: prefs.js:2255
+#: prefs.js:2399
 msgid "Shadow Blur"
 msgstr ""
 
-#: prefs.js:2267
+#: prefs.js:2411
 msgid "Audio Visualizers"
 msgstr ""
 
-#: prefs.js:2272
+#: prefs.js:2416
 msgid "Visualizer Animation"
 msgstr ""
 
-#: prefs.js:2273
+#: prefs.js:2417
 msgid "Select the style of the audio reaction bars"
 msgstr ""
 
-#: prefs.js:2276
+#: prefs.js:2420
 msgid "Off (Disabled)"
 msgstr ""
 
-#: prefs.js:2277
+#: prefs.js:2421
 msgid "Wave (Smooth)"
 msgstr ""
 
-#: prefs.js:2278
+#: prefs.js:2422
 msgid "Beat (Jumpy)"
 msgstr ""
 
-#: prefs.js:2279
+#: prefs.js:2423
 msgid "Real-Time (Cava needed)"
 msgstr ""
 
-#: prefs.js:2285
+#: prefs.js:2429
 msgid ""
 "Note: 'Real-Time' mode requires the 'cava' package to be installed on your "
 "Linux system."
 msgstr ""
 
-#: prefs.js:2298
+#: prefs.js:2442
 msgid "Visualizer Bar Count"
 msgstr ""
 
-#: prefs.js:2299
+#: prefs.js:2443
 msgid "Number of bars displayed in the animation"
 msgstr ""
 
-#: prefs.js:2308
+#: prefs.js:2452
 msgid "Visualizer Bar Width"
 msgstr ""
 
-#: prefs.js:2309
+#: prefs.js:2453
 msgid "Thickness of individual bars (pixels)"
 msgstr ""
 
-#: prefs.js:2318
+#: prefs.js:2462
 msgid "Visualizer Height"
 msgstr ""
 
-#: prefs.js:2319
+#: prefs.js:2463
 msgid "Maximum height of the visualizer (auto-clamped to pill height)"
 msgstr ""
 
-#: prefs.js:2328
+#: prefs.js:2472
 msgid "Visualizer Margin"
 msgstr ""
 
-#: prefs.js:2329
+#: prefs.js:2473
 msgid "Distance between the text and the wave animation"
 msgstr ""
 
-#: prefs.js:2349
+#: prefs.js:2493
 msgid "Show Visualizer in Pop-up"
 msgstr ""
 
-#: prefs.js:2350
+#: prefs.js:2494
 msgid "Enable audio visualizer bars inside the expanded player"
 msgstr ""
 
-#: prefs.js:2356
+#: prefs.js:2500
 msgid "Hide Pill Visualizer"
 msgstr ""
 
-#: prefs.js:2357
+#: prefs.js:2501
 msgid "Creates a \"moving\" effect by hiding the main pill visualizer"
 msgstr ""
 
-#: prefs.js:2364
+#: prefs.js:2508
 msgid "Popup Visualizer Bar Count"
 msgstr ""
 
-#: prefs.js:2373
+#: prefs.js:2517
 msgid "Popup Visualizer Bar Width"
 msgstr ""
 
-#: prefs.js:2382
+#: prefs.js:2526
 msgid "Popup Visualizer Height"
 msgstr ""
 
-#: prefs.js:2401
+#: prefs.js:2545
 msgid "System & Reset"
 msgstr ""
 
-#: prefs.js:2407
+#: prefs.js:2551
 msgid "System"
 msgstr ""
 
-#: prefs.js:2412
+#: prefs.js:2556
 msgid "Hide Default GNOME Player"
 msgstr ""
 
-#: prefs.js:2413
+#: prefs.js:2557
 msgid "Remove the duplicate built-in media controls"
 msgstr ""
 
-#: prefs.js:2419
+#: prefs.js:2563
 msgid "Game Mode"
 msgstr ""
 
-#: prefs.js:2420
+#: prefs.js:2564
 msgid "Disable animations when a fullscreen app is active"
 msgstr ""
 
-#: prefs.js:2426
+#: prefs.js:2570
 msgid "Slow Player Workaround"
 msgstr ""
 
-#: prefs.js:2427
+#: prefs.js:2571
 msgid "Adds a slight delay to track changes (fixes sync issues)"
 msgstr ""
 
-#: prefs.js:2433
+#: prefs.js:2577
 msgid "Player Filter Mode"
 msgstr ""
 
-#: prefs.js:2434
+#: prefs.js:2578
 msgid "Choose how to filter media players (e.g. browsers)"
 msgstr ""
 
-#: prefs.js:2437
+#: prefs.js:2581
 msgid "Off (Allow All)"
 msgstr ""
 
-#: prefs.js:2438
+#: prefs.js:2582
 msgid "Blacklist (Exclude listed)"
 msgstr ""
 
-#: prefs.js:2439
+#: prefs.js:2583
 msgid "Whitelist (Only allow listed)"
 msgstr ""
 
-#: prefs.js:2445
+#: prefs.js:2589
 msgid "Filtered Players (comma separated)"
 msgstr ""
 
-#: prefs.js:2452
+#: prefs.js:2596
 msgid "Detected Players"
 msgstr ""
 
-#: prefs.js:2453
+#: prefs.js:2597
 msgid "Click an active player to add it to the filter list"
 msgstr ""
 
-#: prefs.js:2499
+#: prefs.js:2643
 msgid "No players found"
 msgstr ""
 
-#: prefs.js:2535
+#: prefs.js:2679
 msgid "How to find the correct App ID?"
 msgstr ""
 
-#: prefs.js:2536
+#: prefs.js:2680
 msgid "Click here for a quick guide and examples"
 msgstr ""
 
-#: prefs.js:2541
+#: prefs.js:2685
 msgid ""
 "To allow the extension to open/close your player, you need to provide its "
 "exact window name (App ID).\n"
@@ -1388,151 +1464,151 @@ msgid ""
 "5. Press Esc to close the debugger."
 msgstr ""
 
-#: prefs.js:2569
+#: prefs.js:2713
 msgid "Saved App Mappings"
 msgstr ""
 
-#: prefs.js:2570
+#: prefs.js:2714
 msgid "Edit the target App ID for manually mapped players, or remove them."
 msgstr ""
 
-#: prefs.js:2575
+#: prefs.js:2719
 msgid "Running Players Detection"
 msgstr ""
 
-#: prefs.js:2576
+#: prefs.js:2720
 msgid "Click on a detected player to automatically fill the mapping."
 msgstr ""
 
-#: prefs.js:2592
+#: prefs.js:2736
 msgid "Refresh List"
 msgstr ""
 
-#: prefs.js:2593
+#: prefs.js:2737
 msgid "Click to scan for active players again"
 msgstr ""
 
-#: prefs.js:2632
+#: prefs.js:2776
 msgid "No active players detected. Open a music app first!"
 msgstr ""
 
-#: prefs.js:2634
+#: prefs.js:2778
 msgid "Select a player to help the extension identify it:"
 msgstr ""
 
-#: prefs.js:2653
+#: prefs.js:2797
 msgid "Use This"
 msgstr ""
 
-#: prefs.js:2698
+#: prefs.js:2842
 msgid "No manual mappings saved."
 msgstr ""
 
-#: prefs.js:2703
+#: prefs.js:2847
 msgid "Type the correct App ID, then hit Enter or click the Save icon!"
 msgstr ""
 
-#: prefs.js:2722
+#: prefs.js:2866
 msgid "Save App ID"
 msgstr ""
 
-#: prefs.js:2757
+#: prefs.js:2901
 msgid "Delete Mapping"
 msgstr ""
 
-#: prefs.js:2793
+#: prefs.js:2937
 msgid "Backup & Restore"
 msgstr ""
 
-#: prefs.js:2796
+#: prefs.js:2940
 msgid "Export Settings"
 msgstr ""
 
-#: prefs.js:2798
+#: prefs.js:2942
 msgid "Export"
 msgstr ""
 
-#: prefs.js:2805
+#: prefs.js:2949
 msgid "Save Settings"
 msgstr ""
 
-#: prefs.js:2823
+#: prefs.js:2967
 msgid "Import Settings"
 msgstr ""
 
-#: prefs.js:2825
+#: prefs.js:2969
 msgid "Import"
 msgstr ""
 
-#: prefs.js:2827
+#: prefs.js:2971
 msgid "Open Settings Backup"
 msgstr ""
 
-#: prefs.js:2862
+#: prefs.js:3006
 msgid "Art Cache"
 msgstr ""
 
-#: prefs.js:2893
+#: prefs.js:3037
 msgid "covers cached"
 msgstr ""
 
-#: prefs.js:2896
+#: prefs.js:3040
 msgid "Album Art Cache"
 msgstr ""
 
-#: prefs.js:2902
+#: prefs.js:3046
 msgid "Clear"
 msgstr ""
 
-#: prefs.js:2929
+#: prefs.js:3073
 msgid "Danger Zone"
 msgstr ""
 
-#: prefs.js:2932
+#: prefs.js:3076
 msgid "Factory Reset"
 msgstr ""
 
-#: prefs.js:2936
+#: prefs.js:3080
 msgid "Reset All"
 msgstr ""
 
-#: prefs.js:2958
+#: prefs.js:3102
 msgid "About"
 msgstr ""
 
-#: prefs.js:2964
+#: prefs.js:3108
 msgid "Support the Project"
 msgstr ""
 
-#: prefs.js:2986
+#: prefs.js:3130
 msgid "Source Code"
 msgstr ""
 
-#: prefs.js:2987
+#: prefs.js:3131
 msgid "Report bugs or view source on GitHub"
 msgstr ""
 
-#: prefs.js:3001
+#: prefs.js:3145
 msgid "Support on Ko-fi"
 msgstr ""
 
-#: prefs.js:3002
+#: prefs.js:3146
 msgid "Buy me a coffee on Ko-fi"
 msgstr ""
 
-#: prefs.js:3006 prefs.js:3022
+#: prefs.js:3150 prefs.js:3166
 msgid "Open"
 msgstr ""
 
-#: prefs.js:3017
+#: prefs.js:3161
 msgid "Buy Me a Coffee"
 msgstr ""
 
-#: prefs.js:3018
+#: prefs.js:3162
 msgid "Support via BuyMeACoffee"
 msgstr ""
 
-#: prefs.js:3036
+#: prefs.js:3180
 msgid "What's New"
 msgstr ""
 
@@ -1546,20 +1622,20 @@ msgid ""
 "dynamic blur."
 msgstr ""
 
-#: src/controller.js:1980
+#: src/controller.js:1986
 msgid "Unknown Player"
 msgstr ""
 
-#: src/controller.js:1981
+#: src/controller.js:1987
 msgid "No active media"
 msgstr ""
 
-#: src/controller.js:2759
+#: src/controller.js:2766
 msgid "Auto (Smart)"
 msgstr ""
 
-#: src/controller.js:2779 src/controller.js:2803 src/controller.js:2832
-#: src/controller.js:2864
+#: src/controller.js:2786 src/controller.js:2810 src/controller.js:2839
+#: src/controller.js:2871
 msgid "Not supported"
 msgstr ""
 
@@ -1740,15 +1816,15 @@ msgstr ""
 msgid "Clear History"
 msgstr ""
 
-#: src/uiMusicPill.js:1156 src/uiMusicPill.js:1635
+#: src/uiMusicPill.js:1161 src/uiMusicPill.js:1644
 msgid "No Media"
 msgstr ""
 
-#: src/uiMusicPill.js:1636
+#: src/uiMusicPill.js:1645
 msgid "Waiting for playback..."
 msgstr ""
 
-#: src/uiMusicPill.js:2011
+#: src/uiMusicPill.js:2038
 msgid "Loading..."
 msgstr ""
 
