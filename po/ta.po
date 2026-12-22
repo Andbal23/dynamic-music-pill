@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 23:25+0000\n"
+"POT-Creation-Date: 2026-12-22 23:37+0000\n"
 "PO-Revision-Date: 2026-06-29 09:02+0000\n"
 "Last-Translator: தமிழ்நேரம் <tamilneram247@gmail.com>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/dynamic-music-pill/"
@@ -19,11 +19,11 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 2026.7.dev0\n"
 
-#: prefs.js:458
+#: prefs.js:459
 msgid "Lyrics Sources"
 msgstr ""
 
-#: prefs.js:459
+#: prefs.js:460
 msgid ""
 "Online sources are used from top to bottom. Local, imported, and player-"
 "provided synced lyrics always come first."
@@ -39,496 +39,504 @@ msgid ""
 "only has line-by-line lyrics"
 msgstr ""
 
-#: prefs.js:470 prefs.js:471
+#: prefs.js:471 prefs.js:474 prefs.js:476
 msgid "Often word-by-word"
 msgstr ""
 
-#: prefs.js:473
-msgid "Line-by-line"
+#: prefs.js:472
+msgid "Includes BetterLyrics and lrc.red (formerly BiniLyrics)"
 msgstr ""
 
-#: prefs.js:474
+#: prefs.js:477
 msgid "Large Asian catalog. Not reachable from every country."
 msgstr ""
 
-#: prefs.js:513
+#: prefs.js:480
+msgid "No timing"
+msgstr ""
+
+#: prefs.js:481
+msgid "Pop-up only, used when no other source has timed lyrics"
+msgstr ""
+
+#: prefs.js:520
 msgid "Move Up"
 msgstr ""
 
-#: prefs.js:517
+#: prefs.js:524
 msgid "Move Down"
 msgstr ""
 
-#: prefs.js:675
+#: prefs.js:682
 msgid "Main Pill"
 msgstr "முக்கிய மாத்திரை"
 
-#: prefs.js:681
+#: prefs.js:688
 msgid "General Settings"
 msgstr "பொது அமைப்புகள்"
 
-#: prefs.js:686
+#: prefs.js:693
 msgid "Always ON"
 msgstr "எப்போதும் இயக்கத்தில் இருக்கும்"
 
-#: prefs.js:687
+#: prefs.js:694
 msgid "Retain last known track and keep pill visible after closing the player"
 msgstr ""
 "கடைசியாக அறியப்பட்ட டிராக்கைத் தக்கவைத்து, பிளேயரை மூடிய பிறகு மாத்திரையைப் பார்க்கவும்"
 
-#: prefs.js:695
+#: prefs.js:702
 msgid "Show Album Art"
 msgstr "ஆல்பம் கலையைக் காட்டு"
 
-#: prefs.js:696
+#: prefs.js:703
 msgid "Display the cover art of the currently playing song"
 msgstr "தற்போது இசைக்கப்படும் பாடலின் அட்டைப்படத்தைக் காட்டு"
 
-#: prefs.js:701
+#: prefs.js:708
 msgid "Fallback Album Art"
 msgstr "ஃபால்பேக் ஆல்பம் கலை"
 
-#: prefs.js:702 prefs.js:742 prefs.js:746
+#: prefs.js:709 prefs.js:749 prefs.js:753
 msgid "No image selected"
 msgstr "படம் எதுவும் தேர்ந்தெடுக்கப்படவில்லை"
 
-#: prefs.js:712
+#: prefs.js:719
 msgid "Select Fallback Image"
 msgstr "ஃபால்பேக் படத்தைத் தேர்ந்தெடுக்கவும்"
 
-#: prefs.js:761
+#: prefs.js:768
 msgid "Top Line"
 msgstr ""
 
-#: prefs.js:762
+#: prefs.js:769
 msgid "Shows the title when the player reports no album"
 msgstr ""
 
-#: prefs.js:764
+#: prefs.js:771
 #, fuzzy
 #| msgid "Track History"
 msgid "Title"
 msgstr "தட வரலாறு"
 
-#: prefs.js:764 prefs.js:784
+#: prefs.js:771 prefs.js:791
 msgid "Album"
 msgstr ""
 
-#: prefs.js:764
+#: prefs.js:771
 msgid "Title • Album"
 msgstr ""
 
-#: prefs.js:769
+#: prefs.js:776
 msgid "Show Artist"
 msgstr "கலைஞரைக் காட்டு"
 
-#: prefs.js:770
+#: prefs.js:777
 msgid "Show the artist name in the main music pill"
 msgstr "முக்கிய இசை மாத்திரையில் கலைஞரின் பெயரைக் காட்டு"
 
-#: prefs.js:776
+#: prefs.js:783
 msgid "Inline Artist"
 msgstr "இன்லைன் கலைஞர்"
 
-#: prefs.js:777
+#: prefs.js:784
 msgid "Show \"Title • Artist\" when the widget is squeezed"
 msgstr "விட்செட்டை அழுத்தும் போது \"தலைப்பு • கலைஞர்\" என்பதைக் காட்டு"
 
-#: prefs.js:782
+#: prefs.js:789
 #, fuzzy
 #| msgid "Bottom"
 msgid "Bottom Line"
 msgstr "கீழே"
 
-#: prefs.js:783
+#: prefs.js:790
 #, fuzzy
 #| msgid "Show the artist name in the main music pill"
 msgid "Shows the artist when the player reports no album"
 msgstr "முக்கிய இசை மாத்திரையில் கலைஞரின் பெயரைக் காட்டு"
 
-#: prefs.js:784
+#: prefs.js:791
 #, fuzzy
 #| msgid "Show Artist"
 msgid "Artist"
 msgstr "கலைஞரைக் காட்டு"
 
-#: prefs.js:784
+#: prefs.js:791
 msgid "Artist • Album"
 msgstr ""
 
-#: prefs.js:792
+#: prefs.js:799
 msgid "Compact Mode (Hide Text)"
 msgstr "கச்சிதமான பயன்முறை (உரையை மறை)"
 
-#: prefs.js:793
+#: prefs.js:800
 msgid "Hide title and artist"
 msgstr "தலைப்பையும் கலைஞரையும் மறை"
 
-#: prefs.js:801
+#: prefs.js:808
 msgid "Scrolling Text"
 msgstr "ச்க்ரோலிங் உரை"
 
-#: prefs.js:802
+#: prefs.js:809
 msgid "Animate long track titles and artist names"
 msgstr "நீண்ட பாடல் தலைப்புகள் மற்றும் கலைஞர் பெயர்களை அனிமேட் செய்யவும்"
 
-#: prefs.js:808
+#: prefs.js:815
 msgid "Scroll Only on Hover"
 msgstr "ஓவரில் மட்டும் உருட்டவும்"
 
-#: prefs.js:809
+#: prefs.js:816
 msgid "Text stays still until you hover the pill"
 msgstr "மாத்திரையை எடுத்து வைக்கும் வரை உரை அசையாமல் இருக்கும்"
 
-#: prefs.js:816
+#: prefs.js:823
 msgid "Freeze Scroll on Pause"
 msgstr "இடைநிறுத்தத்தில் உருட்டலை முடக்கு"
 
-#: prefs.js:817
+#: prefs.js:824
 msgid "Stop the text scrolling animation when the media player is paused"
 msgstr "மீடியா பிளேயர் இடைநிறுத்தப்படும் போது உரை ச்க்ரோலிங் அனிமேசனை நிறுத்தவும்"
 
-#: prefs.js:827
+#: prefs.js:834
 msgid "Positioning"
 msgstr "நிலைப்படுத்துதல்"
 
-#: prefs.js:832
+#: prefs.js:839
 msgid "Container Target"
 msgstr "கொள்கலன் இலக்கு"
 
-#: prefs.js:833
+#: prefs.js:840
 msgid "Select which UI element should host the music pill"
 msgstr ""
 "எந்த இடைமுகம் உறுப்பு இசை மாத்திரையை புரவலன் செய்ய வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்"
 
-#: prefs.js:835
+#: prefs.js:842
 msgid "Dock"
 msgstr "கப்பல் கூடம்"
 
-#: prefs.js:835
+#: prefs.js:842
 msgid "Panel: Left Box"
 msgstr "குழு: இடது பெட்டி"
 
-#: prefs.js:835
+#: prefs.js:842
 msgid "Panel: Center Box"
 msgstr "குழு: மையப் பெட்டி"
 
-#: prefs.js:835
+#: prefs.js:842
 msgid "Panel: Right Box"
 msgstr "குழு: வலது பெட்டி"
 
-#: prefs.js:841
+#: prefs.js:848
 #, fuzzy
 #| msgid "Multi-Monitor Docks"
 msgid "Multiple Monitors"
 msgstr "பல-திரை டாக்குகள்"
 
-#: prefs.js:842
+#: prefs.js:849
 #, fuzzy
 #| msgid "Which docks show the pill when the dock is on all monitors"
 msgid "Which monitors show the pill (dock or top bar)"
 msgstr ""
 "அனைத்துத் திரைகளிலும் டாக் இருக்கும்போது எந்த டாக்குகளில் மாத்திரையைக் காட்ட வேண்டும்"
 
-#: prefs.js:844
+#: prefs.js:851
 #, fuzzy
 #| msgid "Main Dock Only"
 msgid "Main Monitor Only"
 msgstr "முதன்மை டாக் மட்டும்"
 
-#: prefs.js:844
+#: prefs.js:851
 #, fuzzy
 #| msgid "All Controls"
 msgid "All Monitors"
 msgstr "அனைத்து கட்டுப்பாடுகள்"
 
-#: prefs.js:844
+#: prefs.js:851
 #, fuzzy
 #| msgid "Secondary Docks Only"
 msgid "Secondary Monitors Only"
 msgstr "இரண்டாம் நிலை டாக்குகள் மட்டும்"
 
-#: prefs.js:850
+#: prefs.js:857
 msgid "Dynamic Width"
 msgstr "மாறும் அகலம்"
 
-#: prefs.js:851
+#: prefs.js:858
 msgid "Auto-adjust pill width (slider acts as max width)"
 msgstr "மாத்திரை அகலத்தை தானாக சரிசெய்தல் (ச்லைடர் அதிகபட்ச அகலமாக செயல்படுகிறது)"
 
-#: prefs.js:858
+#: prefs.js:865
 msgid "Alignment Preset"
 msgstr "சீரமைப்பு முன்னமைவு"
 
-#: prefs.js:859
+#: prefs.js:866
 msgid "How the widget aligns relative to other items"
 msgstr "மற்ற உருப்படிகளுடன் ஒப்பிடும்போது விட்செட் எவ்வாறு சீரமைக்கப்படுகிறது"
 
-#: prefs.js:861
+#: prefs.js:868
 msgid "Manual Index"
 msgstr "கையேடு குறியீடு"
 
-#: prefs.js:861
+#: prefs.js:868
 msgid "First (Start)"
 msgstr "முதலில் (தொடங்கு)"
 
-#: prefs.js:861
+#: prefs.js:868
 msgid "Center"
 msgstr "நடுவண்"
 
-#: prefs.js:861
+#: prefs.js:868
 msgid "Last (End)"
 msgstr "கடைசி (முடிவு)"
 
-#: prefs.js:867
+#: prefs.js:874
 msgid "Manual Index Position"
 msgstr "கையேடு குறியீட்டு நிலை"
 
-#: prefs.js:868
+#: prefs.js:875
 msgid "Order in the list (0 is first). Only for Manual mode."
 msgstr "பட்டியலில் உள்ள வரிசை (0 முதல்). கைமுறை பயன்முறைக்கு மட்டுமே."
 
-#: prefs.js:882 prefs.js:1107
+#: prefs.js:889 prefs.js:1114
 msgid "Vertical Offset (Y)"
 msgstr "செங்குத்து ஆஃப்செட் (Y)"
 
-#: prefs.js:883 prefs.js:1108
+#: prefs.js:890 prefs.js:1115
 msgid "Shift Up (-) or Down (+)"
 msgstr "மேலே (-) அல்லது கீழ் (+)"
 
-#: prefs.js:892 prefs.js:1117
+#: prefs.js:899 prefs.js:1124
 msgid "Horizontal Offset (X)"
 msgstr "கிடைமட்ட ஆஃப்செட் (X)"
 
-#: prefs.js:893 prefs.js:1118
+#: prefs.js:900 prefs.js:1125
 msgid "Shift Left (-) or Right (+)"
 msgstr "இடது (-) அல்லது வலது (+)"
 
-#: prefs.js:902
+#: prefs.js:909
 msgid "Start Margin (Left / Top)"
 msgstr ""
 
-#: prefs.js:903
+#: prefs.js:910
 msgid "Outer spacing before the pill in the dock or panel"
 msgstr ""
 
-#: prefs.js:912
+#: prefs.js:919
 msgid "End Margin (Right / Bottom)"
 msgstr ""
 
-#: prefs.js:913
+#: prefs.js:920
 msgid "Outer spacing after the pill in the dock or panel"
 msgstr ""
 
-#: prefs.js:924
+#: prefs.js:931
 msgid "Dimensions (Dock Mode)"
 msgstr "பரிமாணங்கள் (டாக் பயன்முறை)"
 
-#: prefs.js:928 prefs.js:955
+#: prefs.js:935 prefs.js:962
 msgid "Album Art Size"
 msgstr "ஆல்பம் கலை அளவு"
 
-#: prefs.js:935 prefs.js:962
+#: prefs.js:942 prefs.js:969
 msgid "Widget Width"
 msgstr "விட்செட் அகலம்"
 
-#: prefs.js:942 prefs.js:969
+#: prefs.js:949 prefs.js:976
 msgid "Widget Height"
 msgstr "விட்செட் உயரம்"
 
-#: prefs.js:951
+#: prefs.js:958
 msgid "Dimensions (Panel Mode)"
 msgstr "பரிமாணங்கள் (பேனல் பயன்முறை)"
 
-#: prefs.js:970
+#: prefs.js:977
 msgid "Set to 32 or higher to display Title above Artist on two lines"
 msgstr ""
 
-#: prefs.js:994
+#: prefs.js:1001
 msgid "Pop-up Menu"
 msgstr "பாப்-அப் பட்டியல்"
 
-#: prefs.js:1000
+#: prefs.js:1007
 msgid "Pop-up Appearance"
 msgstr "பாப்-அப் தோற்றம்"
 
-#: prefs.js:1005
+#: prefs.js:1012
 msgid "Close on Mouse Leave"
 msgstr "மவுச் லீவில் மூடு"
 
-#: prefs.js:1006
+#: prefs.js:1013
 msgid "Automatically hide the pop-up when you move the cursor away"
 msgstr "கர்சரை நகர்த்தும்போது தானாகவே பாப்-அப்பை மறைக்கவும்"
 
-#: prefs.js:1013
+#: prefs.js:1020
 msgid "Keep Dock Visible When Open"
 msgstr ""
 
-#: prefs.js:1014
+#: prefs.js:1021
 msgid ""
 "Prevent dock or taskbar autohide and intellihide while the pop-up is open"
 msgstr ""
 
-#: prefs.js:1021
+#: prefs.js:1028
 msgid "Show Album Title"
 msgstr "ஆல்பத்தின் தலைப்பைக் காட்டு"
 
-#: prefs.js:1022
+#: prefs.js:1029
 msgid "Display album name next to the artist (Artist • Album)"
 msgstr "கலைஞருக்கு அருகில் ஆல்பத்தின் பெயரைக் காண்பி (கலைஞர் • ஆல்பம்)"
 
-#: prefs.js:1029
+#: prefs.js:1036
 msgid "Show HH:MM:SS"
 msgstr "HH:MM:SSஐக் காட்டு"
 
-#: prefs.js:1030
+#: prefs.js:1037
 msgid "Display hours in the time labels when media is longer than 60 minutes"
 msgstr ""
 "மீடியா 60 நிமிடங்களுக்கு மேல் இருக்கும் போது நேர லேபிள்களில் மணிநேரத்தைக் காட்டவும்"
 
-#: prefs.js:1037 prefs.js:2384
+#: prefs.js:1044 prefs.js:2391
 msgid "Enable Shadow"
 msgstr "நிழலை இயக்கு"
 
-#: prefs.js:1038
+#: prefs.js:1045
 msgid "Show drop shadow behind the pop-up menu"
 msgstr "பாப்-அப் மெனுவின் பின்னால் துளி நிழலைக் காட்டு"
 
-#: prefs.js:1045
+#: prefs.js:1052
 msgid "Follow Transparency"
 msgstr "வெளிப்படைத்தன்மையைப் பின்பற்றவும்"
 
-#: prefs.js:1046
+#: prefs.js:1053
 msgid "Inherit opacity settings from the main pill"
 msgstr "முதன்மையான மாத்திரையிலிருந்து ஒளிபுகா அமைப்புகளைப் பெறவும்"
 
-#: prefs.js:1053
+#: prefs.js:1060
 msgid "Follow Border Radius"
 msgstr "பார்டர் ரேடியசைப் பின்தொடரவும்"
 
-#: prefs.js:1054
+#: prefs.js:1061
 msgid "Inherit corner roundness from the main pill"
 msgstr "முதன்மையான மாத்திரையிலிருந்து மூலையின் வட்டத்தன்மையைப் பெறுங்கள்"
 
-#: prefs.js:1061
+#: prefs.js:1068
 msgid "Follow Custom Background Color"
 msgstr "தனிப்பயன் பின்னணி வண்ணத்தைப் பின்பற்றவும்"
 
-#: prefs.js:1062
+#: prefs.js:1069
 msgid "Use the custom background color for the pop-up (if active)"
 msgstr "பாப்-அப்பிற்கு தனிப்பயன் பின்னணி வண்ணத்தைப் பயன்படுத்தவும் (செயலில் இருந்தால்)"
 
-#: prefs.js:1069
+#: prefs.js:1076
 msgid "Follow Custom Text Color"
 msgstr "தனிப்பயன் உரை வண்ணத்தைப் பின்பற்றவும்"
 
-#: prefs.js:1070
+#: prefs.js:1077
 msgid "Use the custom text color for the pop-up (if active)"
 msgstr "பாப்-அப்பிற்கு தனிப்பயன் உரை வண்ணத்தைப் பயன்படுத்தவும் (செயலில் இருந்தால்)"
 
-#: prefs.js:1078
+#: prefs.js:1085
 msgid "Use Custom Width"
 msgstr "தனிப்பயன் அகலத்தைப் பயன்படுத்தவும்"
 
-#: prefs.js:1079
+#: prefs.js:1086
 msgid "Disable dynamic sizing for the pop-up"
 msgstr "பாப்-அப்பிற்கான மாறும் அளவை முடக்கு"
 
-#: prefs.js:1085
+#: prefs.js:1092
 msgid "Custom Width Value"
 msgstr "தனிப்பயன் அகல மதிப்பு"
 
-#: prefs.js:1128
+#: prefs.js:1135
 msgid "Show Vinyl"
 msgstr "வினைலைக் காட்டு"
 
-#: prefs.js:1129
+#: prefs.js:1136
 msgid "Display the album art in the pop-up"
 msgstr "பாப்-அப்பில் ஆல்பம் கலையைக் காட்டு"
 
-#: prefs.js:1135
+#: prefs.js:1142
 msgid "Square Vinyl Image"
 msgstr "சதுர வினைல் படம்"
 
-#: prefs.js:1136
+#: prefs.js:1143
 msgid "Use a square album art (disables rotation)"
 msgstr "சதுர ஆல்பம் கலையைப் பயன்படுத்தவும் (சுழற்சியை முடக்குகிறது)"
 
-#: prefs.js:1143
+#: prefs.js:1150
 msgid "Album Art Shadow"
 msgstr ""
 
-#: prefs.js:1144
+#: prefs.js:1151
 msgid "Show drop shadow behind the album art in the pop-up"
 msgstr ""
 
-#: prefs.js:1151
+#: prefs.js:1158
 msgid "Rotate Vinyl"
 msgstr "வினைலை சுழற்று"
 
-#: prefs.js:1152
+#: prefs.js:1159
 msgid "Spin the album art when playing"
 msgstr "விளையாடும் போது ஆல்பம் கலையை சுழற்றவும்"
 
-#: prefs.js:1158
+#: prefs.js:1165
 msgid "Rotation Speed"
 msgstr "சுழற்சி விரைவு"
 
-#: prefs.js:1159
+#: prefs.js:1166
 msgid "Adjust the vinyl spin speed (Lower is slower, Default: 10)"
 msgstr "வினைல் சுழல் வேகத்தை சரிசெய்யவும் (குறைவானது மெதுவாக உள்ளது, இயல்புநிலை: 10)"
 
-#: prefs.js:1183
+#: prefs.js:1190
 msgid "Show Player Selector"
 msgstr "பிளேயர் தேர்வாளரைக் காட்டு"
 
-#: prefs.js:1184
+#: prefs.js:1191
 msgid "Display active player icons in the pop-up"
 msgstr "பாப்-அப்பில் செயலில் உள்ள பிளேயர் ஐகான்களைக் காண்பி"
 
-#: prefs.js:1190
+#: prefs.js:1197
 msgid "Player Selector Position"
 msgstr "வீரர் தேர்வாளர் நிலை"
 
-#: prefs.js:1191
+#: prefs.js:1198
 msgid "Where to place the player icons inside the pop-up"
 msgstr "பாப்-அப்பில் பிளேயர் ஐகான்களை எங்கு வைக்க வேண்டும்"
 
-#: prefs.js:1192
+#: prefs.js:1199
 msgid "Top"
 msgstr "மேலே"
 
-#: prefs.js:1192
+#: prefs.js:1199
 msgid "Bottom"
 msgstr "கீழே"
 
-#: prefs.js:1192
+#: prefs.js:1199
 msgid "Left"
 msgstr "இடது"
 
-#: prefs.js:1192
+#: prefs.js:1199
 msgid "Right"
 msgstr "வலது"
 
-#: prefs.js:1199
+#: prefs.js:1206
 msgid "Hide Auto (Smart Selection)"
 msgstr "ஆட்டோவை மறை (ச்மார்ட் தேர்வு)"
 
-#: prefs.js:1200
+#: prefs.js:1207
 msgid ""
 "Remove the automatic player selection entry from the player selector menu"
 msgstr "பிளேயர் தேர்வாளர் மெனுவிலிருந்து தானியங்கி பிளேயர் தேர்வு உள்ளீட்டை அகற்றவும்"
 
-#: prefs.js:1210
+#: prefs.js:1217
 msgid "Custom Control Buttons"
 msgstr "தனிப்பயன் கட்டுப்பாட்டு பொத்தான்கள்"
 
-#: prefs.js:1211
+#: prefs.js:1218
 msgid "Add up to two extra buttons in the expanded player's controls row."
 msgstr ""
 "விரிவாக்கப்பட்ட பிளேயரின் கட்டுப்பாடுகள் வரிசையில் இரண்டு கூடுதல் பொத்தான்களைச் சேர்க்கவும்."
 
-#: prefs.js:1212
+#: prefs.js:1219
 msgid ""
 "If both buttons are set to Seek, they act directly (Button 1 = −10s, Button "
 "2 = +10s). Otherwise Seek opens a sub-page."
@@ -536,619 +544,619 @@ msgstr ""
 "இரண்டு பொத்தான்களும் சீக் என அமைக்கப்பட்டால், அவை நேரடியாகச் செயல்படும் (பட்டன் 1 = -10கள், "
 "பட்டன் 2 = +10கள்). இல்லையெனில் சீக் ஒரு துணைப் பக்கத்தைத் திறக்கும்."
 
-#: prefs.js:1217
+#: prefs.js:1224
 msgid "Show Shuffle and Loop"
 msgstr "சஃபிள் மற்றும் லூப்பைக் காட்டு"
 
-#: prefs.js:1218
+#: prefs.js:1225
 msgid "Display extra controls in the pop-up"
 msgstr "பாப்-அப்பில் கூடுதல் கட்டுப்பாடுகளைக் காண்பி"
 
-#: prefs.js:1225
+#: prefs.js:1232
 msgid "Enable Custom Buttons"
 msgstr "தனிப்பயன் பொத்தான்களை இயக்கு"
 
-#: prefs.js:1226
+#: prefs.js:1233
 msgid "Show additional action buttons next to Shuffle and Loop"
 msgstr "சஃபிள் மற்றும் லூப்பிற்கு அடுத்துள்ள கூடுதல் செயல் பொத்தான்களைக் காட்டு"
 
-#: prefs.js:1231 prefs.js:1434
+#: prefs.js:1238 prefs.js:1441
 msgid "None"
 msgstr "எதுவுமில்லை"
 
-#: prefs.js:1232
+#: prefs.js:1239
 msgid "Volume Control"
 msgstr "தொகுதி கட்டுப்பாடு"
 
-#: prefs.js:1233
+#: prefs.js:1240
 msgid "Seek ±10 Seconds"
 msgstr "சீக் ±10 வினாடிகள்"
 
-#: prefs.js:1234
+#: prefs.js:1241
 msgid "Audio Output Switcher"
 msgstr "ஆடியோ அவுட்புட் ச்விட்சர்"
 
-#: prefs.js:1235 src/uiExpandedPlayer.js:2370
+#: prefs.js:1242 src/uiExpandedPlayer.js:2371
 msgid "Sleep Timer"
 msgstr "ச்லீப் நேரங்குறிகருவி"
 
-#: prefs.js:1236 src/uiExpandedPlayer.js:2448
+#: prefs.js:1243 src/uiExpandedPlayer.js:2449
 msgid "Playback Speed"
 msgstr "பின்னணி விரைவு"
 
-#: prefs.js:1237
+#: prefs.js:1244
 msgid "Track History"
 msgstr "தட வரலாறு"
 
-#: prefs.js:1238 prefs.js:1443
+#: prefs.js:1245 prefs.js:1450
 msgid "Add to Playlist (Spotify)"
 msgstr ""
 
-#: prefs.js:1239
+#: prefs.js:1246
 msgid "Play a Playlist (Spotify)"
 msgstr ""
 
-#: prefs.js:1245
+#: prefs.js:1252
 msgid "Custom Button 1"
 msgstr "தனிப்பயன் பொத்தான் 1"
 
-#: prefs.js:1246
+#: prefs.js:1253
 msgid "Placed left of Shuffle."
 msgstr "சஃபிளின் இடதுபுறம் வைக்கப்பட்டுள்ளது."
 
-#: prefs.js:1254
+#: prefs.js:1261
 msgid "Custom Button 2"
 msgstr "தனிப்பயன் பட்டன் 2"
 
-#: prefs.js:1255
+#: prefs.js:1262
 msgid "Placed right of Loop."
 msgstr "லூப்பின் வலதுபுறம் வைக்கப்பட்டுள்ளது."
 
-#: prefs.js:1270
+#: prefs.js:1277
 msgid "Spotify"
 msgstr ""
 
-#: prefs.js:1271
+#: prefs.js:1278
 #, fuzzy
 #| msgid "Display extra controls in the pop-up"
 msgid "Playlist features in the pop-up player"
 msgstr "பாப்-அப்பில் கூடுதல் கட்டுப்பாடுகளைக் காண்பி"
 
-#: prefs.js:1308
+#: prefs.js:1315
 msgid "Add to Playlist button (+)"
 msgstr ""
 
-#: prefs.js:1308
+#: prefs.js:1315
 msgid "Adds the current song to Liked Songs or a playlist"
 msgstr ""
 
-#: prefs.js:1309
+#: prefs.js:1316
 msgid "Play a Playlist button"
 msgstr ""
 
-#: prefs.js:1309
+#: prefs.js:1316
 msgid "Pick a playlist and start it in Spotify"
 msgstr ""
 
-#: prefs.js:1313
+#: prefs.js:1320
 msgid "Show playlists under the artist"
 msgstr ""
 
-#: prefs.js:1314
+#: prefs.js:1321
 msgid "\"In: Liked Songs · My Playlist\" in the pop-up"
 msgstr ""
 
-#: prefs.js:1320
+#: prefs.js:1327
 msgid "Playlist suggestions"
 msgstr ""
 
-#: prefs.js:1321
+#: prefs.js:1328
 msgid "★ best-matching playlists at the top of the Add to Playlist page"
 msgstr ""
 
-#: prefs.js:1341
+#: prefs.js:1348
 msgid "How to connect Spotify"
 msgstr ""
 
-#: prefs.js:1342
+#: prefs.js:1349
 msgid "One-time setup, about 2 minutes"
 msgstr ""
 
-#: prefs.js:1345
+#: prefs.js:1352
 msgid ""
 "1. Open the Spotify Developer Dashboard (button on the right) and log in."
 msgstr ""
 
-#: prefs.js:1346
+#: prefs.js:1353
 msgid "2. Click \"Create app\". Any name and description is fine."
 msgstr ""
 
-#: prefs.js:1347
+#: prefs.js:1354
 msgid "3. Redirect URI: http://127.0.0.1:8898/callback (click \"Add\")."
 msgstr ""
 
-#: prefs.js:1348
+#: prefs.js:1355
 msgid ""
 "4. Under \"Which API/SDKs are you planning to use?\" tick \"Web API\", "
 "accept the terms and save."
 msgstr ""
 
-#: prefs.js:1349
+#: prefs.js:1356
 msgid ""
 "5. Copy the \"Client ID\" from the app page and paste it in the box below, "
 "then press ✓."
 msgstr ""
 
-#: prefs.js:1350
+#: prefs.js:1357
 msgid ""
 "6. Turn on a Spotify button above, open the pop-up player, press it and "
 "choose \"Connect Spotify…\". Log in in the browser."
 msgstr ""
 
-#: prefs.js:1351
+#: prefs.js:1358
 msgid ""
 "Note: Spotify requires the account that creates the app to have Premium."
 msgstr ""
 
-#: prefs.js:1358
+#: prefs.js:1365
 msgid "Open Dashboard"
 msgstr ""
 
-#: prefs.js:1367
+#: prefs.js:1374
 msgid "Spotify Client ID"
 msgstr ""
 
-#: prefs.js:1388
+#: prefs.js:1395
 msgid "Spotify account"
 msgstr ""
 
-#: prefs.js:1389
+#: prefs.js:1396
 msgid "Disconnect"
 msgstr ""
 
-#: prefs.js:1393
+#: prefs.js:1400
 #, fuzzy
 #| msgid "Not supported"
 msgid "Not set up"
 msgstr "ஆதரிக்கப்படவில்லை"
 
-#: prefs.js:1393
+#: prefs.js:1400
 msgid "Connected"
 msgstr ""
 
-#: prefs.js:1393
+#: prefs.js:1400
 msgid "Not connected — use Connect Spotify… in the pop-up"
 msgstr ""
 
-#: prefs.js:1424
+#: prefs.js:1431
 msgid "Controls"
 msgstr ""
 
-#: prefs.js:1430
+#: prefs.js:1437
 msgid "Mouse Actions"
 msgstr "சுட்டி செயல்கள்"
 
-#: prefs.js:1435
+#: prefs.js:1442
 msgid "Play / Pause"
 msgstr "விளையாடு / இடைநிறுத்து"
 
-#: prefs.js:1436
+#: prefs.js:1443
 msgid "Next Track"
 msgstr "அடுத்த ட்ராக்"
 
-#: prefs.js:1437
+#: prefs.js:1444
 msgid "Previous Track"
 msgstr "முந்தைய ட்ராக்"
 
-#: prefs.js:1438
+#: prefs.js:1445
 msgid "Open Player App"
 msgstr "பிளேயர் பயன்பாட்டைத் திறக்கவும்"
 
-#: prefs.js:1439
+#: prefs.js:1446
 msgid "Open Menu"
 msgstr "மெனுவைத் திற"
 
-#: prefs.js:1440
+#: prefs.js:1447
 msgid "Select Player"
 msgstr "பிளேயரைத் தேர்ந்தெடுக்கவும்"
 
-#: prefs.js:1441
+#: prefs.js:1448
 msgid "Open Settings"
 msgstr "அமைப்புகளைத் திறக்கவும்"
 
-#: prefs.js:1442
+#: prefs.js:1449
 msgid "Close Player App"
 msgstr "பிளேயர் பயன்பாட்டை மூடு"
 
-#: prefs.js:1460
+#: prefs.js:1467
 msgid "Left Click"
 msgstr "இடது சொடுக்கு செய்யவும்"
 
-#: prefs.js:1466
+#: prefs.js:1473
 msgid "Double Click"
 msgstr "இருமுறை சொடுக்கு செய்யவும்"
 
-#: prefs.js:1472
+#: prefs.js:1479
 msgid "Middle Click"
 msgstr "மிடில் சொடுக்கு"
 
-#: prefs.js:1478
+#: prefs.js:1485
 msgid "Right Click"
 msgstr "வலது சொடுக்கு செய்யவும்"
 
-#: prefs.js:1485
+#: prefs.js:1492
 msgid "Hover Action"
 msgstr "மிதவை நடவடிக்கை"
 
-#: prefs.js:1493
+#: prefs.js:1500
 msgid "Hover Delay (ms)"
 msgstr "மிதவை நேரந்தவறுகை (மிவி)"
 
-#: prefs.js:1509
+#: prefs.js:1516
 msgid "Scroll Controls"
 msgstr ""
 
-#: prefs.js:1514
+#: prefs.js:1521
 msgid "Enable Scroll Controls"
 msgstr "உருள் கட்டுப்பாடுகளை இயக்கவும்"
 
-#: prefs.js:1515
+#: prefs.js:1522
 msgid "Change Tracks, Volume or Media Player using scroll wheel or touchpad"
 msgstr ""
 "ச்க்ரோல் வீல் அல்லது டச்பேடைப் பயன்படுத்தி டிராக்குகள், வால்யூம் அல்லது மீடியா பிளேயரை "
 "மாற்றவும்"
 
-#: prefs.js:1521
+#: prefs.js:1528
 msgid "Scroll Action"
 msgstr "ச்க்ரோல் செயல்"
 
-#: prefs.js:1522
+#: prefs.js:1529
 msgid "Choose what scrolling on the pill should do"
 msgstr "மாத்திரையில் என்ன ச்க்ரோலிங் செய்ய வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்"
 
-#: prefs.js:1523
+#: prefs.js:1530
 msgid "Change Track"
 msgstr "தடத்தை மாற்றவும்"
 
-#: prefs.js:1523
+#: prefs.js:1530
 msgid "Change Volume"
 msgstr "ஒலியளவை மாற்றவும்"
 
-#: prefs.js:1523
+#: prefs.js:1530
 msgid "Switch Player"
 msgstr "பிளேயரை மாற்றவும்"
 
-#: prefs.js:1523
+#: prefs.js:1530
 msgid "Seek ±10s"
 msgstr "சீக் ±10வி"
 
-#: prefs.js:1531
+#: prefs.js:1538
 msgid "Volume Scroll Target"
 msgstr ""
 
-#: prefs.js:1532
+#: prefs.js:1539
 msgid "Choose which sound source to control when scrolling volume"
 msgstr ""
 
-#: prefs.js:1533
+#: prefs.js:1540
 msgid "System Master Volume"
 msgstr ""
 
-#: prefs.js:1533
+#: prefs.js:1540
 msgid "Active Media App Volume"
 msgstr ""
 
-#: prefs.js:1548
+#: prefs.js:1555
 msgid "Invert Scroll Direction"
 msgstr "ச்க்ரோல் திசையை மாற்றவும்"
 
-#: prefs.js:1549
+#: prefs.js:1556
 msgid "Swap up/down scrolling for track and volume actions"
 msgstr "டிராக் மற்றும் வால்யூம் செயல்களுக்கு மேல்/கீழ் ச்க்ரோலிங்கை மாற்றவும்"
 
-#: prefs.js:1556
+#: prefs.js:1563
 msgid "Scroll Animation"
 msgstr ""
 
-#: prefs.js:1557
+#: prefs.js:1564
 msgid "Animate the pill with a jump effect when scrolling"
 msgstr ""
 
-#: prefs.js:1563
+#: prefs.js:1570
 msgid "Invert Scroll Animation"
 msgstr "தலைகீழ் ச்க்ரோல் அனிமேசன்"
 
-#: prefs.js:1564
+#: prefs.js:1571
 msgid "Direction of the jump effect (Natural vs Traditional)"
 msgstr "சம்ப் விளைவின் திசை (இயற்கை vs பாரம்பரியம்)"
 
-#: prefs.js:1583
+#: prefs.js:1590
 msgid "On-Pill Buttons (Tablet Mode)"
 msgstr ""
 
-#: prefs.js:1588
+#: prefs.js:1595
 msgid "Tablet Mode Controls"
 msgstr "டேப்லெட் பயன்முறை கட்டுப்பாடுகள்"
 
-#: prefs.js:1589
+#: prefs.js:1596
 msgid "Show media buttons directly on the pill"
 msgstr "மாத்திரையில் நேரடியாக மீடியா பொத்தான்களைக் காட்டு"
 
-#: prefs.js:1591
+#: prefs.js:1598
 msgid "Off"
 msgstr "அணை"
 
-#: prefs.js:1591
+#: prefs.js:1598
 msgid "Skip Only"
 msgstr "தவிர் மட்டும்"
 
-#: prefs.js:1591
+#: prefs.js:1598
 msgid "Play/Pause Only"
 msgstr "விளையாட/இடைநிறுத்த மட்டும்"
 
-#: prefs.js:1591
+#: prefs.js:1598
 msgid "All Controls"
 msgstr "அனைத்து கட்டுப்பாடுகள்"
 
-#: prefs.js:1597
+#: prefs.js:1604
 msgid "Controls Position"
 msgstr "கட்டுப்பாட்டு நிலை"
 
-#: prefs.js:1598
+#: prefs.js:1605
 msgid "Where to place the tablet controls on the pill"
 msgstr "மாத்திரை கட்டுப்பாடுகளை மாத்திரையில் எங்கு வைக்க வேண்டும்"
 
-#: prefs.js:1599
+#: prefs.js:1606
 msgid "Before Text"
 msgstr "உரைக்கு முன்"
 
-#: prefs.js:1599
+#: prefs.js:1606
 msgid "After Text"
 msgstr "உரைக்குப் பிறகு"
 
-#: prefs.js:1599
+#: prefs.js:1606
 msgid "After Visualizer"
 msgstr "விசுவலைசருக்குப் பிறகு"
 
-#: prefs.js:1618
+#: prefs.js:1625
 msgid "Lyrics"
 msgstr ""
 
-#: prefs.js:1625
+#: prefs.js:1632
 msgid "Interactive Pop-up Lyrics"
 msgstr ""
 
-#: prefs.js:1626
+#: prefs.js:1633
 msgid ""
 "Tip: Clicking the album art or vinyl in the expanded player pop-up instantly "
 "opens the synchronized lyrics view!"
 msgstr ""
 
-#: prefs.js:1634
+#: prefs.js:1641
 msgid "Lyrics & Karaoke"
 msgstr ""
 
-#: prefs.js:1635
+#: prefs.js:1642
 msgid "Real-time synchronized lyrics with multi-provider karaoke support."
 msgstr ""
 
-#: prefs.js:1640
+#: prefs.js:1647
 msgid "Lyrics Display"
 msgstr "பாடல் வரிகள் காட்சி"
 
-#: prefs.js:1641
+#: prefs.js:1648
 msgid "Show real-time synchronized lyrics for current track."
 msgstr "தற்போதைய டிராக்கிற்கான நிகழ்நேர ஒத்திசைக்கப்பட்ட பாடல் வரிகளைக் காட்டு."
 
-#: prefs.js:1647
+#: prefs.js:1654
 msgid "Word-level Karaoke in Pill"
 msgstr ""
 
-#: prefs.js:1648
+#: prefs.js:1655
 msgid ""
 "Highlight individual words on the main pill when available (pop-up always "
 "uses word-level)."
 msgstr ""
 
-#: prefs.js:1654
+#: prefs.js:1661
 msgid "Lyrics language preference"
 msgstr "பாடல் வரிகள் மொழி விருப்பம்"
 
-#: prefs.js:1655
+#: prefs.js:1662
 msgid "When multiple versions exist"
 msgstr "பல பதிப்புகள் இருக்கும்போது"
 
-#: prefs.js:1656
+#: prefs.js:1663
 msgid "Auto"
 msgstr "தானி"
 
-#: prefs.js:1656
+#: prefs.js:1663
 msgid "Prefer original script"
 msgstr "அசல் ச்கிரிப்டை விரும்பு"
 
-#: prefs.js:1656
+#: prefs.js:1663
 msgid "Prefer Latin"
 msgstr "லத்தீன் மொழிக்கு முன்னுரிமை கொடுங்கள்"
 
-#: prefs.js:1662
+#: prefs.js:1669
 msgid "Lyrics Fade-in Effect"
 msgstr "பாடல் வரிகள் ஃபேட்-இன் எஃபெக்ட்"
 
-#: prefs.js:1663
+#: prefs.js:1670
 msgid "Smoothly fade in new lyric lines"
 msgstr "புதிய பாடல் வரிகளில் மென்மையாக மங்கிவிடும்"
 
-#: prefs.js:1670
+#: prefs.js:1677
 msgid "Fade Duration (ms)"
 msgstr "மங்கல் கால அளவு (மிவி)"
 
-#: prefs.js:1691
+#: prefs.js:1698
 msgid "Local & Imported Lyrics"
 msgstr ""
 
-#: prefs.js:1693
+#: prefs.js:1700
 msgid ""
 "Sidecar .lrc, .ttml, and .txt files placed next to local audio files are "
 "detected automatically. You can also select a lyrics folder or manually "
 "import lyrics for any song below."
 msgstr ""
 
-#: prefs.js:1699
+#: prefs.js:1706
 msgid "Local Lyrics Folder"
 msgstr ""
 
-#: prefs.js:1700 prefs.js:1717 prefs.js:1732 prefs.js:1736
+#: prefs.js:1707 prefs.js:1724 prefs.js:1739 prefs.js:1743
 #, fuzzy
 #| msgid "No image selected"
 msgid "No folder selected"
 msgstr "படம் எதுவும் தேர்ந்தெடுக்கப்படவில்லை"
 
-#: prefs.js:1710
+#: prefs.js:1717
 #, fuzzy
 #| msgid "Select Media Player"
 msgid "Select Lyrics Folder"
 msgstr "மீடியா பிளேயரைத் தேர்ந்தெடுக்கவும்"
 
-#: prefs.js:1755
+#: prefs.js:1762
 msgid "Target Song"
 msgstr ""
 
-#: prefs.js:1756
+#: prefs.js:1763
 msgid "Choose a recent song or enter custom title & artist"
 msgstr ""
 
-#: prefs.js:1761
+#: prefs.js:1768
 #, fuzzy
 #| msgid "Track History"
 msgid "Track Title"
 msgstr "தட வரலாறு"
 
-#: prefs.js:1764
+#: prefs.js:1771
 msgid "Artist Name"
 msgstr ""
 
-#: prefs.js:1785
+#: prefs.js:1792
 msgid "Current / Last: "
 msgstr ""
 
-#: prefs.js:1789
+#: prefs.js:1796
 msgid "Custom / Detect from File"
 msgstr ""
 
-#: prefs.js:1831
+#: prefs.js:1838
 #, fuzzy
 #| msgid "Import Settings"
 msgid "Imported Lyrics"
 msgstr "இறக்குமதி அமைப்புகள்"
 
-#: prefs.js:1844
+#: prefs.js:1851
 msgid "No manually imported lyrics yet"
 msgstr ""
 
-#: prefs.js:1845
+#: prefs.js:1852
 msgid ""
 "Use \"Import Lyrics File…\" above to attach a .lrc, .ttml, or .txt file to a "
 "song."
 msgstr ""
 
-#: prefs.js:1855
+#: prefs.js:1862
 #, fuzzy
 #| msgid "Unknown"
 msgid "Unknown Track"
 msgstr "தெரியவில்லை"
 
-#: prefs.js:1894
+#: prefs.js:1901
 msgid "Import Lyrics File (.lrc, .ttml, .txt)"
 msgstr ""
 
-#: prefs.js:1896
+#: prefs.js:1903
 msgid "Lyrics Files (*.lrc, *.ttml, *.txt)"
 msgstr ""
 
-#: prefs.js:1984
+#: prefs.js:1991
 #, fuzzy, javascript-format
 #| msgid "Import Settings"
 msgid "Imported lyrics for \"%s\""
 msgstr "இறக்குமதி அமைப்புகள்"
 
-#: prefs.js:1990
+#: prefs.js:1997
 #, fuzzy
 #| msgid "Import Settings"
 msgid "Import Lyrics File…"
 msgstr "இறக்குமதி அமைப்புகள்"
 
-#: prefs.js:1991
+#: prefs.js:1998
 msgid "Select a local .lrc, .ttml, or .txt lyrics file for the target song"
 msgstr ""
 
-#: prefs.js:1996
+#: prefs.js:2003
 msgid "Choose File…"
 msgstr ""
 
-#: prefs.js:2086
+#: prefs.js:2093
 msgid "Style & Layout"
 msgstr "உடை & தளவமைப்பு"
 
-#: prefs.js:2092
+#: prefs.js:2099
 msgid "Custom Colors"
 msgstr "விருப்ப நிறங்கள்"
 
-#: prefs.js:2097
+#: prefs.js:2104
 msgid "Light Mode"
 msgstr "வெளிச்ச பயன்முறை"
 
-#: prefs.js:2098
+#: prefs.js:2105
 msgid "Use a bright pastel palette for dynamic backgrounds and dark text/icons"
 msgstr ""
 "இயங்கு பின்புலங்களுக்கு வெளிர் வண்ணங்களையும் அடர் நிற எழுத்து/படவுருக்களையும் பயன்படுத்து"
 
-#: prefs.js:2105
+#: prefs.js:2112
 msgid "Sync GNOME Accent Color"
 msgstr "க்னோம் உச்சரிப்பு நிறத்தை ஒத்திசைக்கவும்"
 
-#: prefs.js:2106
+#: prefs.js:2113
 msgid "Dynamically change the GNOME Shell accent color to match the album art"
 msgstr ""
 "ஆல்பம் கலைக்கு பொருந்தும் வகையில் GNOME செல் உச்சரிப்பு நிறத்தை மாறும் வகையில் மாற்றவும்"
 
-#: prefs.js:2113
+#: prefs.js:2120
 msgid "Use Custom Colors"
 msgstr "தனிப்பயன் வண்ணங்களைப் பயன்படுத்தவும்"
 
-#: prefs.js:2114
+#: prefs.js:2121
 msgid "Override dynamic colors"
 msgstr "மாறும் வண்ணங்களை மேலெழுதவும்"
 
-#: prefs.js:2120
+#: prefs.js:2127
 msgid "Background Color"
 msgstr "பின்னணி நிறம்"
 
-#: prefs.js:2125
+#: prefs.js:2132
 msgid "Text Color"
 msgstr "உரை நிறம்"
 
-#: prefs.js:2130
+#: prefs.js:2137
 msgid "Visualizer Color"
 msgstr ""
 
-#: prefs.js:2151
+#: prefs.js:2158
 #, javascript-format
 msgid "Please install %s for dynamic blur."
 msgstr ""
 
-#: prefs.js:2151 prefs.js:2170
+#: prefs.js:2158 prefs.js:2177
 msgid "and"
 msgstr ""
 
-#: prefs.js:2159
+#: prefs.js:2166
 msgid "Dynamic Blur (Blur my Shell)"
 msgstr "இயங்கு மங்கல் (Blur my Shell)"
 
-#: prefs.js:2161
+#: prefs.js:2168
 msgid "Apply native Dual Kawase Gaussian blur behind the pill and pop-up."
 msgstr ""
 
-#: prefs.js:2162
+#: prefs.js:2169
 msgid ""
 "Apply Gaussian blur behind the pill and pop-up using Blur my Shell or gnome-"
 "rounded-blur."
@@ -1156,184 +1164,184 @@ msgstr ""
 "Blur my Shell அல்லது gnome-rounded-blur பயன்படுத்தி மாத்திரை மற்றும் பாப்-அப் பின்னால் "
 "காசியன் மங்கலைப் பயன்படுத்து."
 
-#: prefs.js:2170
+#: prefs.js:2177
 #, javascript-format
 msgid "Note: Dynamic blur requires %s to be installed."
 msgstr ""
 
-#: prefs.js:2184
+#: prefs.js:2191
 msgid "Enable Blur for Pill"
 msgstr "மாத்திரைக்கு மங்கலை இயக்கு"
 
-#: prefs.js:2185
+#: prefs.js:2192
 msgid "Blur the background behind the music pill"
 msgstr "இசை மாத்திரையின் பின்புலத்தை மங்கலாக்கு"
 
-#: prefs.js:2196
+#: prefs.js:2203
 msgid "Enable Blur for Pop-up"
 msgstr "பாப்-அப்பிற்கு மங்கலை இயக்கு"
 
-#: prefs.js:2197
+#: prefs.js:2204
 msgid "Blur the background behind the expanded player pop-up"
 msgstr "விரிவாக்கப்பட்ட பிளேயர் பாப்-அப்பின் பின்புலத்தை மங்கலாக்கு"
 
-#: prefs.js:2208
+#: prefs.js:2215
 msgid "Tint Blur with Album Art Color"
 msgstr "ஆல்பம் படத்தின் நிறத்தால் மங்கலை நிறமூட்டு"
 
-#: prefs.js:2209
+#: prefs.js:2216
 msgid ""
 "Blend dynamic album colors over the blurred background instead of neutral "
 "frosted glass"
 msgstr ""
 "சாதாரண உறைந்த கண்ணாடிக்குப் பதிலாக மங்கலான பின்புலத்தில் இயங்கு ஆல்பம் நிறங்களைக் கலக்கவும்"
 
-#: prefs.js:2215
+#: prefs.js:2222
 msgid "Blur Radius (Sigma)"
 msgstr "மங்கல் ஆரம் (Sigma)"
 
-#: prefs.js:2216 prefs.js:2235
+#: prefs.js:2223 prefs.js:2242
 msgid "Strength of the Gaussian blur effect"
 msgstr "காசியன் மங்கல் விளைவின் வலிமை"
 
-#: prefs.js:2225
+#: prefs.js:2232
 msgid "Follow Blur my Shell Pipelines"
 msgstr ""
 
-#: prefs.js:2226
+#: prefs.js:2233
 msgid "Use the blur pipelines and effects configured in Blur my Shell"
 msgstr ""
 
-#: prefs.js:2234
+#: prefs.js:2241
 msgid "Controlled by Blur my Shell pipeline"
 msgstr ""
 
-#: prefs.js:2244
+#: prefs.js:2251
 msgid "Blur my Shell Extension"
 msgstr "Blur my Shell நீட்சி"
 
-#: prefs.js:2246
+#: prefs.js:2253
 msgid "Native Dual Kawase blur backend active (v76+)"
 msgstr ""
 
-#: prefs.js:2247
+#: prefs.js:2254
 msgid "Recommended for native Wayland dynamic blur"
 msgstr "Wayland இயங்கு மங்கலுக்குப் பரிந்துரைக்கப்படுகிறது"
 
-#: prefs.js:2250
+#: prefs.js:2257
 msgid "GitHub"
 msgstr "GitHub"
 
-#: prefs.js:2260
+#: prefs.js:2267
 msgid "gnome-rounded-blur Library"
 msgstr "gnome-rounded-blur நூலகம்"
 
-#: prefs.js:2261
+#: prefs.js:2268
 msgid "Installation guide for native rounded corners blur"
 msgstr "வளைந்த முனை மங்கலுக்கான நிறுவல் வழிகாட்டி"
 
-#: prefs.js:2264
+#: prefs.js:2271
 msgid "Guide"
 msgstr "வழிகாட்டி"
 
-#: prefs.js:2311
+#: prefs.js:2318
 msgid "Background and Transparency"
 msgstr "பின்னணி மற்றும் வெளிப்படைத்தன்மை"
 
-#: prefs.js:2316
+#: prefs.js:2323
 msgid "Enable Transparency"
 msgstr "வெளிப்படைத்தன்மையை இயக்கு"
 
-#: prefs.js:2317
+#: prefs.js:2324
 msgid "Switch between a solid theme background and a custom transparent look"
 msgstr ""
 "திடமான கருப்பொருள் பின்னணி மற்றும் தனிப்பயன் வெளிப்படையான தோற்றத்திற்கு இடையே மாறவும்"
 
-#: prefs.js:2323
+#: prefs.js:2330
 msgid "Background Opacity"
 msgstr "பின்னணி ஒளிபுகாநிலை"
 
-#: prefs.js:2324
+#: prefs.js:2331
 msgid "Adjust transparency level"
 msgstr "வெளிப்படைத்தன்மை அளவை சரிசெய்யவும்"
 
-#: prefs.js:2333
+#: prefs.js:2340
 msgid "Apply to Album Art"
 msgstr "ஆல்பம் கலைக்கு விண்ணப்பிக்கவும்"
 
-#: prefs.js:2339
+#: prefs.js:2346
 msgid "Apply to Text"
 msgstr "உரைக்கு விண்ணப்பிக்கவும்"
 
-#: prefs.js:2345
+#: prefs.js:2352
 msgid "Apply to Visualizer"
 msgstr "விசுவலைசருக்கு விண்ணப்பிக்கவும்"
 
-#: prefs.js:2354
+#: prefs.js:2361
 msgid "Main Pill Shadow"
 msgstr "முக்கிய மாத்திரை நிழல்"
 
-#: prefs.js:2359
+#: prefs.js:2366
 msgid "Corner Radius"
 msgstr "மூலை ஆரம்"
 
-#: prefs.js:2360
+#: prefs.js:2367
 msgid "Roundness of the widget edges (0 = Square, 25 = Pill)"
 msgstr "விட்செட் விளிம்புகளின் வட்டமானது (0 = நாற்கை, 25 = மாத்திரை)"
 
-#: prefs.js:2369
+#: prefs.js:2376
 msgid "Outer Edge Margin"
 msgstr "வெளிப்புற விளிம்பு விளிம்பு"
 
-#: prefs.js:2370
+#: prefs.js:2377
 msgid "Spacing before the album art and after the visualizer"
 msgstr "ஆல்பம் கலைக்கு முன் மற்றும் காட்சிப்படுத்தலுக்குப் பிறகு இடைவெளி"
 
-#: prefs.js:2378
+#: prefs.js:2385
 msgid "Show Pill Outline"
 msgstr "மாத்திரை அவுட்லைனைக் காட்டு"
 
-#: prefs.js:2379
+#: prefs.js:2386
 msgid "Display a subtle border around the main pill"
 msgstr "முதன்மையான மாத்திரையைச் சுற்றி ஒரு நுட்பமான எல்லையைக் காட்டவும்"
 
-#: prefs.js:2390
+#: prefs.js:2397
 msgid "Shadow Intensity"
 msgstr "நிழல் தீவிரம்"
 
-#: prefs.js:2399
+#: prefs.js:2406
 msgid "Shadow Blur"
 msgstr "நிழல் தெளிவின்மை"
 
-#: prefs.js:2411
+#: prefs.js:2418
 msgid "Audio Visualizers"
 msgstr ""
 
-#: prefs.js:2416
+#: prefs.js:2423
 msgid "Visualizer Animation"
 msgstr "விசுவலைசர் அனிமேசன்"
 
-#: prefs.js:2417
+#: prefs.js:2424
 msgid "Select the style of the audio reaction bars"
 msgstr "ஆடியோ எதிர்வினை பார்களின் பாணியைத் தேர்ந்தெடுக்கவும்"
 
-#: prefs.js:2420
+#: prefs.js:2427
 msgid "Off (Disabled)"
 msgstr "முடக்கப்பட்டுள்ளது (முடக்கப்பட்டது)"
 
-#: prefs.js:2421
+#: prefs.js:2428
 msgid "Wave (Smooth)"
 msgstr "அலை (மென்மையான)"
 
-#: prefs.js:2422
+#: prefs.js:2429
 msgid "Beat (Jumpy)"
 msgstr "பீட் (சம்பி)"
 
-#: prefs.js:2423
+#: prefs.js:2430
 msgid "Real-Time (Cava needed)"
 msgstr "நிகழ்நேரம் (காவா தேவை)"
 
-#: prefs.js:2429
+#: prefs.js:2436
 msgid ""
 "Note: 'Real-Time' mode requires the 'cava' package to be installed on your "
 "Linux system."
@@ -1341,145 +1349,145 @@ msgstr ""
 "குறிப்பு: 'நிகழ்நேர' பயன்முறைக்கு உங்கள் லினக்ச் கணினியில் 'காவா' தொகுப்பு நிறுவப்பட "
 "வேண்டும்."
 
-#: prefs.js:2442
+#: prefs.js:2449
 msgid "Visualizer Bar Count"
 msgstr "விசுவலைசர் பார் எண்ணிக்கை"
 
-#: prefs.js:2443
+#: prefs.js:2450
 msgid "Number of bars displayed in the animation"
 msgstr "அனிமேசனில் காட்டப்படும் பார்களின் எண்ணிக்கை"
 
-#: prefs.js:2452
+#: prefs.js:2459
 msgid "Visualizer Bar Width"
 msgstr "விசுவலைசர் பார் அகலம்"
 
-#: prefs.js:2453
+#: prefs.js:2460
 msgid "Thickness of individual bars (pixels)"
 msgstr "தனிப்பட்ட பார்களின் தடிமன் (பிக்சல்கள்)"
 
-#: prefs.js:2462
+#: prefs.js:2469
 msgid "Visualizer Height"
 msgstr "விசுவலைசர் உயரம்"
 
-#: prefs.js:2463
+#: prefs.js:2470
 msgid "Maximum height of the visualizer (auto-clamped to pill height)"
 msgstr "விசுவலைசரின் அதிகபட்ச உயரம் (மாத்திரை உயரத்திற்கு தானாக இறுகப் பட்டது)"
 
-#: prefs.js:2472
+#: prefs.js:2479
 msgid "Visualizer Margin"
 msgstr "விசுவலைசர் விளிம்பு"
 
-#: prefs.js:2473
+#: prefs.js:2480
 msgid "Distance between the text and the wave animation"
 msgstr "உரைக்கும் அலை அனிமேசனுக்கும் இடையே உள்ள தூரம்"
 
-#: prefs.js:2493
+#: prefs.js:2500
 msgid "Show Visualizer in Pop-up"
 msgstr "பாப்-அப்பில் விசுவலைசரைக் காட்டு"
 
-#: prefs.js:2494
+#: prefs.js:2501
 msgid "Enable audio visualizer bars inside the expanded player"
 msgstr ""
 
-#: prefs.js:2500
+#: prefs.js:2507
 msgid "Hide Pill Visualizer"
 msgstr "மாத்திரை விசுவலைசரை மறை"
 
-#: prefs.js:2501
+#: prefs.js:2508
 msgid "Creates a \"moving\" effect by hiding the main pill visualizer"
 msgstr "முக்கிய மாத்திரை விசுவலைசரை மறைத்து \"நகரும்\" விளைவை உருவாக்குகிறது"
 
-#: prefs.js:2508
+#: prefs.js:2515
 msgid "Popup Visualizer Bar Count"
 msgstr "மேல்தோன்றல் விசுவலைசர் பார் எண்ணிக்கை"
 
-#: prefs.js:2517
+#: prefs.js:2524
 msgid "Popup Visualizer Bar Width"
 msgstr "மேல்தோன்றல் விசுவலைசர் பார் அகலம்"
 
-#: prefs.js:2526
+#: prefs.js:2533
 msgid "Popup Visualizer Height"
 msgstr "மேல்தோன்றல் விசுவலைசர் உயரம்"
 
-#: prefs.js:2545
+#: prefs.js:2552
 msgid "System & Reset"
 msgstr "சிச்டம் & ரீசெட்"
 
-#: prefs.js:2551
+#: prefs.js:2558
 msgid "System"
 msgstr "மண்டலம்"
 
-#: prefs.js:2556
+#: prefs.js:2563
 msgid "Hide Default GNOME Player"
 msgstr "இயல்புநிலை க்னோம் பிளேயரை மறை"
 
-#: prefs.js:2557
+#: prefs.js:2564
 msgid "Remove the duplicate built-in media controls"
 msgstr "உள்ளமைக்கப்பட்ட மீடியா கட்டுப்பாடுகளின் நகல்களை அகற்றவும்"
 
-#: prefs.js:2563
+#: prefs.js:2570
 msgid "Game Mode"
 msgstr "விளையாட்டு முறை"
 
-#: prefs.js:2564
+#: prefs.js:2571
 msgid "Disable animations when a fullscreen app is active"
 msgstr "முழுத்திரை பயன்பாடு செயலில் இருக்கும்போது அனிமேசன்களை முடக்கவும்"
 
-#: prefs.js:2570
+#: prefs.js:2577
 msgid "Slow Player Workaround"
 msgstr "ச்லோ பிளேயர் ஒர்க்ரவுண்ட்"
 
-#: prefs.js:2571
+#: prefs.js:2578
 msgid "Adds a slight delay to track changes (fixes sync issues)"
 msgstr ""
 "மாற்றங்களைக் கண்காணிக்க சிறிது தாமதத்தைச் சேர்க்கிறது (ஒத்திசைவுச் சிக்கல்களைச் "
 "சரிசெய்கிறது)"
 
-#: prefs.js:2577
+#: prefs.js:2584
 msgid "Player Filter Mode"
 msgstr "பிளேயர் வடிகட்டி பயன்முறை"
 
-#: prefs.js:2578
+#: prefs.js:2585
 msgid "Choose how to filter media players (e.g. browsers)"
 msgstr "மீடியா பிளேயர்களை எவ்வாறு வடிகட்டுவது என்பதைத் தேர்வுசெய்யவும் (எ.கா. உலாவிகள்)"
 
-#: prefs.js:2581
+#: prefs.js:2588
 msgid "Off (Allow All)"
 msgstr "ஆஃப் (அனைத்தையும் அனுமதி)"
 
-#: prefs.js:2582
+#: prefs.js:2589
 msgid "Blacklist (Exclude listed)"
 msgstr "தடுப்புப்பட்டியல் (பட்டியலிடப்பட்டவை விலக்கு)"
 
-#: prefs.js:2583
+#: prefs.js:2590
 msgid "Whitelist (Only allow listed)"
 msgstr "ஏற்புப்பட்டியல் (பட்டியலிடப்பட்டவை மட்டுமே அனுமதிக்கவும்)"
 
-#: prefs.js:2589
+#: prefs.js:2596
 msgid "Filtered Players (comma separated)"
 msgstr "வடிகட்டப்பட்ட வீரர்கள் (கமாவால் பிரிக்கப்பட்டது)"
 
-#: prefs.js:2596
+#: prefs.js:2603
 msgid "Detected Players"
 msgstr "கண்டறியப்பட்ட வீரர்கள்"
 
-#: prefs.js:2597
+#: prefs.js:2604
 msgid "Click an active player to add it to the filter list"
 msgstr "வடிகட்டி பட்டியலில் சேர்க்க செயலில் உள்ள பிளேயரைக் சொடுக்கு செய்யவும்"
 
-#: prefs.js:2643
+#: prefs.js:2650
 msgid "No players found"
 msgstr "வீரர்கள் இல்லை"
 
-#: prefs.js:2679
+#: prefs.js:2686
 msgid "How to find the correct App ID?"
 msgstr "சரியான ஆப் ஐடியை எப்படி கண்டுபிடிப்பது?"
 
-#: prefs.js:2680
+#: prefs.js:2687
 msgid "Click here for a quick guide and examples"
 msgstr "விரைவான வழிகாட்டி மற்றும் எடுத்துக்காட்டுகளுக்கு இங்கே சொடுக்கு செய்யவும்"
 
-#: prefs.js:2685
+#: prefs.js:2692
 msgid ""
 "To allow the extension to open/close your player, you need to provide its "
 "exact window name (App ID).\n"
@@ -1517,155 +1525,155 @@ msgstr ""
 "<i>(.டெச்க்டாப் பகுதியை அகற்று)</i> \n"
 "5. பிழைத்திருத்தியை மூட தப்பி ஐ அழுத்தவும்."
 
-#: prefs.js:2713
+#: prefs.js:2720
 msgid "Saved App Mappings"
 msgstr "சேமிக்கப்பட்ட ஆப்ச் மேப்பிங்ச்"
 
-#: prefs.js:2714
+#: prefs.js:2721
 msgid "Edit the target App ID for manually mapped players, or remove them."
 msgstr ""
 "கைமுறையாக மேப் செய்யப்பட்ட பிளேயர்களுக்கான இலக்கு பயன்பாட்டு ஐடியைத் திருத்தவும் அல்லது "
 "அவற்றை அகற்றவும்."
 
-#: prefs.js:2719
+#: prefs.js:2726
 msgid "Running Players Detection"
 msgstr "இயங்கும் வீரர்களைக் கண்டறிதல்"
 
-#: prefs.js:2720
+#: prefs.js:2727
 msgid "Click on a detected player to automatically fill the mapping."
 msgstr "மேப்பிங்கை தானாக நிரப்ப கண்டறியப்பட்ட பிளேயரை சொடுக்கு செய்யவும்."
 
-#: prefs.js:2736
+#: prefs.js:2743
 msgid "Refresh List"
 msgstr "பட்டியலைப் புதுப்பிக்கவும்"
 
-#: prefs.js:2737
+#: prefs.js:2744
 msgid "Click to scan for active players again"
 msgstr "செயலில் உள்ள பிளேயர்களை மீண்டும் வருடு செய்ய சொடுக்கு செய்யவும்"
 
-#: prefs.js:2776
+#: prefs.js:2783
 msgid "No active players detected. Open a music app first!"
 msgstr "செயலில் உள்ள வீரர்கள் கண்டறியப்படவில்லை. முதலில் இசை பயன்பாட்டைத் திறக்கவும்!"
 
-#: prefs.js:2778
+#: prefs.js:2785
 msgid "Select a player to help the extension identify it:"
 msgstr "நீட்டிப்பு அதை அடையாளம் காண உதவும் ஒரு பிளேயரைத் தேர்ந்தெடுக்கவும்:"
 
-#: prefs.js:2797
+#: prefs.js:2804
 msgid "Use This"
 msgstr "இதை பயன்படுத்தவும்"
 
-#: prefs.js:2842
+#: prefs.js:2849
 msgid "No manual mappings saved."
 msgstr "கைமுறை மேப்பிங் எதுவும் சேமிக்கப்படவில்லை."
 
-#: prefs.js:2847
+#: prefs.js:2854
 msgid "Type the correct App ID, then hit Enter or click the Save icon!"
 msgstr ""
 "சரியான ஆப் ஐடியைத் தட்டச்சு செய்து, Enter ஐ அழுத்தவும் அல்லது சேமி ஐகானைக் சொடுக்கு "
 "செய்யவும்!"
 
-#: prefs.js:2866
+#: prefs.js:2873
 msgid "Save App ID"
 msgstr "ஆப் ஐடியைச் சேமிக்கவும்"
 
-#: prefs.js:2901
+#: prefs.js:2908
 msgid "Delete Mapping"
 msgstr "மேப்பிங்கை நீக்கு"
 
-#: prefs.js:2937
+#: prefs.js:2944
 msgid "Backup & Restore"
 msgstr "காப்புப்பிரதி & மீட்டமை"
 
-#: prefs.js:2940
+#: prefs.js:2947
 msgid "Export Settings"
 msgstr "ஏற்றுமதி அமைப்புகள்"
 
-#: prefs.js:2942
+#: prefs.js:2949
 msgid "Export"
 msgstr "ஏற்றுமதி"
 
-#: prefs.js:2949
+#: prefs.js:2956
 msgid "Save Settings"
 msgstr "அமைப்புகளைச் சேமிக்கவும்"
 
-#: prefs.js:2967
+#: prefs.js:2974
 msgid "Import Settings"
 msgstr "இறக்குமதி அமைப்புகள்"
 
-#: prefs.js:2969
+#: prefs.js:2976
 msgid "Import"
 msgstr "இறக்குமதி"
 
-#: prefs.js:2971
+#: prefs.js:2978
 msgid "Open Settings Backup"
 msgstr "அமைப்புகள் காப்புப்பிரதியைத் திறக்கவும்"
 
-#: prefs.js:3006
+#: prefs.js:3013
 msgid "Art Cache"
 msgstr "கலை கேச்"
 
-#: prefs.js:3037
+#: prefs.js:3044
 msgid "covers cached"
 msgstr "கவர்கள் தற்காலிகமாக சேமிக்கப்பட்டது"
 
-#: prefs.js:3040
+#: prefs.js:3047
 msgid "Album Art Cache"
 msgstr "ஆல்பம் கலை கேச்"
 
-#: prefs.js:3046
+#: prefs.js:3053
 msgid "Clear"
 msgstr "தெளிவு"
 
-#: prefs.js:3073
+#: prefs.js:3080
 msgid "Danger Zone"
 msgstr "இடர் மண்டலம்"
 
-#: prefs.js:3076
+#: prefs.js:3083
 msgid "Factory Reset"
 msgstr "தொழிற்சாலை மீட்டமைப்பு"
 
-#: prefs.js:3080
+#: prefs.js:3087
 msgid "Reset All"
 msgstr "அனைத்தையும் மீட்டமைக்கவும்"
 
-#: prefs.js:3102
+#: prefs.js:3109
 msgid "About"
 msgstr "பற்றி"
 
-#: prefs.js:3108
+#: prefs.js:3115
 msgid "Support the Project"
 msgstr "திட்டத்தை ஆதரிக்கவும்"
 
-#: prefs.js:3130
+#: prefs.js:3137
 msgid "Source Code"
 msgstr "மூலக் குறியீடு"
 
-#: prefs.js:3131
+#: prefs.js:3138
 msgid "Report bugs or view source on GitHub"
 msgstr "GitHub இல் பிழைகளைப் புகாரளிக்கவும் அல்லது மூலத்தைப் பார்க்கவும்"
 
-#: prefs.js:3145
+#: prefs.js:3152
 msgid "Support on Ko-fi"
 msgstr "Ko-fi இல் உதவி"
 
-#: prefs.js:3146
+#: prefs.js:3153
 msgid "Buy me a coffee on Ko-fi"
 msgstr "கோ-ஃபையில் எனக்கு ஒரு காபி வாங்கு"
 
-#: prefs.js:3150 prefs.js:3166
+#: prefs.js:3157 prefs.js:3173
 msgid "Open"
 msgstr "திற"
 
-#: prefs.js:3161
+#: prefs.js:3168
 msgid "Buy Me a Coffee"
 msgstr "எனக்கு ஒரு காபி வாங்கு"
 
-#: prefs.js:3162
+#: prefs.js:3169
 msgid "Support via BuyMeACoffee"
 msgstr "BuyMeACoffee வழியாக உதவி"
 
-#: prefs.js:3180
+#: prefs.js:3187
 msgid "What's New"
 msgstr "புதியது என்ன"
 
@@ -1711,175 +1719,175 @@ msgstr "தெரியாத கலைஞர்"
 msgid "Unknown Title"
 msgstr "தெரியாத தலைப்பு"
 
-#: src/uiExpandedPlayer.js:1896
+#: src/uiExpandedPlayer.js:1897
 msgid "In"
 msgstr ""
 
-#: src/uiExpandedPlayer.js:1950
+#: src/uiExpandedPlayer.js:1951
 #, fuzzy
 #| msgid "Play / Pause"
 msgid "Play a Playlist"
 msgstr "விளையாடு / இடைநிறுத்து"
 
-#: src/uiExpandedPlayer.js:1958 src/uiExpandedPlayer.js:2029
+#: src/uiExpandedPlayer.js:1959 src/uiExpandedPlayer.js:2030
 msgid "Set up Spotify…"
 msgstr ""
 
-#: src/uiExpandedPlayer.js:1958 src/uiExpandedPlayer.js:2029
+#: src/uiExpandedPlayer.js:1959 src/uiExpandedPlayer.js:2030
 msgid "Connect Spotify…"
 msgstr ""
 
-#: src/uiExpandedPlayer.js:1960 src/uiExpandedPlayer.js:2031
+#: src/uiExpandedPlayer.js:1961 src/uiExpandedPlayer.js:2032
 msgid "Finish logging in in your browser, then open this again"
 msgstr ""
 
-#: src/uiExpandedPlayer.js:1973
+#: src/uiExpandedPlayer.js:1974
 #, fuzzy
 #| msgid "Player"
 msgid "Playing"
 msgstr "வீரர்"
 
-#: src/uiExpandedPlayer.js:1988 src/uiExpandedPlayer.js:2061
+#: src/uiExpandedPlayer.js:1989 src/uiExpandedPlayer.js:2062
 msgid "Loading playlists…"
 msgstr ""
 
-#: src/uiExpandedPlayer.js:1994
+#: src/uiExpandedPlayer.js:1995
 #, fuzzy
 #| msgid "No history yet"
 msgid "No playlists yet"
 msgstr "இதுவரை வரலாறு இல்லை"
 
-#: src/uiExpandedPlayer.js:1997
+#: src/uiExpandedPlayer.js:1998
 msgid "song"
 msgstr ""
 
-#: src/uiExpandedPlayer.js:1997
+#: src/uiExpandedPlayer.js:1998
 msgid "songs"
 msgstr ""
 
-#: src/uiExpandedPlayer.js:1998 src/uiExpandedPlayer.js:2070
+#: src/uiExpandedPlayer.js:1999 src/uiExpandedPlayer.js:2071
 msgid "Untitled"
 msgstr ""
 
-#: src/uiExpandedPlayer.js:2003 src/uiExpandedPlayer.js:2101
+#: src/uiExpandedPlayer.js:2004 src/uiExpandedPlayer.js:2102
 msgid "Login expired — reopen to reconnect"
 msgstr ""
 
-#: src/uiExpandedPlayer.js:2013
+#: src/uiExpandedPlayer.js:2014
 msgid "Add to Playlist"
 msgstr ""
 
-#: src/uiExpandedPlayer.js:2018
+#: src/uiExpandedPlayer.js:2019
 msgid "Nothing playing"
 msgstr ""
 
-#: src/uiExpandedPlayer.js:2060
+#: src/uiExpandedPlayer.js:2061
 msgid "Liked Songs"
 msgstr ""
 
-#: src/uiExpandedPlayer.js:2067
+#: src/uiExpandedPlayer.js:2068
 #, fuzzy
 #| msgid "No players found"
 msgid "No playlists you can edit"
 msgstr "வீரர்கள் இல்லை"
 
-#: src/uiExpandedPlayer.js:2072
+#: src/uiExpandedPlayer.js:2073
 msgid "Finding the best playlist…"
 msgstr ""
 
-#: src/uiExpandedPlayer.js:2081
+#: src/uiExpandedPlayer.js:2082
 msgid "already liked"
 msgstr ""
 
-#: src/uiExpandedPlayer.js:2089
+#: src/uiExpandedPlayer.js:2090
 msgid "already added"
 msgstr ""
 
-#: src/uiExpandedPlayer.js:2094
+#: src/uiExpandedPlayer.js:2095
 msgid "Suggested"
 msgstr ""
 
-#: src/uiExpandedPlayer.js:2108
+#: src/uiExpandedPlayer.js:2109
 msgid "Volume"
 msgstr "தொகுதி"
 
-#: src/uiExpandedPlayer.js:2116
+#: src/uiExpandedPlayer.js:2117
 msgid "System Volume"
 msgstr "கணினி தொகுதி"
 
-#: src/uiExpandedPlayer.js:2128
+#: src/uiExpandedPlayer.js:2129
 msgid "Player"
 msgstr "வீரர்"
 
-#: src/uiExpandedPlayer.js:2134
+#: src/uiExpandedPlayer.js:2135
 msgid "No audio stream available"
 msgstr "ஆடியோ ச்ட்ரீம் இல்லை"
 
-#: src/uiExpandedPlayer.js:2274
+#: src/uiExpandedPlayer.js:2275
 msgid "Toggle Mute All"
 msgstr "அனைத்தையும் முடக்கு"
 
-#: src/uiExpandedPlayer.js:2298
+#: src/uiExpandedPlayer.js:2299
 msgid "Seek"
 msgstr "தேடுங்கள்"
 
-#: src/uiExpandedPlayer.js:2304
+#: src/uiExpandedPlayer.js:2305
 msgid "This player does not support seeking"
 msgstr "இந்த வீரர் தேடுவதை ஆதரிக்கவில்லை"
 
-#: src/uiExpandedPlayer.js:2331
+#: src/uiExpandedPlayer.js:2332
 msgid "Audio Output"
 msgstr "ஆடியோ வெளியீடு"
 
-#: src/uiExpandedPlayer.js:2336
+#: src/uiExpandedPlayer.js:2337
 msgid "Audio control unavailable"
 msgstr "ஆடியோ கட்டுப்பாடு இல்லை"
 
-#: src/uiExpandedPlayer.js:2339
+#: src/uiExpandedPlayer.js:2340
 msgid "No output devices found"
 msgstr "வெளியீட்டு சாதனங்கள் எதுவும் இல்லை"
 
-#: src/uiExpandedPlayer.js:2342
+#: src/uiExpandedPlayer.js:2343
 msgid "Unknown Device"
 msgstr "தெரியாத சாதனம்"
 
-#: src/uiExpandedPlayer.js:2370
+#: src/uiExpandedPlayer.js:2371
 msgid "min left"
 msgstr "இன்னும் மணித்துளி"
 
-#: src/uiExpandedPlayer.js:2377
+#: src/uiExpandedPlayer.js:2378
 msgid "Cancel Timer"
 msgstr "டைமரை ரத்து வெற்றி"
 
-#: src/uiExpandedPlayer.js:2440
+#: src/uiExpandedPlayer.js:2441
 msgid "Runs inside the shell — works on lock screen"
 msgstr "செல்லின் உள்ளே இயங்குகிறது - பூட்டுத் திரையில் வேலை செய்கிறது"
 
-#: src/uiExpandedPlayer.js:2459
+#: src/uiExpandedPlayer.js:2460
 msgid "This player does not support playback speed"
 msgstr "பிளேபேக் வேகத்தை இந்த பிளேயர் ஆதரிக்கவில்லை"
 
-#: src/uiExpandedPlayer.js:2510
+#: src/uiExpandedPlayer.js:2511
 msgid "Player must support MPRIS Rate"
 msgstr "வீரர் MPRIS விகிதத்தை ஆதரிக்க வேண்டும்"
 
-#: src/uiExpandedPlayer.js:2510
+#: src/uiExpandedPlayer.js:2511
 msgid "Not supported by this player"
 msgstr "இந்த பிளேயர் ஆதரிக்கவில்லை"
 
-#: src/uiExpandedPlayer.js:2516
+#: src/uiExpandedPlayer.js:2517
 msgid "Recently Played"
 msgstr "அண்மைக் காலத்தில் விளையாடியது"
 
-#: src/uiExpandedPlayer.js:2518
+#: src/uiExpandedPlayer.js:2519
 msgid "No history yet"
 msgstr "இதுவரை வரலாறு இல்லை"
 
-#: src/uiExpandedPlayer.js:2562
+#: src/uiExpandedPlayer.js:2563
 msgid "Unknown"
 msgstr "தெரியவில்லை"
 
-#: src/uiExpandedPlayer.js:2618
+#: src/uiExpandedPlayer.js:2619
 msgid "Clear History"
 msgstr "தெளிவான வரலாறு"
 
