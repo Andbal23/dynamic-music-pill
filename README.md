@@ -343,7 +343,7 @@ Dynamic Music Pill is built by **András László ([@Andbal23](https://github.co
 - **Arabic**: Issam Khalaf
 - **Chinese (Simplified)**: LuceLoong, O2bmm
 - **Dutch**: Heimen Stoffels, László András
-- **French**: Ocin4ever, elmagio, lebao3105
+- **French**: Ocin4ever, elmagio, lebao3105, Arka Khorchidian
 - **German**: Christian Lauinger
 - **Hindi**: Dhananjay Porwal
 - **Hungarian**: László András
@@ -354,7 +354,7 @@ Dynamic Music Pill is built by **András László ([@Andbal23](https://github.co
 - **Portuguese (Brazil)**: Guilherme Odai, [@silveirajhess-cyber](https://github.com/silveirajhess-cyber)
 - **Russian**: Daniel Freak, slytheduck
 - **Spanish**: [@champinondev-lab](https://github.com/champinondev-lab), Elsie, yael
-- **Swedish**: Andreas Rheindorf, László András
+- **Swedish**: Andreas Rheindorf, László András, Daniel Nylander
 - **Tamil**: [@tamilneram247](https://github.com/tamilneram247)
 - **Turkish**: Yiğithan Karabel, Buğra Çağlar
 - **Ukrainian**: Олег Попов, László András
