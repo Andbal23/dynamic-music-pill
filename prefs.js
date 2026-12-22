@@ -458,7 +458,6 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
             title: this._escapeMarkup(_('Lyrics Sources')),
             description: this._escapeMarkup(_('Online sources are used from top to bottom. Local, imported, and player-provided synced lyrics always come first.')),
         });
-        settings.bind('enable-lyrics', group, 'sensitive', Gio.SettingsBindFlags.GET);
 
         group.add(this._createSwitchRow(settings, {
             key: 'lyrics-prefer-word-level',
