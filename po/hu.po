@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dynamic Music Pill\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 01:25+0100\n"
+"POT-Creation-Date: 2026-12-23 00:28+0000\n"
 "PO-Revision-Date: 2026-11-18 12:36+0100\n"
 "Last-Translator: László András <laszlo2002andras@gmail.com>\n"
 "Language-Team: Hungarian <https://hosted.weblate.org/projects/dynamic-music-"
@@ -1985,12 +1985,3 @@ msgstr "Auto (Okos választás)"
 #: src/uiVisualizers.js:435
 msgid "Please install \"cava\" for real-time mode."
 msgstr "Kérlek, telepítsd a \"cava\" csomagot a valós idejű módhoz."
-
-#~ msgid "Show Artist"
-#~ msgstr "Előadó mutatása"
-
-#~ msgid "Show the artist name in the main music pill"
-#~ msgstr "Az előadó nevének megjelenítése a fő kapszulán"
-
-#~ msgid "System & Reset"
-#~ msgstr "Rendszer és visszaállítás"
