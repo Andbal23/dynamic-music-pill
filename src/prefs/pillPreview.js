@@ -18,7 +18,7 @@ const SCROLL_GAP = 40;
 const SCROLL_DELAY = 1.5;
 
 const KEYS = [
-    'target-container', 'show-album-art', 'pill-top-line', 'pill-bottom-line', 'show-artist', 'inline-artist', 'hide-text',
+    'target-container', 'panel-host', 'show-album-art', 'pill-top-line', 'pill-bottom-line', 'show-artist', 'inline-artist', 'hide-text',
     'scroll-text', 'scroll-on-hover-only', 'pill-dynamic-width', 'pill-width', 'pill-height', 'dock-art-size',
     'panel-pill-width', 'panel-pill-height', 'panel-art-size', 'edge-margin', 'border-radius', 'show-pill-border',
     'light-mode', 'use-custom-colors', 'custom-bg-color', 'custom-text-color', 'custom-vis-color', 'enable-transparency',
@@ -210,21 +210,22 @@ function drawDock(cr, state, areaWidth, pillWidth) {
     return { x: x + pad + side, y: y + pad };
 }
 
-function drawPanel(cr, state, areaWidth, pillWidth) {
+function drawPanel(cr, state, areaWidth, pillWidth, atBottom) {
     const height = state.height + 4;
-    cr.rectangle(0, 0, areaWidth, height);
+    const top = atBottom ? HEIGHT - height : 0;
+    cr.rectangle(0, top, areaWidth, height);
     cr.setSourceRGBA(...BLACK, 0.75);
     cr.fill();
     const slots = [MARGIN, (areaWidth - pillWidth) / 2, areaWidth - pillWidth - MARGIN];
     const x = slots[state.target - 1];
     [[MARGIN, 36], [areaWidth / 2 - 30, 60], [areaWidth - MARGIN - 48, 48]].forEach(([stubX, stubWidth], slot) => {
         if (slot !== state.target - 1 && (stubX + stubWidth < x - 8 || stubX > x + pillWidth + 8))
-            fillRounded(cr, stubX, height / 2 - 3, stubWidth, 6, 3, WHITE, 0.4);
+            fillRounded(cr, stubX, top + height / 2 - 3, stubWidth, 6, 3, WHITE, 0.4);
     });
-    return { x, y: 2 };
+    return { x, y: top + 2 };
 }
 
-export function createPillPreview(settings) {
+export function createPillPreview(settings, hasDashToPanel = false) {
     let state = readState(settings);
     let seconds = 0;
     let scrollStart = 0;
@@ -245,7 +246,8 @@ export function createPillPreview(settings) {
             const moving = shown !== null && area.get_settings().gtk_enable_animations && Math.abs(target - shown) > 0.5;
             shown = moving ? shown + (target - shown) * 0.25 : target;
 
-            const { x, y } = state.inPanel ? drawPanel(cr, state, areaWidth, shown) : drawDock(cr, state, areaWidth, shown);
+            const atBottom = hasDashToPanel && settings.get_int('panel-host') === 1;
+            const { x, y } = state.inPanel ? drawPanel(cr, state, areaWidth, shown, atBottom) : drawDock(cr, state, areaWidth, shown);
             const scrolls = state.scroll && (!state.scrollOnHover || hovered);
             const offset = scrolls ? Math.max(0, seconds - scrollStart - SCROLL_DELAY) * SCROLL_SPEED : null;
             drawPill(cr, state, measured, x, y, shown, seconds, offset);

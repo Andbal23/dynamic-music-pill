@@ -168,6 +168,38 @@ export function createTargetRow(settings) {
     });
 }
 
+// The GNOME top bar and Dash to Panel on one screen
+export function createPanelHostRow(settings) {
+    const labels = [_('GNOME Top Bar'), 'Dash to Panel'];
+    const draw = value => (cr, width, height) => {
+        const target = settings.get_int('target-container');
+        const pillWidth = width * 0.24;
+        const pillX = [3, 3, (width - pillWidth) / 2, width - pillWidth - 3][target];
+        drawWallpaper(cr, 0, 0, width, height, 6);
+        fillRounded(cr, 0, 0, width, 9, 0, BLACK, 0.7);
+        fillRounded(cr, 0, height - 13, width, 13, 0, BLACK, 0.7);
+        for (let i = 0; i < 4; i++) {
+            const tileX = width * 0.3 + i * 10;
+            if (value === 0 || tileX + 6 < pillX || tileX > pillX + pillWidth)
+                fillRounded(cr, tileX, height - 9.5, 6, 6, 1.5, WHITE, 0.45);
+        }
+        fillRounded(cr, pillX, value ? height - 11 : 1, pillWidth, value ? 9 : 7, 4, accentColor());
+    };
+    const row = createIntCardRow(settings, {
+        key: 'panel-host',
+        title: _('Panel to Use'),
+        subtitle: _('When Dash to Panel keeps the GNOME top bar on the same monitor'),
+        choices: labels.map((label, value) => ({ value, label, draw: draw(value) })),
+    });
+    const sync = () => {
+        row.visible = settings.get_int('target-container') > 0;
+        row.redraw();
+    };
+    settings.connect('changed::target-container', sync);
+    sync();
+    return row;
+}
+
 export function createMonitorsRow(settings) {
     const labels = [_('Main Monitor Only'), _('All Monitors'), _('Secondary Monitors Only')];
     const draw = value => (cr, width, height) => {

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dynamic Music Pill\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 01:17+0100\n"
+"POT-Creation-Date: 2026-12-23 01:25+0100\n"
 "PO-Revision-Date: 2026-11-18 12:36+0100\n"
 "Last-Translator: László András <laszlo2002andras@gmail.com>\n"
 "Language-Team: Hungarian <https://hosted.weblate.org/projects/dynamic-music-"
@@ -19,11 +19,11 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 2026.7.dev0\n"
 
-#: prefs.js:486
+#: prefs.js:493
 msgid "Lyrics Sources"
 msgstr "Dalszövegforrások"
 
-#: prefs.js:487
+#: prefs.js:494
 msgid ""
 "Online sources are used from top to bottom. Local, imported, and player-"
 "provided synced lyrics always come first."
@@ -31,11 +31,11 @@ msgstr ""
 "Az online források sorrendje fentről lefelé számít. A helyi, az importált és "
 "a lejátszótól kapott szinkronizált dalszöveg mindig megelőzi őket."
 
-#: prefs.js:492
+#: prefs.js:499
 msgid "Prefer Word-by-Word Lyrics"
 msgstr "Szavankénti dalszöveg előnyben"
 
-#: prefs.js:493
+#: prefs.js:500
 msgid ""
 "Use word-by-word lyrics from any enabled source, even if a source above it "
 "only has line-by-line lyrics"
@@ -43,392 +43,392 @@ msgstr ""
 "Bármelyik bekapcsolt forrás szavankénti dalszövege nyer, akkor is, ha egy "
 "előrébb lévő forrásnak csak soronkénti van"
 
-#: prefs.js:498 prefs.js:501 prefs.js:503
+#: prefs.js:505 prefs.js:508 prefs.js:510
 msgid "Often word-by-word"
 msgstr "Gyakran szavankénti"
 
-#: prefs.js:499
+#: prefs.js:506
 msgid "Includes BetterLyrics and lrc.red (formerly BiniLyrics)"
 msgstr "A BetterLyrics és az lrc.red (korábban BiniLyrics) is benne van"
 
-#: prefs.js:504
+#: prefs.js:511
 msgid "Large Asian catalog. Not reachable from every country."
 msgstr "Nagy ázsiai kínálat. Nem minden országból érhető el."
 
-#: prefs.js:507
+#: prefs.js:514
 msgid "No timing"
 msgstr "Időzítés nélkül"
 
-#: prefs.js:508
+#: prefs.js:515
 msgid "Pop-up only, used when no other source has timed lyrics"
 msgstr "Csak a felugró ablakban, ha más forrásnak nincs időzített dalszövege"
 
-#: prefs.js:547
+#: prefs.js:554
 msgid "Move Up"
 msgstr "Mozgatás feljebb"
 
-#: prefs.js:551
+#: prefs.js:558
 msgid "Move Down"
 msgstr "Mozgatás lejjebb"
 
-#: prefs.js:709
+#: prefs.js:716
 msgid "Main Pill"
 msgstr "Fő Elem"
 
-#: prefs.js:717
+#: prefs.js:724
 msgid "General Settings"
 msgstr "Általános beállítások"
 
-#: prefs.js:722
+#: prefs.js:729
 msgid "Always ON"
 msgstr "Mindig látható"
 
-#: prefs.js:723
+#: prefs.js:730
 msgid "Retain last known track and keep pill visible after closing the player"
 msgstr ""
 "Az utolsó zeneszám megtartása és a widget megjelenítése a lejátszó bezárása "
 "után is"
 
-#: prefs.js:731
+#: prefs.js:738
 msgid "Show Album Art"
 msgstr "Albumborító megjelenítése"
 
-#: prefs.js:732
+#: prefs.js:739
 msgid "Display the cover art of the currently playing song"
 msgstr "Az éppen játszott dal borítójának mutatása"
 
-#: prefs.js:737
+#: prefs.js:744
 msgid "Fallback Album Art"
 msgstr "Helyettesítő albumborító"
 
-#: prefs.js:738 prefs.js:778 prefs.js:782
+#: prefs.js:745 prefs.js:785 prefs.js:789
 msgid "No image selected"
 msgstr "Nincs kép kiválasztva"
 
-#: prefs.js:748
+#: prefs.js:755
 msgid "Select Fallback Image"
 msgstr "Helyettesítő kép kiválasztása"
 
-#: prefs.js:798
+#: prefs.js:805
 msgid "Text on the Pill"
 msgstr "Szöveg a kapszulán"
 
-#: prefs.js:802
+#: prefs.js:809
 msgid "Inline Artist"
 msgstr "Előadó egysorban"
 
-#: prefs.js:803
+#: prefs.js:810
 msgid "Show \"Title • Artist\" when the widget is squeezed"
 msgstr "A \"Cím • Előadó\" megjelenítése, ha a widget össze van nyomva"
 
-#: prefs.js:816
+#: prefs.js:823
 msgid "Compact Mode (Hide Text)"
 msgstr "Kompakt mód (Szöveg elrejtése)"
 
-#: prefs.js:817
+#: prefs.js:824
 msgid "Hide title and artist"
 msgstr "Cím és előadó elrejtése"
 
-#: prefs.js:825
+#: prefs.js:832
 msgid "Scrolling Text"
 msgstr "Gördülő szöveg"
 
-#: prefs.js:826
+#: prefs.js:833
 msgid "Animate long track titles and artist names"
 msgstr "Hosszú címek és előadók animálása"
 
-#: prefs.js:832
+#: prefs.js:839
 msgid "Scroll Only on Hover"
 msgstr "Görgetés csak rámutatáskor"
 
-#: prefs.js:833
+#: prefs.js:840
 msgid "Text stays still until you hover the pill"
 msgstr ""
 "A szöveg álló helyzetben marad, amíg az egérrel a pill fölé nem mutatsz"
 
-#: prefs.js:840
+#: prefs.js:847
 msgid "Freeze Scroll on Pause"
 msgstr "Görgetés leállítása szünetnél"
 
-#: prefs.js:841
+#: prefs.js:848
 msgid "Stop the text scrolling animation when the media player is paused"
 msgstr "A futó szöveg animációjának leállítása, ha a lejátszás szünetel"
 
-#: prefs.js:853 prefs.js:1012
+#: prefs.js:860 prefs.js:1020
 msgid "Position & Size"
 msgstr "Pozíció és méret"
 
-#: prefs.js:859
+#: prefs.js:866
 msgid "Positioning"
 msgstr "Pozicionálás és elrendezés"
 
-#: prefs.js:867
+#: prefs.js:875
 msgid "Dynamic Width"
 msgstr "Dinamikus szélesség"
 
-#: prefs.js:868
+#: prefs.js:876
 msgid "Auto-adjust pill width (slider acts as max width)"
 msgstr ""
 "A widget szélességének automatikus igazítása (a csúszka a maximumot jelöli)"
 
-#: prefs.js:877
+#: prefs.js:885
 msgid "Manual Index Position"
 msgstr "Manuális index pozíció"
 
-#: prefs.js:878
+#: prefs.js:886
 msgid "Order in the list (0 is first). Only for Manual mode."
 msgstr "Sorrend a listában (0 az első). Csak manuális módban."
 
-#: prefs.js:892 prefs.js:1119
+#: prefs.js:900 prefs.js:1127
 msgid "Vertical Offset (Y)"
 msgstr "Függőleges eltolás (Y)"
 
-#: prefs.js:893 prefs.js:1120
+#: prefs.js:901 prefs.js:1128
 msgid "Shift Up (-) or Down (+)"
 msgstr "Mozgatás fel (-) vagy le (+)"
 
-#: prefs.js:902 prefs.js:1129
+#: prefs.js:910 prefs.js:1137
 msgid "Horizontal Offset (X)"
 msgstr "Vízszintes eltolás (X)"
 
-#: prefs.js:903 prefs.js:1130
+#: prefs.js:911 prefs.js:1138
 msgid "Shift Left (-) or Right (+)"
 msgstr "Mozgatás balra (-) vagy jobbra (+)"
 
-#: prefs.js:912
+#: prefs.js:920
 msgid "Start Margin (Left / Top)"
 msgstr "Kezdő margó (Bal / Fent)"
 
-#: prefs.js:913
+#: prefs.js:921
 msgid "Outer spacing before the pill in the dock or panel"
 msgstr "Külső térköz a kapszula előtt a dokkban vagy a panelen"
 
-#: prefs.js:922
+#: prefs.js:930
 msgid "End Margin (Right / Bottom)"
 msgstr "Záró margó (Jobb / Lent)"
 
-#: prefs.js:923
+#: prefs.js:931
 msgid "Outer spacing after the pill in the dock or panel"
 msgstr "Külső térköz a kapszula után a dokkban vagy a panelen"
 
-#: prefs.js:934
+#: prefs.js:942
 msgid "Dimensions (Dock Mode)"
 msgstr "Méretek (Dokk mód)"
 
-#: prefs.js:938 prefs.js:965
+#: prefs.js:946 prefs.js:973
 msgid "Album Art Size"
 msgstr "Albumborító mérete"
 
-#: prefs.js:945 prefs.js:972
+#: prefs.js:953 prefs.js:980
 msgid "Widget Width"
 msgstr "Widget szélessége"
 
-#: prefs.js:952 prefs.js:979
+#: prefs.js:960 prefs.js:987
 msgid "Widget Height"
 msgstr "Widget magassága"
 
-#: prefs.js:961
+#: prefs.js:969
 msgid "Dimensions (Panel Mode)"
 msgstr "Méretek (Panel mód)"
 
-#: prefs.js:980
+#: prefs.js:988
 msgid "Set to 32 or higher to display Title above Artist on two lines"
 msgstr ""
 "Állítsd legalább 32-re, hogy a Cím és az Előadó két sorban jelenjen meg"
 
-#: prefs.js:1004
+#: prefs.js:1012
 msgid "Pop-up Menu"
 msgstr "Felugró menü"
 
-#: prefs.js:1010
+#: prefs.js:1018
 msgid "Contents"
 msgstr "Tartalom"
 
-#: prefs.js:1011
+#: prefs.js:1019
 msgid "Pop-up Appearance"
 msgstr "Felugró menü kinézete"
 
-#: prefs.js:1013
+#: prefs.js:1021
 msgid "Behavior"
 msgstr "Viselkedés"
 
-#: prefs.js:1017
+#: prefs.js:1025
 msgid "Close on Mouse Leave"
 msgstr "Bezárás, ha az egér elhagyja"
 
-#: prefs.js:1018
+#: prefs.js:1026
 msgid "Automatically hide the pop-up when you move the cursor away"
 msgstr "A felugró menü automatikus elrejtése, ha elviszed az egeret"
 
-#: prefs.js:1025
+#: prefs.js:1033
 msgid "Keep Dock Visible When Open"
 msgstr "A dokk maradjon látható, amíg nyitva van"
 
-#: prefs.js:1026
+#: prefs.js:1034
 msgid ""
 "Prevent dock or taskbar autohide and intellihide while the pop-up is open"
 msgstr "A dokk vagy a tálca nem rejtőzik el, amíg a felugró ablak nyitva van"
 
-#: prefs.js:1033
+#: prefs.js:1041
 msgid "Show Album Title"
 msgstr "Mutassa az album címét"
 
-#: prefs.js:1034
+#: prefs.js:1042
 msgid "Display album name next to the artist (Artist • Album)"
 msgstr "Mutassa az album címét az előadó mellett (Előadó • Album)"
 
-#: prefs.js:1041
+#: prefs.js:1049
 msgid "Show HH:MM:SS"
 msgstr "Mutassa HH:MM:SS"
 
-#: prefs.js:1042
+#: prefs.js:1050
 msgid "Display hours in the time labels when media is longer than 60 minutes"
 msgstr "Jelenítse meg órában az időbélyeget ha a média hosszabb mint 60 perc"
 
-#: prefs.js:1049 prefs.js:2413
+#: prefs.js:1057 prefs.js:2427
 msgid "Enable Shadow"
 msgstr "Árnyék engedélyezése"
 
-#: prefs.js:1050
+#: prefs.js:1058
 msgid "Show drop shadow behind the pop-up menu"
 msgstr "Vetett árnyék megjelenítése a felugró menü mögött"
 
-#: prefs.js:1057
+#: prefs.js:1065
 msgid "Follow Transparency"
 msgstr "Átlátszóság követése"
 
-#: prefs.js:1058
+#: prefs.js:1066
 msgid "Inherit opacity settings from the main pill"
 msgstr "Átlátszósági beállítások öröklése a fő widgetről"
 
-#: prefs.js:1065
+#: prefs.js:1073
 msgid "Follow Border Radius"
 msgstr "Saroklekerekítés követése"
 
-#: prefs.js:1066
+#: prefs.js:1074
 msgid "Inherit corner roundness from the main pill"
 msgstr "A saroklekerekítés öröklése a fő widgetről"
 
-#: prefs.js:1073
+#: prefs.js:1081
 msgid "Follow Custom Background Color"
 msgstr "Egyedi háttérszín követése"
 
-#: prefs.js:1074
+#: prefs.js:1082
 msgid "Use the custom background color for the pop-up (if active)"
 msgstr "Az egyedi háttérszín használata a felugró menünél (ha aktív)"
 
-#: prefs.js:1081
+#: prefs.js:1089
 msgid "Follow Custom Text Color"
 msgstr "Egyedi szövegszín követése"
 
-#: prefs.js:1082
+#: prefs.js:1090
 msgid "Use the custom text color for the pop-up (if active)"
 msgstr "Az egyedi szövegszín használata a felugró menünél (ha aktív)"
 
-#: prefs.js:1090
+#: prefs.js:1098
 msgid "Use Custom Width"
 msgstr "Egyedi szélesség használata"
 
-#: prefs.js:1091
+#: prefs.js:1099
 msgid "Disable dynamic sizing for the pop-up"
 msgstr "Dinamikus méretezés kikapcsolása a felugró menünél"
 
-#: prefs.js:1097
+#: prefs.js:1105
 msgid "Custom Width Value"
 msgstr "Egyedi szélesség értéke"
 
-#: prefs.js:1140
+#: prefs.js:1148
 msgid "Show Vinyl"
 msgstr "Bakelit megjelenítése"
 
-#: prefs.js:1141
+#: prefs.js:1149
 msgid "Display the album art in the pop-up"
 msgstr "Az albumborító megjelenítése a felugró menüben"
 
-#: prefs.js:1147
+#: prefs.js:1155
 msgid "Square Vinyl Image"
 msgstr "Szögletes albumborító"
 
-#: prefs.js:1148
+#: prefs.js:1156
 msgid "Use a square album art (disables rotation)"
 msgstr "Szögletes albumborító használata (kikapcsolja a forgatást)"
 
-#: prefs.js:1155
+#: prefs.js:1163
 msgid "Album Art Shadow"
 msgstr "Albumborító árnyéka"
 
-#: prefs.js:1156
+#: prefs.js:1164
 msgid "Show drop shadow behind the album art in the pop-up"
 msgstr "Vetett árnyék megjelenítése a Pop-up borítóképe mögött"
 
-#: prefs.js:1163
+#: prefs.js:1171
 msgid "Rotate Vinyl"
 msgstr "Bakelit forgatása"
 
-#: prefs.js:1164
+#: prefs.js:1172
 msgid "Spin the album art when playing"
 msgstr "Az albumborító forgatása lejátszás közben"
 
-#: prefs.js:1170
+#: prefs.js:1178
 msgid "Rotation Speed"
 msgstr "Forgás Sebessége"
 
-#: prefs.js:1171
+#: prefs.js:1179
 msgid "Adjust the vinyl spin speed (Lower is slower, Default: 10)"
 msgstr "Lemez forgási sebessége (Kisebb érték lassabb, Alapértelmezett: 10)"
 
-#: prefs.js:1195
+#: prefs.js:1203
 msgid "Show Player Selector"
 msgstr "Lejátszóválasztó megjelenítése"
 
-#: prefs.js:1196
+#: prefs.js:1204
 msgid "Display active player icons in the pop-up"
 msgstr "Az aktív lejátszók ikonjainak megjelenítése a felugró ablakban"
 
-#: prefs.js:1202
+#: prefs.js:1210
 msgid "Player Selector Position"
 msgstr "Lejátszóválasztó pozíciója"
 
-#: prefs.js:1203
+#: prefs.js:1211
 msgid "Where to place the player icons inside the pop-up"
 msgstr "A lejátszóikonok elhelyezkedése a felugró ablakon belül"
 
-#: prefs.js:1204
+#: prefs.js:1212
 msgid "Top"
 msgstr "Fent"
 
-#: prefs.js:1204
+#: prefs.js:1212
 msgid "Bottom"
 msgstr "Alul"
 
-#: prefs.js:1204
+#: prefs.js:1212
 msgid "Left"
 msgstr "Baloldalt"
 
-#: prefs.js:1204
+#: prefs.js:1212
 msgid "Right"
 msgstr "Jobboldalt"
 
-#: prefs.js:1211
+#: prefs.js:1219
 msgid "Hide Auto (Smart Selection)"
 msgstr "„Auto (Okos kiválasztás)” elrejtése"
 
-#: prefs.js:1212
+#: prefs.js:1220
 msgid ""
 "Remove the automatic player selection entry from the player selector menu"
 msgstr ""
 "Az automatikus lejátszó-választási opció eltávolítása a lejátszóválasztó "
 "menüből"
 
-#: prefs.js:1222
+#: prefs.js:1230
 msgid "Custom Control Buttons"
 msgstr "Testreszabható gombok"
 
-#: prefs.js:1223
+#: prefs.js:1231
 msgid "Add up to two extra buttons in the expanded player's controls row."
 msgstr "Legfeljebb két további gombot adhatsz hozzá a lejátszó vezérlősorához."
 
-#: prefs.js:1224
+#: prefs.js:1232
 msgid ""
 "If both buttons are set to Seek, they act directly (Button 1 = −10s, Button "
 "2 = +10s). Otherwise Seek opens a sub-page."
@@ -437,139 +437,139 @@ msgstr ""
 "10 mp, 2. gomb = +10 mp). Ellenkező esetben a tekerés gomb egy aloldalt nyit "
 "meg."
 
-#: prefs.js:1229
+#: prefs.js:1237
 msgid "Show Shuffle and Loop"
 msgstr "Keverés és ismétlés megjelenítése"
 
-#: prefs.js:1230
+#: prefs.js:1238
 msgid "Display extra controls in the pop-up"
 msgstr "Extra vezérlők megjelenítése a felugró menüben"
 
-#: prefs.js:1237
+#: prefs.js:1245
 msgid "Enable Custom Buttons"
 msgstr "Egyéni gombok engedélyezése"
 
-#: prefs.js:1238
+#: prefs.js:1246
 msgid "Show additional action buttons next to Shuffle and Loop"
 msgstr "További akciógombok megjelenítése a keverés és ismétlés mellett"
 
-#: prefs.js:1243 prefs.js:1453
+#: prefs.js:1251 prefs.js:1461
 msgid "None"
 msgstr "Nincs"
 
-#: prefs.js:1244
+#: prefs.js:1252
 msgid "Volume Control"
 msgstr "Hangerő-szabályozás"
 
-#: prefs.js:1245
+#: prefs.js:1253
 msgid "Seek ±10 Seconds"
 msgstr "Tekerés ±10 másodpercet"
 
-#: prefs.js:1246
+#: prefs.js:1254
 msgid "Audio Output Switcher"
 msgstr "Hangkimenet-váltó"
 
-#: prefs.js:1247 src/uiExpandedPlayer.js:2371
+#: prefs.js:1255 src/uiExpandedPlayer.js:2371
 msgid "Sleep Timer"
 msgstr "Elalvásidőzitő"
 
-#: prefs.js:1248 src/uiExpandedPlayer.js:2449
+#: prefs.js:1256 src/uiExpandedPlayer.js:2449
 msgid "Playback Speed"
 msgstr "Lejátszási sebesség"
 
-#: prefs.js:1249
+#: prefs.js:1257
 msgid "Track History"
 msgstr "Lejátszási előzmények"
 
-#: prefs.js:1250 prefs.js:1462
+#: prefs.js:1258 prefs.js:1470
 msgid "Add to Playlist (Spotify)"
 msgstr "Hozzáadás lejátszási listához (Spotify)"
 
-#: prefs.js:1251
+#: prefs.js:1259
 msgid "Play a Playlist (Spotify)"
 msgstr "Lejátszási lista indítása (Spotify)"
 
-#: prefs.js:1257
+#: prefs.js:1265
 msgid "Custom Button 1"
 msgstr "Egyéni gomb 1"
 
-#: prefs.js:1258
+#: prefs.js:1266
 msgid "Placed left of Shuffle."
 msgstr "A keverés gombtól balra helyezkedik el."
 
-#: prefs.js:1266
+#: prefs.js:1274
 msgid "Custom Button 2"
 msgstr "Egyéni gomb 2"
 
-#: prefs.js:1267
+#: prefs.js:1275
 msgid "Placed right of Loop."
 msgstr "Az ismétlés gombtól jobbra helyezkedik el."
 
-#: prefs.js:1279 prefs.js:1289
+#: prefs.js:1287 prefs.js:1297
 msgid "Spotify"
 msgstr "Spotify"
 
-#: prefs.js:1290
+#: prefs.js:1298
 msgid "Playlist features in the pop-up player"
 msgstr "Lejátszásilista-funkciók a felugró lejátszóban"
 
-#: prefs.js:1327
+#: prefs.js:1335
 msgid "Add to Playlist button (+)"
 msgstr "Listához adás gomb (+)"
 
-#: prefs.js:1327
+#: prefs.js:1335
 msgid "Adds the current song to Liked Songs or a playlist"
 msgstr "A mostani dalt a Kedvelt dalokhoz vagy egy lejátszási listához adja"
 
-#: prefs.js:1328
+#: prefs.js:1336
 msgid "Play a Playlist button"
 msgstr "Lista indítása gomb"
 
-#: prefs.js:1328
+#: prefs.js:1336
 msgid "Pick a playlist and start it in Spotify"
 msgstr "Válassz egy lejátszási listát, és indítsd el a Spotifyban"
 
-#: prefs.js:1332
+#: prefs.js:1340
 msgid "Show playlists under the artist"
 msgstr "Lejátszási listák az előadó alatt"
 
-#: prefs.js:1333
+#: prefs.js:1341
 msgid "\"In: Liked Songs · My Playlist\" in the pop-up"
 msgstr "„Itt: Kedvelt dalok · Saját listám” a felugró ablakban"
 
-#: prefs.js:1339
+#: prefs.js:1347
 msgid "Playlist suggestions"
 msgstr "Listajavaslatok"
 
-#: prefs.js:1340
+#: prefs.js:1348
 msgid "★ best-matching playlists at the top of the Add to Playlist page"
 msgstr "★ a legjobban illő listák a hozzáadás oldal tetején"
 
-#: prefs.js:1360
+#: prefs.js:1368
 msgid "How to connect Spotify"
 msgstr "A Spotify csatlakoztatása"
 
-#: prefs.js:1361
+#: prefs.js:1369
 msgid "One-time setup, about 2 minutes"
 msgstr "Egyszeri beállítás, körülbelül 2 perc"
 
-#: prefs.js:1364
+#: prefs.js:1372
 msgid ""
 "1. Open the Spotify Developer Dashboard (button on the right) and log in."
 msgstr ""
 "1. Nyisd meg a Spotify Developer Dashboardot (jobb oldali gomb), és "
 "jelentkezz be."
 
-#: prefs.js:1365
+#: prefs.js:1373
 msgid "2. Click \"Create app\". Any name and description is fine."
 msgstr "2. Kattints a „Create app” gombra. A név és a leírás bármi lehet."
 
-#: prefs.js:1366
+#: prefs.js:1374
 msgid "3. Redirect URI: http://127.0.0.1:8898/callback (click \"Add\")."
 msgstr ""
 "3. Redirect URI: http://127.0.0.1:8898/callback (kattints az „Add” gombra)."
 
-#: prefs.js:1367
+#: prefs.js:1375
 msgid ""
 "4. Under \"Which API/SDKs are you planning to use?\" tick \"Web API\", "
 "accept the terms and save."
@@ -577,7 +577,7 @@ msgstr ""
 "4. A „Which API/SDKs are you planning to use?” résznél jelöld be a „Web API” "
 "lehetőséget, fogadd el a feltételeket, és mentsd el."
 
-#: prefs.js:1368
+#: prefs.js:1376
 msgid ""
 "5. Copy the \"Client ID\" from the app page and paste it in the box below, "
 "then press ✓."
@@ -585,7 +585,7 @@ msgstr ""
 "5. Másold ki az alkalmazás oldaláról a „Client ID” értékét, illeszd be az "
 "alábbi mezőbe, majd nyomd meg a ✓ gombot."
 
-#: prefs.js:1369
+#: prefs.js:1377
 msgid ""
 "6. Turn on a Spotify button above, open the pop-up player, press it and "
 "choose \"Connect Spotify…\". Log in in the browser."
@@ -594,241 +594,241 @@ msgstr ""
 "meg a gombot, és válaszd a „Spotify csatlakoztatása…” lehetőséget. "
 "Jelentkezz be a böngészőben."
 
-#: prefs.js:1370
+#: prefs.js:1378
 msgid ""
 "Note: Spotify requires the account that creates the app to have Premium."
 msgstr ""
 "Megjegyzés: a Spotify megköveteli, hogy az alkalmazást létrehozó fiók "
 "Premium legyen."
 
-#: prefs.js:1377
+#: prefs.js:1385
 msgid "Open Dashboard"
 msgstr "Dashboard megnyitása"
 
-#: prefs.js:1386
+#: prefs.js:1394
 msgid "Spotify Client ID"
 msgstr "Spotify Client ID"
 
-#: prefs.js:1407
+#: prefs.js:1415
 msgid "Spotify account"
 msgstr "Spotify-fiók"
 
-#: prefs.js:1408
+#: prefs.js:1416
 msgid "Disconnect"
 msgstr "Leválasztás"
 
-#: prefs.js:1412
+#: prefs.js:1420
 msgid "Not set up"
 msgstr "Nincs beállítva"
 
-#: prefs.js:1412
+#: prefs.js:1420
 msgid "Connected"
 msgstr "Csatlakoztatva"
 
-#: prefs.js:1412
+#: prefs.js:1420
 msgid "Not connected — use Connect Spotify… in the pop-up"
 msgstr ""
 "Nincs csatlakoztatva – használd a felugró ablakban a „Spotify "
 "csatlakoztatása…” gombot"
 
-#: prefs.js:1443
+#: prefs.js:1451
 msgid "Controls"
 msgstr "Vezérlők"
 
-#: prefs.js:1449
+#: prefs.js:1457
 msgid "Mouse Actions"
 msgstr "Egérműveletek"
 
-#: prefs.js:1454
+#: prefs.js:1462
 msgid "Play / Pause"
 msgstr "Lejátszás / Szünet"
 
-#: prefs.js:1455
+#: prefs.js:1463
 msgid "Next Track"
 msgstr "Következő szám"
 
-#: prefs.js:1456
+#: prefs.js:1464
 msgid "Previous Track"
 msgstr "Előző szám"
 
-#: prefs.js:1457
+#: prefs.js:1465
 msgid "Open Player App"
 msgstr "Lejátszó megnyitása"
 
-#: prefs.js:1458
+#: prefs.js:1466
 msgid "Open Menu"
 msgstr "Menü megnyitása"
 
-#: prefs.js:1459
+#: prefs.js:1467
 msgid "Select Player"
 msgstr "Lejátszó kiválasztása"
 
-#: prefs.js:1460
+#: prefs.js:1468
 msgid "Open Settings"
 msgstr "Beállítások megnyitása"
 
-#: prefs.js:1461
+#: prefs.js:1469
 msgid "Close Player App"
 msgstr "Lejátszó bezárása"
 
-#: prefs.js:1479
+#: prefs.js:1487
 msgid "Left Click"
 msgstr "Bal kattintás"
 
-#: prefs.js:1485
+#: prefs.js:1493
 msgid "Double Click"
 msgstr "Dupla kattintás"
 
-#: prefs.js:1491
+#: prefs.js:1499
 msgid "Middle Click"
 msgstr "Középső kattintás"
 
-#: prefs.js:1497
+#: prefs.js:1505
 msgid "Right Click"
 msgstr "Jobb kattintás"
 
-#: prefs.js:1504
+#: prefs.js:1512
 msgid "Hover Action"
 msgstr "Rámutatási művelet"
 
-#: prefs.js:1512
+#: prefs.js:1520
 msgid "Hover Delay (ms)"
 msgstr "Rámutatás késleltetése (ms)"
 
-#: prefs.js:1528
+#: prefs.js:1536
 msgid "Scroll Controls"
 msgstr "Görgetéses vezérlés"
 
-#: prefs.js:1533
+#: prefs.js:1541
 msgid "Enable Scroll Controls"
 msgstr "Görgetéssel való irányítás engedélyezése"
 
-#: prefs.js:1534
+#: prefs.js:1542
 msgid "Change Tracks, Volume or Media Player using scroll wheel or touchpad"
 msgstr ""
 "Szám, hangerő vagy lejátszó váltása az egér görgőjével vagy a touchpaddal"
 
-#: prefs.js:1540
+#: prefs.js:1548
 msgid "Scroll Action"
 msgstr "Görgetési művelet"
 
-#: prefs.js:1541
+#: prefs.js:1549
 msgid "Choose what scrolling on the pill should do"
 msgstr "Válaszd ki, mit tegyen a görgetés a widgeten"
 
-#: prefs.js:1542
+#: prefs.js:1550
 msgid "Change Track"
 msgstr "Zeneszám váltása"
 
-#: prefs.js:1542
+#: prefs.js:1550
 msgid "Change Volume"
 msgstr "Hangerő módosítása"
 
-#: prefs.js:1542
+#: prefs.js:1550
 msgid "Switch Player"
 msgstr "Lejátszó váltása"
 
-#: prefs.js:1542
+#: prefs.js:1550
 msgid "Seek ±10s"
 msgstr "Tekerés ±10s"
 
-#: prefs.js:1550
+#: prefs.js:1558
 msgid "Volume Scroll Target"
 msgstr "Görgetett hangerő forrása"
 
-#: prefs.js:1551
+#: prefs.js:1559
 msgid "Choose which sound source to control when scrolling volume"
 msgstr "Válaszd ki, melyik hangforrás módosuljon a Pill-en történő görgetéskor"
 
-#: prefs.js:1552
+#: prefs.js:1560
 msgid "System Master Volume"
 msgstr "Rendszer fő hangerő"
 
-#: prefs.js:1552
+#: prefs.js:1560
 msgid "Active Media App Volume"
 msgstr "Aktív médialejátszó alkalmazás hangereje"
 
-#: prefs.js:1567
+#: prefs.js:1575
 msgid "Invert Scroll Direction"
 msgstr "Görgetés irányának megfordítása"
 
-#: prefs.js:1568
+#: prefs.js:1576
 msgid "Swap up/down scrolling for track and volume actions"
 msgstr "A fel/le görgetés felcserélése a zeneszám és a hangerő műveleteknél"
 
-#: prefs.js:1575
+#: prefs.js:1583
 msgid "Scroll Animation"
 msgstr "Görgetési animáció"
 
-#: prefs.js:1576
+#: prefs.js:1584
 msgid "Animate the pill with a jump effect when scrolling"
 msgstr "Ugró effektus animálása a pillen görgetéskor"
 
-#: prefs.js:1582
+#: prefs.js:1590
 msgid "Invert Scroll Animation"
 msgstr "Görgetési animáció megfordítása"
 
-#: prefs.js:1583
+#: prefs.js:1591
 msgid "Direction of the jump effect (Natural vs Traditional)"
 msgstr "Az animáció iránya (Természetes vs Hagyományos)"
 
-#: prefs.js:1602
+#: prefs.js:1610
 msgid "On-Pill Buttons (Tablet Mode)"
 msgstr "Kapszula gombok (Tablet mód)"
 
-#: prefs.js:1607
+#: prefs.js:1615
 msgid "Tablet Mode Controls"
 msgstr "Táblagép mód vezérlői"
 
-#: prefs.js:1608
+#: prefs.js:1616
 msgid "Show media buttons directly on the pill"
 msgstr "Média gombok megjelenítése közvetlenül a widgeten"
 
-#: prefs.js:1610
+#: prefs.js:1618
 msgid "Off"
 msgstr "Ki"
 
-#: prefs.js:1610
+#: prefs.js:1618
 msgid "Skip Only"
 msgstr "Csak léptetés"
 
-#: prefs.js:1610
+#: prefs.js:1618
 msgid "Play/Pause Only"
 msgstr "Csak Lejátszás/Szünet"
 
-#: prefs.js:1610
+#: prefs.js:1618
 msgid "All Controls"
 msgstr "Minden vezérlő"
 
-#: prefs.js:1616
+#: prefs.js:1624
 msgid "Controls Position"
 msgstr "Vezérlők pozíciója"
 
-#: prefs.js:1617
+#: prefs.js:1625
 msgid "Where to place the tablet controls on the pill"
 msgstr "A vezérlők helye a kapszulán tablet módban"
 
-#: prefs.js:1618
+#: prefs.js:1626
 msgid "Before Text"
 msgstr "Szöveg előtt"
 
-#: prefs.js:1618
+#: prefs.js:1626
 msgid "After Text"
 msgstr "Szöveg után"
 
-#: prefs.js:1618
+#: prefs.js:1626
 msgid "After Visualizer"
 msgstr "A vizualizáció után"
 
-#: prefs.js:1637
+#: prefs.js:1645
 msgid "Lyrics"
 msgstr "Dalszöveg"
 
-#: prefs.js:1646
+#: prefs.js:1654
 msgid "Interactive Pop-up Lyrics"
 msgstr "Interaktív felugró dalszöveg"
 
-#: prefs.js:1647
+#: prefs.js:1655
 msgid ""
 "Tip: Clicking the album art or vinyl in the expanded player pop-up instantly "
 "opens the synchronized lyrics view!"
@@ -836,29 +836,29 @@ msgstr ""
 "Tipp: A kibontott lejátszóban az albumborítóra vagy a bakelitlemezre "
 "kattintva azonnal megnyílik a szinkronizált dalszöveg!"
 
-#: prefs.js:1655
+#: prefs.js:1663
 msgid "Lyrics & Karaoke"
 msgstr "Dalszöveg és karaoke"
 
-#: prefs.js:1656
+#: prefs.js:1664
 msgid "Real-time synchronized lyrics with multi-provider karaoke support."
 msgstr ""
 "Valós idejű, szinkronizált dalszöveg több szolgáltatót támogató karaoke "
 "móddal."
 
-#: prefs.js:1661
+#: prefs.js:1669
 msgid "Lyrics Display"
 msgstr "Dalszöveg megjelenítése"
 
-#: prefs.js:1662
+#: prefs.js:1670
 msgid "Show real-time synchronized lyrics for current track."
 msgstr "Valós időben szinkronizált dalszöveg mutatása az aktuális számhoz."
 
-#: prefs.js:1668
+#: prefs.js:1676
 msgid "Word-level Karaoke in Pill"
 msgstr "Szószintű Karaoke a Pill-ben"
 
-#: prefs.js:1669
+#: prefs.js:1677
 msgid ""
 "Highlight individual words on the main pill when available (pop-up always "
 "uses word-level)."
@@ -866,47 +866,47 @@ msgstr ""
 "Egyes szavak valós idejű kiemelése a fő Pill-en, ha elérhető (a Pop-up "
 "menüben mindig szószintű marad)."
 
-#: prefs.js:1675
+#: prefs.js:1683
 msgid "Lyrics language preference"
 msgstr "Dalszöveg nyelvi beállításai"
 
-#: prefs.js:1676
+#: prefs.js:1684
 msgid "When multiple versions exist"
 msgstr "Ha több verzió is elérhető"
 
-#: prefs.js:1677
+#: prefs.js:1685
 msgid "Auto"
 msgstr "Automatikus"
 
-#: prefs.js:1677
+#: prefs.js:1685
 msgid "Prefer original script"
 msgstr "Eredeti írásmód preferálása"
 
-#: prefs.js:1677
+#: prefs.js:1685
 msgid "Prefer Latin"
 msgstr "Latin írásmód preferálása"
 
-#: prefs.js:1683
+#: prefs.js:1691
 msgid "Lyrics Fade-in Effect"
 msgstr "Dalszöveg áttűnési effektus"
 
-#: prefs.js:1684
+#: prefs.js:1692
 msgid "Smoothly fade in new lyric lines"
 msgstr "Az új dalszövegsorok finom áttűnéssel jelenjenek meg"
 
-#: prefs.js:1691
+#: prefs.js:1699
 msgid "Fade Duration (ms)"
 msgstr "Áttűnés hossza (ms)"
 
-#: prefs.js:1714 prefs.js:1858
+#: prefs.js:1722 prefs.js:1866
 msgid "Imported Lyrics"
 msgstr "Importált dalszövegek"
 
-#: prefs.js:1718
+#: prefs.js:1726
 msgid "Local & Imported Lyrics"
 msgstr "Helyi és importált dalszövegek"
 
-#: prefs.js:1720
+#: prefs.js:1728
 msgid ""
 "Sidecar .lrc, .ttml, and .txt files placed next to local audio files are "
 "detected automatically. You can also select a lyrics folder or manually "
@@ -916,48 +916,48 @@ msgstr ""
 "automatikusan felismeri. Alább kiválaszthatsz egy dalszövegmappát, vagy "
 "kézzel is importálhatsz dalszöveget bármelyik dalhoz."
 
-#: prefs.js:1726
+#: prefs.js:1734
 msgid "Local Lyrics Folder"
 msgstr "Helyi dalszövegmappa"
 
-#: prefs.js:1727 prefs.js:1744 prefs.js:1759 prefs.js:1763
+#: prefs.js:1735 prefs.js:1752 prefs.js:1767 prefs.js:1771
 msgid "No folder selected"
 msgstr "Nincs mappa kiválasztva"
 
-#: prefs.js:1737
+#: prefs.js:1745
 msgid "Select Lyrics Folder"
 msgstr "Dalszövegmappa kiválasztása"
 
-#: prefs.js:1782
+#: prefs.js:1790
 msgid "Target Song"
 msgstr "Célzott dal"
 
-#: prefs.js:1783
+#: prefs.js:1791
 msgid "Choose a recent song or enter custom title & artist"
 msgstr ""
 "Válassz egy nemrég játszott dalt, vagy add meg kézzel a címet és az előadót"
 
-#: prefs.js:1788
+#: prefs.js:1796
 msgid "Track Title"
 msgstr "Dal címe"
 
-#: prefs.js:1791
+#: prefs.js:1799
 msgid "Artist Name"
 msgstr "Előadó neve"
 
-#: prefs.js:1812
+#: prefs.js:1820
 msgid "Current / Last: "
 msgstr "Jelenlegi / Utolsó: "
 
-#: prefs.js:1816
+#: prefs.js:1824
 msgid "Custom / Detect from File"
 msgstr "Egyéni / Felismerés fájlból"
 
-#: prefs.js:1871
+#: prefs.js:1879
 msgid "No manually imported lyrics yet"
 msgstr "Még nincsenek kézzel importált dalszövegek"
 
-#: prefs.js:1872
+#: prefs.js:1880
 msgid ""
 "Use \"Import Lyrics File…\" above to attach a .lrc, .ttml, or .txt file to a "
 "song."
@@ -965,103 +965,103 @@ msgstr ""
 "Használd a fenti „Dalszövegfájl importálása…” lehetőséget egy .lrc, .ttml "
 "vagy .txt fájl dalhoz csatolásához."
 
-#: prefs.js:1882
+#: prefs.js:1890
 msgid "Unknown Track"
 msgstr "Ismeretlen dal"
 
-#: prefs.js:1921
+#: prefs.js:1929
 msgid "Import Lyrics File (.lrc, .ttml, .txt)"
 msgstr "Dalszövegfájl importálása (.lrc, .ttml, .txt)"
 
-#: prefs.js:1923
+#: prefs.js:1931
 msgid "Lyrics Files (*.lrc, *.ttml, *.txt)"
 msgstr "Dalszövegfájlok (*.lrc, *.ttml, *.txt)"
 
-#: prefs.js:2011
+#: prefs.js:2019
 #, javascript-format
 msgid "Imported lyrics for \"%s\""
 msgstr "Dalszöveg importálva: „%s”"
 
-#: prefs.js:2017
+#: prefs.js:2025
 msgid "Import Lyrics File…"
 msgstr "Dalszövegfájl importálása…"
 
-#: prefs.js:2018
+#: prefs.js:2026
 msgid "Select a local .lrc, .ttml, or .txt lyrics file for the target song"
 msgstr ""
 "Válassz egy helyi .lrc, .ttml vagy .txt dalszövegfájlt a kiválasztott dalhoz"
 
-#: prefs.js:2023
+#: prefs.js:2031
 msgid "Choose File…"
 msgstr "Fájl kiválasztása…"
 
-#: prefs.js:2113
+#: prefs.js:2127
 msgid "Style & Layout"
 msgstr "Stílus és elrendezés"
 
-#: prefs.js:2121
+#: prefs.js:2135
 msgid "Custom Colors"
 msgstr "Egyedi színek"
 
-#: prefs.js:2126
+#: prefs.js:2140
 msgid "Light Mode"
 msgstr "Világos mód"
 
-#: prefs.js:2127
+#: prefs.js:2141
 msgid "Use a bright pastel palette for dynamic backgrounds and dark text/icons"
 msgstr ""
 "Világos pasztell színvilág használata a dinamikus hátterekhez, sötét "
 "szöveggel és ikonokkal"
 
-#: prefs.js:2134
+#: prefs.js:2148
 msgid "Sync GNOME Accent Color"
 msgstr "GNOME rendszerszín igazítása az albumképhez"
 
-#: prefs.js:2135
+#: prefs.js:2149
 msgid "Dynamically change the GNOME Shell accent color to match the album art"
 msgstr ""
 "A GNOME Shell kiemelő színének dinamikus módosítása az albumképhez igazodva"
 
-#: prefs.js:2142
+#: prefs.js:2156
 msgid "Use Custom Colors"
 msgstr "Egyedi színek használata"
 
-#: prefs.js:2143
+#: prefs.js:2157
 msgid "Override dynamic colors"
 msgstr "A dinamikus színek felülbírálása"
 
-#: prefs.js:2149
+#: prefs.js:2163
 msgid "Background Color"
 msgstr "Háttérszín"
 
-#: prefs.js:2154
+#: prefs.js:2168
 msgid "Text Color"
 msgstr "Szövegszín"
 
-#: prefs.js:2159
+#: prefs.js:2173
 msgid "Visualizer Color"
 msgstr "Vizualizáció színe"
 
-#: prefs.js:2180
+#: prefs.js:2194
 #, javascript-format
 msgid "Please install %s for dynamic blur."
 msgstr "A dinamikus homályosításhoz telepítsd a következőt: %s."
 
-#: prefs.js:2180 prefs.js:2199
+#: prefs.js:2194 prefs.js:2213
 msgid "and"
 msgstr "és"
 
-#: prefs.js:2188
+#: prefs.js:2202
 msgid "Dynamic Blur (Blur my Shell)"
 msgstr "Dinamikus homályosítás (Blur my Shell)"
 
-#: prefs.js:2190
+#: prefs.js:2204
 msgid "Apply native Dual Kawase Gaussian blur behind the pill and pop-up."
 msgstr ""
 "Natív Dual Kawase Gauss-homályosítás alkalmazása a kapszula és a felugró "
 "ablak mögött."
 
-#: prefs.js:2191
+#: prefs.js:2205
 msgid ""
 "Apply Gaussian blur behind the pill and pop-up using Blur my Shell or gnome-"
 "rounded-blur."
@@ -1069,34 +1069,34 @@ msgstr ""
 "Gauss-homályosítás alkalmazása a kapszula és a felugró ablak mögött a Blur "
 "my Shell vagy a gnome-rounded-blur segítségével."
 
-#: prefs.js:2199
+#: prefs.js:2213
 #, javascript-format
 msgid "Note: Dynamic blur requires %s to be installed."
 msgstr ""
 "Megjegyzés: A dinamikus homályosításhoz telepítve kell lennie a "
 "következőnek: %s."
 
-#: prefs.js:2213
+#: prefs.js:2227
 msgid "Enable Blur for Pill"
 msgstr "Kapszula homályosításának bekapcsolása"
 
-#: prefs.js:2214
+#: prefs.js:2228
 msgid "Blur the background behind the music pill"
 msgstr "A zenei kapszula mögötti háttér elhomályosítása"
 
-#: prefs.js:2225
+#: prefs.js:2239
 msgid "Enable Blur for Pop-up"
 msgstr "Felugró ablak homályosításának bekapcsolása"
 
-#: prefs.js:2226
+#: prefs.js:2240
 msgid "Blur the background behind the expanded player pop-up"
 msgstr "A lenyíló lejátszó ablak mögötti háttér elhomályosítása"
 
-#: prefs.js:2237
+#: prefs.js:2251
 msgid "Tint Blur with Album Art Color"
 msgstr "Homályosítás színezése az albumborító színével"
 
-#: prefs.js:2238
+#: prefs.js:2252
 msgid ""
 "Blend dynamic album colors over the blurred background instead of neutral "
 "frosted glass"
@@ -1104,129 +1104,129 @@ msgstr ""
 "Dinamikus albumszínek keverése a homályosított háttérre a semleges matt üveg "
 "helyett"
 
-#: prefs.js:2244
+#: prefs.js:2258
 msgid "Blur Radius (Sigma)"
 msgstr "Homályosítás sugara (Sigma)"
 
-#: prefs.js:2245 prefs.js:2264
+#: prefs.js:2259 prefs.js:2278
 msgid "Strength of the Gaussian blur effect"
 msgstr "A Gauss-homályosítás erőssége"
 
-#: prefs.js:2254
+#: prefs.js:2268
 msgid "Follow Blur my Shell Pipelines"
 msgstr "Blur my Shell pipeline-ok követése"
 
-#: prefs.js:2255
+#: prefs.js:2269
 msgid "Use the blur pipelines and effects configured in Blur my Shell"
 msgstr ""
 "A Blur my Shellben beállított homályosítási pipeline-ok és effektusok "
 "használata"
 
-#: prefs.js:2263
+#: prefs.js:2277
 msgid "Controlled by Blur my Shell pipeline"
 msgstr "A Blur my Shell pipeline vezérli"
 
-#: prefs.js:2273
+#: prefs.js:2287
 msgid "Blur my Shell Extension"
 msgstr "Blur my Shell kiegészítő"
 
-#: prefs.js:2275
+#: prefs.js:2289
 msgid "Native Dual Kawase blur backend active (v76+)"
 msgstr "Natív Dual Kawase homályosítási motor aktív (v76+)"
 
-#: prefs.js:2276
+#: prefs.js:2290
 msgid "Recommended for native Wayland dynamic blur"
 msgstr "Ajánlott a natív Wayland dinamikus homályosításhoz"
 
-#: prefs.js:2279
+#: prefs.js:2293
 msgid "GitHub"
 msgstr "GitHub"
 
-#: prefs.js:2289
+#: prefs.js:2303
 msgid "gnome-rounded-blur Library"
 msgstr "gnome-rounded-blur könyvtár"
 
-#: prefs.js:2290
+#: prefs.js:2304
 msgid "Installation guide for native rounded corners blur"
 msgstr "Telepítési útmutató a lekerekített sarkok natív homályosításához"
 
-#: prefs.js:2293
+#: prefs.js:2307
 msgid "Guide"
 msgstr "Útmutató"
 
-#: prefs.js:2340
+#: prefs.js:2354
 msgid "Background and Transparency"
 msgstr "Háttér és átlátszóság"
 
-#: prefs.js:2345
+#: prefs.js:2359
 msgid "Enable Transparency"
 msgstr "Átlátszóság engedélyezése"
 
-#: prefs.js:2346
+#: prefs.js:2360
 msgid "Switch between a solid theme background and a custom transparent look"
 msgstr "Váltás a téma egyszínű háttere és az egyedi átlátszó kinézet között"
 
-#: prefs.js:2352
+#: prefs.js:2366
 msgid "Background Opacity"
 msgstr "Háttér átlátszósága"
 
-#: prefs.js:2353
+#: prefs.js:2367
 msgid "Adjust transparency level"
 msgstr "Átlátszóság mértékének beállítása"
 
-#: prefs.js:2362
+#: prefs.js:2376
 msgid "Apply to Album Art"
 msgstr "Alkalmazás az albumborítón"
 
-#: prefs.js:2368
+#: prefs.js:2382
 msgid "Apply to Text"
 msgstr "Alkalmazás a szövegen"
 
-#: prefs.js:2374
+#: prefs.js:2388
 msgid "Apply to Visualizer"
 msgstr "Alkalmazás a vizualizáción"
 
-#: prefs.js:2383
+#: prefs.js:2397
 msgid "Main Pill Shadow"
 msgstr "Fő widget árnyéka"
 
-#: prefs.js:2388
+#: prefs.js:2402
 msgid "Corner Radius"
 msgstr "Saroklekerekítés"
 
-#: prefs.js:2389
+#: prefs.js:2403
 msgid "Roundness of the widget edges (0 = Square, 25 = Pill)"
 msgstr "A szélek kerekítése (0 = Szögletes, 25 = Pirula)"
 
-#: prefs.js:2398
+#: prefs.js:2412
 msgid "Outer Edge Margin"
 msgstr "Külső szél margója"
 
-#: prefs.js:2399
+#: prefs.js:2413
 msgid "Spacing before the album art and after the visualizer"
 msgstr "Távolság az albumkép előtt és a vizualizáció után"
 
-#: prefs.js:2407
+#: prefs.js:2421
 msgid "Show Pill Outline"
 msgstr "Widget körvonalának megjelenítése"
 
-#: prefs.js:2408
+#: prefs.js:2422
 msgid "Display a subtle border around the main pill"
 msgstr "Visszafogott keret megjelenítése a fő widget körül"
 
-#: prefs.js:2419
+#: prefs.js:2433
 msgid "Shadow Intensity"
 msgstr "Árnyék intenzitása"
 
-#: prefs.js:2428
+#: prefs.js:2442
 msgid "Shadow Blur"
 msgstr "Árnyék elmosása"
 
-#: prefs.js:2442 prefs.js:2448
+#: prefs.js:2456 prefs.js:2462
 msgid "Audio Visualizers"
 msgstr "Hangvizualizáció"
 
-#: prefs.js:2454
+#: prefs.js:2468
 msgid ""
 "Note: 'Real-Time' mode requires the 'cava' package to be installed on your "
 "Linux system."
@@ -1234,141 +1234,141 @@ msgstr ""
 "Megjegyzés: A 'Valós idejű' módhoz telepíteni kell a 'cava' csomagot a Linux "
 "rendszeredre."
 
-#: prefs.js:2467
+#: prefs.js:2481
 msgid "Visualizer Bar Count"
 msgstr "Vizualizáció oszlopainak száma"
 
-#: prefs.js:2468
+#: prefs.js:2482
 msgid "Number of bars displayed in the animation"
 msgstr "Az animációban megjelenő oszlopok száma"
 
-#: prefs.js:2477
+#: prefs.js:2491
 msgid "Visualizer Bar Width"
 msgstr "Vizualizáció oszlopainak vastagsága"
 
-#: prefs.js:2478
+#: prefs.js:2492
 msgid "Thickness of individual bars (pixels)"
 msgstr "Az egyes oszlopok vastagsága (pixelben)"
 
-#: prefs.js:2487
+#: prefs.js:2501
 msgid "Visualizer Height"
 msgstr "Vizualizáció magassága"
 
-#: prefs.js:2488
+#: prefs.js:2502
 msgid "Maximum height of the visualizer (auto-clamped to pill height)"
 msgstr ""
 "A vizualizáció maximális magassága (automatikusan a widgethez igazítva)"
 
-#: prefs.js:2497
+#: prefs.js:2511
 msgid "Visualizer Margin"
 msgstr "Vizualizáció margója"
 
-#: prefs.js:2498
+#: prefs.js:2512
 msgid "Distance between the text and the wave animation"
 msgstr "Távolság a szöveg és a hullámanimáció között"
 
-#: prefs.js:2518
+#: prefs.js:2532
 msgid "Show Visualizer in Pop-up"
 msgstr "Vizualizáció a felugró menüben"
 
-#: prefs.js:2519
+#: prefs.js:2533
 msgid "Enable audio visualizer bars inside the expanded player"
 msgstr "Hangvizualizációs oszlopok megjelenítése a kibontott lejátszóban"
 
-#: prefs.js:2525
+#: prefs.js:2539
 msgid "Hide Pill Visualizer"
 msgstr "Fő vizualizáció elrejtése"
 
-#: prefs.js:2526
+#: prefs.js:2540
 msgid "Creates a \"moving\" effect by hiding the main pill visualizer"
 msgstr "\"Mozgó\" hatást kelt a fő widget vizualizációjának elrejtésével"
 
-#: prefs.js:2533
+#: prefs.js:2547
 msgid "Popup Visualizer Bar Count"
 msgstr "Felugró vizualizáció oszlopainak száma"
 
-#: prefs.js:2542
+#: prefs.js:2556
 msgid "Popup Visualizer Bar Width"
 msgstr "Felugró vizualizáció oszlopainak vastagsága"
 
-#: prefs.js:2551
+#: prefs.js:2565
 msgid "Popup Visualizer Height"
 msgstr "Felugró vizualizáció magassága"
 
-#: prefs.js:2570 prefs.js:2576
+#: prefs.js:2584 prefs.js:2590
 msgid "System"
 msgstr "Rendszer"
 
-#: prefs.js:2581
+#: prefs.js:2595
 msgid "Hide Default GNOME Player"
 msgstr "Alapértelmezett GNOME lejátszó elrejtése"
 
-#: prefs.js:2582
+#: prefs.js:2596
 msgid "Remove the duplicate built-in media controls"
 msgstr "A duplikált beépített médiavezérlők eltávolítása"
 
-#: prefs.js:2588
+#: prefs.js:2602
 msgid "Game Mode"
 msgstr "Játék mód"
 
-#: prefs.js:2589
+#: prefs.js:2603
 msgid "Disable animations when a fullscreen app is active"
 msgstr "Animációk tiltása teljes képernyős alkalmazásnál"
 
-#: prefs.js:2595
+#: prefs.js:2609
 msgid "Slow Player Workaround"
 msgstr "Lassú lejátszó megkerülése"
 
-#: prefs.js:2596
+#: prefs.js:2610
 msgid "Adds a slight delay to track changes (fixes sync issues)"
 msgstr ""
 "Enyhe késleltetés a számváltásoknál (javítja a szinkronizációs hibákat)"
 
-#: prefs.js:2602
+#: prefs.js:2616
 msgid "Player Filter Mode"
 msgstr "Lejátszó szűrési módja"
 
-#: prefs.js:2603
+#: prefs.js:2617
 msgid "Choose how to filter media players (e.g. browsers)"
 msgstr "Válaszd ki a lejátszók szűrési módját (pl. böngészők)"
 
-#: prefs.js:2606
+#: prefs.js:2620
 msgid "Off (Allow All)"
 msgstr "Ki (Minden engedélyezve)"
 
-#: prefs.js:2607
+#: prefs.js:2621
 msgid "Blacklist (Exclude listed)"
 msgstr "Feketelista (Felsoroltak kizárása)"
 
-#: prefs.js:2608
+#: prefs.js:2622
 msgid "Whitelist (Only allow listed)"
 msgstr "Fehérlista (Csak a felsoroltak)"
 
-#: prefs.js:2614
+#: prefs.js:2628
 msgid "Filtered Players (comma separated)"
 msgstr "Szűrt lejátszók (vesszővel elválasztva)"
 
-#: prefs.js:2621
+#: prefs.js:2635
 msgid "Detected Players"
 msgstr "Észlelt lejátszók"
 
-#: prefs.js:2622
+#: prefs.js:2636
 msgid "Click an active player to add it to the filter list"
 msgstr "Kattints egy aktív lejátszóra a szűrőlistához adáshoz"
 
-#: prefs.js:2668
+#: prefs.js:2682
 msgid "No players found"
 msgstr "Nem található lejátszó"
 
-#: prefs.js:2704
+#: prefs.js:2718
 msgid "How to find the correct App ID?"
 msgstr "Hogyan találd meg a helyes App ID-t?"
 
-#: prefs.js:2705
+#: prefs.js:2719
 msgid "Click here for a quick guide and examples"
 msgstr "Kattints ide egy rövid útmutatóért és példákért"
 
-#: prefs.js:2710
+#: prefs.js:2724
 msgid ""
 "To allow the extension to open/close your player, you need to provide its "
 "exact window name (App ID).\n"
@@ -1407,153 +1407,153 @@ msgstr ""
 "<i>(A .desktop részt hagyd el)</i>\n"
 "5. Nyomd meg az Esc gombot a hibakereső bezárásához."
 
-#: prefs.js:2738
+#: prefs.js:2752
 msgid "Saved App Mappings"
 msgstr "Mentett alkalmazás-párosítások"
 
-#: prefs.js:2739
+#: prefs.js:2753
 msgid "Edit the target App ID for manually mapped players, or remove them."
 msgstr ""
 "Szerkeszd a manuálisan párosított lejátszók App ID-ját, vagy töröld őket."
 
-#: prefs.js:2744
+#: prefs.js:2758
 msgid "Running Players Detection"
 msgstr "Futó lejátszók észlelése"
 
-#: prefs.js:2745
+#: prefs.js:2759
 msgid "Click on a detected player to automatically fill the mapping."
 msgstr "Kattints egy észlelt lejátszóra a párosítás automatikus kitöltéséhez."
 
-#: prefs.js:2761
+#: prefs.js:2775
 msgid "Refresh List"
 msgstr "Lista frissítése"
 
-#: prefs.js:2762
+#: prefs.js:2776
 msgid "Click to scan for active players again"
 msgstr "Kattints az aktív lejátszók ismételt kereséséhez"
 
-#: prefs.js:2801
+#: prefs.js:2815
 msgid "No active players detected. Open a music app first!"
 msgstr "Nincs aktív lejátszó. Nyiss meg egy zenelejátszót először!"
 
-#: prefs.js:2803
+#: prefs.js:2817
 msgid "Select a player to help the extension identify it:"
 msgstr "Válassz egy lejátszót, hogy segíts a bővítménynek azonosítani:"
 
-#: prefs.js:2822
+#: prefs.js:2836
 msgid "Use This"
 msgstr "Használja ezt"
 
-#: prefs.js:2867
+#: prefs.js:2881
 msgid "No manual mappings saved."
 msgstr "Nincsenek mentett manuális párosítások."
 
-#: prefs.js:2872
+#: prefs.js:2886
 msgid "Type the correct App ID, then hit Enter or click the Save icon!"
 msgstr ""
 "Írd be a helyes App ID-t, majd nyomj Entert vagy kattints a Mentés ikonra!"
 
-#: prefs.js:2891
+#: prefs.js:2905
 msgid "Save App ID"
 msgstr "App ID mentése"
 
-#: prefs.js:2926
+#: prefs.js:2940
 msgid "Delete Mapping"
 msgstr "Párosítás törlése"
 
-#: prefs.js:2963 prefs.js:2969
+#: prefs.js:2977 prefs.js:2983
 msgid "Backup & Restore"
 msgstr "Biztonsági mentés és visszaállítás"
 
-#: prefs.js:2972
+#: prefs.js:2986
 msgid "Export Settings"
 msgstr "Beállítások exportálása"
 
-#: prefs.js:2974
+#: prefs.js:2988
 msgid "Export"
 msgstr "Exportálás"
 
-#: prefs.js:2981
+#: prefs.js:2995
 msgid "Save Settings"
 msgstr "Beállítások mentése"
 
-#: prefs.js:2999
+#: prefs.js:3013
 msgid "Import Settings"
 msgstr "Beállítások importálása"
 
-#: prefs.js:3001
+#: prefs.js:3015
 msgid "Import"
 msgstr "Importálás"
 
-#: prefs.js:3003
+#: prefs.js:3017
 msgid "Open Settings Backup"
 msgstr "Mentett beállítások megnyitása"
 
-#: prefs.js:3038
+#: prefs.js:3052
 msgid "Art Cache"
 msgstr "Borítókép-gyorsítótár"
 
-#: prefs.js:3069
+#: prefs.js:3083
 msgid "covers cached"
 msgstr "borító a gyorsítótárban"
 
-#: prefs.js:3072
+#: prefs.js:3086
 msgid "Album Art Cache"
 msgstr "Albumborító-gyorsítótár"
 
-#: prefs.js:3078
+#: prefs.js:3092
 msgid "Clear"
 msgstr "Törlés"
 
-#: prefs.js:3105
+#: prefs.js:3119
 msgid "Danger Zone"
 msgstr "Veszélyzóna"
 
-#: prefs.js:3108
+#: prefs.js:3122
 msgid "Factory Reset"
 msgstr "Gyári visszaállítás"
 
-#: prefs.js:3112
+#: prefs.js:3126
 msgid "Reset All"
 msgstr "Minden visszaállítása"
 
-#: prefs.js:3134
+#: prefs.js:3148
 msgid "About"
 msgstr "Névjegy"
 
-#: prefs.js:3140
+#: prefs.js:3154
 msgid "Support the Project"
 msgstr "A projekt támogatása"
 
-#: prefs.js:3162
+#: prefs.js:3176
 msgid "Source Code"
 msgstr "Forráskód"
 
-#: prefs.js:3163
+#: prefs.js:3177
 msgid "Report bugs or view source on GitHub"
 msgstr "Hibajelentés vagy kód megtekintése GitHubon"
 
-#: prefs.js:3177
+#: prefs.js:3191
 msgid "Support on Ko-fi"
 msgstr "Támogatás Ko-fi-n"
 
-#: prefs.js:3178
+#: prefs.js:3192
 msgid "Buy me a coffee on Ko-fi"
 msgstr "Hívj meg egy kávéra Ko-fi-n"
 
-#: prefs.js:3182 prefs.js:3198
+#: prefs.js:3196 prefs.js:3212
 msgid "Open"
 msgstr "Megnyitás"
 
-#: prefs.js:3193
+#: prefs.js:3207
 msgid "Buy Me a Coffee"
 msgstr "Buy Me a Coffee"
 
-#: prefs.js:3194
+#: prefs.js:3208
 msgid "Support via BuyMeACoffee"
 msgstr "Támogatás BuyMeACoffee-n keresztül"
 
-#: prefs.js:3212
+#: prefs.js:3226
 msgid "What's New"
 msgstr "Újdonságok"
 
@@ -1571,20 +1571,20 @@ msgstr ""
 "Kérlek, frissítsd a \"Blur my Shell\" kiegészítőt, vagy telepítsd a \"gnome-"
 "rounded-blur\" csomagot a dinamikus homályosításhoz."
 
-#: src/controller.js:1986
+#: src/controller.js:1987
 msgid "Unknown Player"
 msgstr "Ismeretlen lejátszó"
 
-#: src/controller.js:1987
+#: src/controller.js:1988
 msgid "No active media"
 msgstr "Nincs aktív média"
 
-#: src/controller.js:2766
+#: src/controller.js:2767
 msgid "Auto (Smart)"
 msgstr "Auto (Okos)"
 
-#: src/controller.js:2786 src/controller.js:2810 src/controller.js:2839
-#: src/controller.js:2871
+#: src/controller.js:2787 src/controller.js:2811 src/controller.js:2840
+#: src/controller.js:2872
 msgid "Not supported"
 msgstr "Nem támogatott"
 
@@ -1655,71 +1655,85 @@ msgstr "Tároló célpont"
 msgid "Select which UI element should host the music pill"
 msgstr "Válaszd ki, melyik felületi elem tartalmazza a widgetet"
 
-#: src/prefs/choiceCards.js:172
+#: src/prefs/choiceCards.js:173
+msgid "GNOME Top Bar"
+msgstr "GNOME felső sáv"
+
+#: src/prefs/choiceCards.js:190
+msgid "Panel to Use"
+msgstr "Használt panel"
+
+#: src/prefs/choiceCards.js:191
+msgid "When Dash to Panel keeps the GNOME top bar on the same monitor"
+msgstr ""
+"Ha a Dash to Panel mellett a GNOME felső sávja is megmarad ugyanazon a "
+"monitoron"
+
+#: src/prefs/choiceCards.js:204
 msgid "Main Monitor Only"
 msgstr "Csak a fő monitor"
 
-#: src/prefs/choiceCards.js:172
+#: src/prefs/choiceCards.js:204
 msgid "All Monitors"
 msgstr "Minden monitor"
 
-#: src/prefs/choiceCards.js:172
+#: src/prefs/choiceCards.js:204
 msgid "Secondary Monitors Only"
 msgstr "Csak a többi monitor"
 
-#: src/prefs/choiceCards.js:184
+#: src/prefs/choiceCards.js:216
 msgid "Multiple Monitors"
 msgstr "Több monitor"
 
-#: src/prefs/choiceCards.js:185
+#: src/prefs/choiceCards.js:217
 msgid "Which monitors show the pill (dock or top bar)"
 msgstr "Melyik monitoron jelenjen meg a kapszula (dokk vagy felső sáv)"
 
-#: src/prefs/choiceCards.js:193
+#: src/prefs/choiceCards.js:225
 msgid "Manual Index"
 msgstr "Manuális index"
 
-#: src/prefs/choiceCards.js:193
+#: src/prefs/choiceCards.js:225
 msgid "First (Start)"
 msgstr "Első (Eleje)"
 
-#: src/prefs/choiceCards.js:193
+#: src/prefs/choiceCards.js:225
 msgid "Center"
 msgstr "Közép"
 
-#: src/prefs/choiceCards.js:193
+#: src/prefs/choiceCards.js:225
 msgid "Last (End)"
 msgstr "Utolsó (Vége)"
 
-#: src/prefs/choiceCards.js:215
+#: src/prefs/choiceCards.js:247
 msgid "Alignment Preset"
 msgstr "Igazítási sablon"
 
-#: src/prefs/choiceCards.js:216
+#: src/prefs/choiceCards.js:248
 msgid "How the widget aligns relative to other items"
 msgstr "Hogyan igazodjon a widget a többi elemhez képest"
 
-#: src/prefs/choiceCards.js:224
+#: src/prefs/choiceCards.js:256
 msgid "Off (Disabled)"
 msgstr "Ki (Letiltva)"
 
-#: src/prefs/choiceCards.js:224
+#: src/prefs/choiceCards.js:256
 msgid "Wave (Smooth)"
 msgstr "Hullám (Sima)"
 
-#: src/prefs/choiceCards.js:224
+#: src/prefs/choiceCards.js:256
 msgid "Beat (Jumpy)"
 msgstr "Ütem (Ugrálós)"
 
-#: src/prefs/choiceCards.js:224
+#: src/prefs/choiceCards.js:256
 msgid "Real-Time (Cava needed)"
 msgstr "Valós idejű (Cava szükséges)"
 
-#: src/prefs/choiceCards.js:234
+#: src/prefs/choiceCards.js:266
 msgid "Visualizer Animation"
 msgstr "Vizualizációs animáció"
 
-#: src/prefs/choiceCards.js:235
+#: src/prefs/choiceCards.js:267
 msgid "Select the style of the audio reaction bars"
 msgstr "Válaszd ki a vizualizáció stílusát"
 
@@ -1753,7 +1767,7 @@ msgstr "A kapszula túl vékony két sorhoz, ezért egy sorban látszanak."
 msgid "The pill is too thin for two lines, so the second line is hidden."
 msgstr "A kapszula túl vékony két sorhoz, ezért a második nem látszik."
 
-#: src/prefs/pillPreview.js:237
+#: src/prefs/pillPreview.js:238
 msgid "Preview of the music pill with the current settings"
 msgstr "A zenei kapszula előnézete a mostani beállításokkal"
 
@@ -1948,15 +1962,15 @@ msgstr "Ismeretlen"
 msgid "Clear History"
 msgstr "Összes törlése"
 
-#: src/uiMusicPill.js:1161 src/uiMusicPill.js:1644
+#: src/uiMusicPill.js:1162 src/uiMusicPill.js:1645
 msgid "No Media"
 msgstr "Nincs Lejátszás"
 
-#: src/uiMusicPill.js:1645
+#: src/uiMusicPill.js:1646
 msgid "Waiting for playback..."
 msgstr "Várakozás a lejátszásra..."
 
-#: src/uiMusicPill.js:2038
+#: src/uiMusicPill.js:2039
 msgid "Loading..."
 msgstr "Betöltés..."
 

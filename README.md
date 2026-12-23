@@ -233,6 +233,7 @@ The Libadwaita preferences window is organized into **7 searchable tabs**:
 | Compact Mode (Hide Text) | Hides title and artist text for a minimal cover + visualizer pill. |
 | Scrolling Text | Smoothly scrolls long titles/artists (with optional hover-only & freeze-on-pause). |
 | Container Target | Hosts the pill in **Dock**, **Panel Left**, **Panel Center**, or **Panel Right**. |
+| Panel to Use | With **Dash to Panel** and the GNOME top bar on the same monitor, chooses which one shows the pill. |
 | Multi-Monitor Docks | Choose between Main Dock Only, All Docks, or Secondary Docks Only. |
 | Dynamic Width / Alignment / Offsets | Auto-fits width up to cap, sets alignment/manual index, and tunes X/Y offsets & dimensions separately for Dock and Panel modes. |
 

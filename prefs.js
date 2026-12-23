@@ -9,7 +9,7 @@ import { createPillPreview } from './src/prefs/pillPreview.js';
 import { createPopupPreview } from './src/prefs/popupPreview.js';
 import { SettingsLayout } from './src/prefs/settingsLayout.js';
 import {
-    createAlignmentRow, createBottomLineRow, createMonitorsRow, createTargetRow, createTopLineRow, createVisualizerRow,
+    createAlignmentRow, createBottomLineRow, createMonitorsRow, createPanelHostRow, createTargetRow, createTopLineRow, createVisualizerRow,
 } from './src/prefs/choiceCards.js';
 
 const PREFS_KEYS = [
@@ -17,7 +17,7 @@ const PREFS_KEYS = [
     'shadow-blur', 'shadow-opacity', 'pill-width', 'panel-pill-width',
     'pill-height', 'panel-pill-height', 'vertical-offset', 'horizontal-offset',
     'pill-margin-start', 'pill-margin-end',
-    'position-mode', 'dock-position', 'target-container', 'dock-monitors', 'enable-gamemode',
+    'position-mode', 'dock-position', 'target-container', 'dock-monitors', 'panel-host', 'enable-gamemode',
     'visualizer-style', 'border-radius', 'enable-transparency', 'transparency-strength',
     'transparency-art', 'transparency-text', 'transparency-vis', 'enable-scroll-animation', 'invert-scroll-animation',
     'enable-scroll-controls', 'action-left-click', 'action-middle-click',
@@ -43,9 +43,16 @@ const PREFS_KEYS = [
 
 const CHANGELOG_ENTRIES = [
     {
+        version: '2.0.1',
+        subtitle: 'Dash to Panel Next to the GNOME Top Bar',
+        expanded: true,
+        notes: 'New Features:\n' +
+            '• Panel to Use (#162): When Dash to Panel keeps the GNOME top bar on the same monitor, choose which of the two shows the pill.',
+    },
+    {
         version: '2.0',
         subtitle: 'New Settings Window, Lyrics Sources & Album Name in the Pill',
-        expanded: true,
+        expanded: false,
         notes: 'New Features:\n' +
             '• New Settings Window: A sidebar with search, live previews, and pictures to choose the text lines, position, monitors, ' +
             'alignment and visualizer from.\n' +
@@ -710,7 +717,7 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
             icon_name: 'preferences-system-symbolic',
         });
 
-        mainPage.add(createPillPreview(settings));
+        mainPage.add(createPillPreview(settings, this._isDashToPanelInstalled()));
 
         // --- Group 1: General Pill Display & Text ---
         const genGroup = new Adw.PreferencesGroup({
@@ -853,13 +860,14 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
             title: _('Position & Size'),
             icon_name: 'view-fullscreen-symbolic',
         });
-        placePage.add(createPillPreview(settings));
+        placePage.add(createPillPreview(settings, this._isDashToPanelInstalled()));
 
         const posGroup = new Adw.PreferencesGroup({
             title: _('Positioning'),
         });
 
         posGroup.add(createTargetRow(settings));
+        if (this._isDashToPanelInstalled()) posGroup.add(createPanelHostRow(settings));
         posGroup.add(createMonitorsRow(settings));
 
         const { row: dynWidthRow } = this._createSwitchRow(settings, {
@@ -2040,12 +2048,18 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
     // 5. STYLE & LAYOUT PAGE (Colors, Dynamic Blur, Transparency, Shadow & Vis)
     // =========================================================================
 
+    _getExtensionDir(uuid) {
+        return [GLib.get_user_data_dir(), '/usr/share']
+            .map(dir => GLib.build_filenamev([dir, 'gnome-shell', 'extensions', uuid]))
+            .find(dir => GLib.file_test(dir, GLib.FileTest.IS_DIR)) ?? null;
+    }
+
+    _isDashToPanelInstalled() {
+        return this._getExtensionDir('dash-to-panel@jderose9.github.com') !== null;
+    }
+
     _getBmsDir() {
-        const userDir = GLib.build_filenamev([GLib.get_user_data_dir(), 'gnome-shell', 'extensions', 'blur-my-shell@aunetx']);
-        if (GLib.file_test(userDir, GLib.FileTest.IS_DIR)) return userDir;
-        const sysDir = '/usr/share/gnome-shell/extensions/blur-my-shell@aunetx';
-        if (GLib.file_test(sysDir, GLib.FileTest.IS_DIR)) return sysDir;
-        return null;
+        return this._getExtensionDir('blur-my-shell@aunetx');
     }
 
     _isBmsInstalled() {
@@ -2114,7 +2128,7 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
             icon_name: 'applications-graphics-symbolic',
         });
 
-        stylePage.add(createPillPreview(settings));
+        stylePage.add(createPillPreview(settings, this._isDashToPanelInstalled()));
 
         // --- Group 1: Theme & Custom Colors ---
         const colorGroup = new Adw.PreferencesGroup({
@@ -2442,7 +2456,7 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
             title: _('Audio Visualizers'),
             icon_name: 'audio-volume-high-symbolic',
         });
-        visualizerPage.add(createPillPreview(settings));
+        visualizerPage.add(createPillPreview(settings, this._isDashToPanelInstalled()));
 
         const lookGroup = new Adw.PreferencesGroup({
             title: _('Audio Visualizers'),

@@ -84,9 +84,16 @@ function _getOwnBar(index, target) {
     return entry.box;
 }
 
+// Dash to Panel adds its own panel to the main monitor when it is set to keep the GNOME top bar
+function _getDashToPanelBox(target) {
+    const own = global.dashToPanel?.panels?.find(p =>
+        p.isStandalone && p.monitor?.index === Main.layoutManager.primaryIndex);
+    return own?.panel ? _getBox(own.panel, target) : null;
+}
+
 // mode: 0 = main monitor only, 1 = all monitors, 2 = secondary monitors only
-export function getPanelContainers(target, mode) {
-    const mainBox = Main.panel[BOXES[target]];
+export function getPanelContainers(target, mode, preferDashToPanel = false) {
+    const mainBox = (preferDashToPanel && _getDashToPanelBox(target)) || Main.panel[BOXES[target]];
     const monitors = Main.layoutManager.monitors;
     if (mode === 0 || monitors.length < 2) return [mainBox];
 

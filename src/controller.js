@@ -1027,7 +1027,8 @@ export class MusicController {
     _containers(target) {
         if (target === 0) return this._dockContainers();
         let mode = this._settings ? this._settings.get_int('dock-monitors') : 0;
-        return getPanelContainers(target, mode).filter(Boolean);
+        let preferDashToPanel = this._settings?.get_int('panel-host') === 1;
+        return getPanelContainers(target, mode, preferDashToPanel).filter(Boolean);
     }
 
     _dockContainers() {

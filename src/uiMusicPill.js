@@ -494,6 +494,7 @@ export const MusicPill = GObject.registerClass(
                 if (this._blurController) this._blurController._refreshEffect();
             }, this);
             this._settings.connectObject('changed::dock-monitors', () => this._controller._queueInject(), this);
+            this._settings.connectObject('changed::panel-host', () => this._controller._queueInject(), this);
             this._settings.connectObject('changed::visualizer-style', () => this._updateDimensions(), this);
             this._settings.connectObject('changed::border-radius', () => {
                 this._updateDimensions();
