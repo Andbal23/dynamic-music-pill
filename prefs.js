@@ -43,17 +43,17 @@ const PREFS_KEYS = [
 
 const CHANGELOG_ENTRIES = [
     {
-        version: '1.9',
-        subtitle: 'Lyrics Source Priority & Album Name in the Pill',
+        version: '2.0',
+        subtitle: 'New Settings Window, Lyrics Sources & Album Name in the Pill',
         expanded: true,
         notes: 'New Features:\n' +
+            '• New Settings Window: A sidebar with search, live previews, and pictures to choose the text lines, position, monitors, ' +
+            'alignment and visualizer from.\n' +
             '• Lyrics Sources (#223): Turn each online lyrics source on or off and set the order they are used in, ' +
             'see which ones often have word-by-word lyrics, and choose whether word-by-word lyrics may override that ' +
             'order. NetEase and Genius are available as optional extra sources.\n' +
             '• Lyrics without timing no longer pretend to follow the song: they are shown as plain text you can scroll.\n' +
-            '• Album Name in the Pill (#185): Choose what the two lines of text show, for example the album above the artist.\n' +
-            '• New Settings Window: A sidebar with search, live previews, and pictures to choose the text lines, position, monitors, ' +
-            'alignment and visualizer from.\n\n' +
+            '• Album Name in the Pill (#185): Choose what the two lines of text show, for example the album above the artist.\n\n' +
             'Bug Fixes & Other Changes:\n' +
             '• Fixed GNOME Shell using a full CPU core and freezing when Cava stopped, for example after the sound server restarted.\n' +
             '• Fixed word-by-word lyrics from LRCLib being split into one line per word, and showing up as line-by-line only.\n' +
