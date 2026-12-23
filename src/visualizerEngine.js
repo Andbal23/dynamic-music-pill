@@ -127,7 +127,8 @@ export class SharedVisualizerEngine {
 
             let chunk = gbytes.get_data();
             if (!chunk || chunk.length === 0) {
-                this._readStdoutBytes();
+                // Cava has exited, e.g. the sound server is gone. It is started again with the next playback.
+                this._broadcast(new Array(this._fixedBarCount).fill(0), true);
                 return;
             }
 

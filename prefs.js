@@ -4,6 +4,13 @@ import Gio from 'gi://Gio';
 import Gtk from 'gi://Gtk';
 import GLib from 'gi://GLib';
 import Gdk from 'gi://Gdk';
+import { createLyricsPreview } from './src/prefs/lyricsPreview.js';
+import { createPillPreview } from './src/prefs/pillPreview.js';
+import { createPopupPreview } from './src/prefs/popupPreview.js';
+import { SettingsLayout } from './src/prefs/settingsLayout.js';
+import {
+    createAlignmentRow, createBottomLineRow, createMonitorsRow, createTargetRow, createTopLineRow, createVisualizerRow,
+} from './src/prefs/choiceCards.js';
 
 const PREFS_KEYS = [
     'scroll-text', 'scroll-on-hover-only', 'freeze-scroll-on-pause', 'show-album-art', 'enable-shadow', 'hide-default-player',
@@ -44,8 +51,11 @@ const CHANGELOG_ENTRIES = [
             'see which ones often have word-by-word lyrics, and choose whether word-by-word lyrics may override that ' +
             'order. NetEase and Genius are available as optional extra sources.\n' +
             '• Lyrics without timing no longer pretend to follow the song: they are shown as plain text you can scroll.\n' +
-            '• Album Name in the Pill (#185): Choose what the top and bottom lines show, for example the album above the artist.\n\n' +
+            '• Album Name in the Pill (#185): Choose what the two lines of text show, for example the album above the artist.\n' +
+            '• New Settings Window: A sidebar with search, live previews, and pictures to choose the text lines, position, monitors, ' +
+            'alignment and visualizer from.\n\n' +
             'Bug Fixes & Other Changes:\n' +
+            '• Fixed GNOME Shell using a full CPU core and freezing when Cava stopped, for example after the sound server restarted.\n' +
             '• Fixed word-by-word lyrics from LRCLib being split into one line per word, and showing up as line-by-line only.\n' +
             '• Changing a lyrics setting while a search is still running no longer lets the older result win.\n' +
             '• Spotify stays connected after a network error, a timeout or a screen lock, and playlist indexing respects rate limits.\n' +
@@ -357,8 +367,8 @@ const CHANGELOG_ENTRIES = [
 
 export default class DynamicMusicPrefs extends ExtensionPreferences {
     fillPreferencesWindow(window) {
-        window.search_enabled = true;
-        window.set_default_size(720, 780);
+        window.set_default_size(960, 780);
+        window._layout = new SettingsLayout(window);
         const settings = this.getSettings();
 
         this._buildPillPage(window, settings);
@@ -368,6 +378,7 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
         this._buildStylePage(window, settings);
         this._buildSystemPage(window, settings);
         this._buildAboutPage(window);
+        window._layout.attach();
     }
 
     // =========================================================================
@@ -433,19 +444,35 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
     }
 
     _createSpinRow(settings, { key, title, subtitle = null, icon = null, lower, upper, step = 1, sensitiveKey = null }) {
-        const props = {
-            title: this._escapeMarkup(title),
-            adjustment: new Gtk.Adjustment({
-                lower,
-                upper,
-                step_increment: step,
-            }),
-        };
-        if (subtitle) props.subtitle = this._escapeMarkup(subtitle);
-
-        const row = new Adw.SpinRow(props);
+        const row = new Adw.ActionRow({ title: this._escapeMarkup(title) });
+        if (subtitle) row.subtitle = this._escapeMarkup(subtitle);
         this._addRowIcon(row, icon);
-        settings.bind(key, row, 'value', Gio.SettingsBindFlags.DEFAULT);
+
+        row.adjustment = new Gtk.Adjustment({ lower, upper, step_increment: step, page_increment: step * 5 });
+        const slider = new Gtk.Scale({
+            adjustment: row.adjustment,
+            width_request: 150,
+            valign: Gtk.Align.CENTER,
+        });
+        // Scrolling the page must not change the values under the pointer
+        const controllers = slider.observe_controllers();
+        for (let i = controllers.get_n_items() - 1; i >= 0; i--) {
+            const controller = controllers.get_item(i);
+            if (controller instanceof Gtk.EventControllerScroll) slider.remove_controller(controller);
+        }
+        slider.connect('change-value', (_slider, _scroll, value) => {
+            const { lower: min, upper: max } = row.adjustment;
+            row.adjustment.value = Math.max(min, Math.min(max, min + Math.round((value - min) / step) * step));
+            return true;
+        });
+        settings.bind(key, row.adjustment, 'value', Gio.SettingsBindFlags.DEFAULT);
+        const value = new Gtk.Label({ width_chars: 4, xalign: 1, css_classes: ['numeric', 'dim-label'] });
+        const showValue = () => { value.label = `${Math.round(row.adjustment.value)}`; };
+        row.adjustment.connect('value-changed', showValue);
+        showValue();
+        row.add_suffix(value);
+        row.add_suffix(slider);
+        row.activatable_widget = slider;
 
         if (sensitiveKey) {
             settings.bind(sensitiveKey, row, 'sensitive', Gio.SettingsBindFlags.DEFAULT);
@@ -683,6 +710,8 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
             icon_name: 'preferences-system-symbolic',
         });
 
+        mainPage.add(createPillPreview(settings));
+
         // --- Group 1: General Pill Display & Text ---
         const genGroup = new Adw.PreferencesGroup({
             title: _('General Settings'),
@@ -762,37 +791,25 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
         artExpander.add_row(fallbackRow);
         genGroup.add(artExpander);
 
+        mainPage.add(genGroup);
+
         // Artist & Text Display
-        genGroup.add(this._createIntComboRow(settings, {
-            key: 'pill-top-line',
-            title: _('Top Line'),
-            subtitle: _('Shows the title when the player reports no album'),
-            icon: 'format-justify-left-symbolic',
-            labels: [_('Title'), _('Album'), _('Title \u2022 Album')],
-        }));
-
-        const { expander: artistExpander } = this._createExpanderSwitchRow(settings, {
-            key: 'show-artist',
-            title: _('Show Artist'),
-            subtitle: _('Show the artist name in the main music pill'),
-            icon: 'avatar-default-symbolic',
+        const textGroup = new Adw.PreferencesGroup({
+            title: _('Text on the Pill'),
         });
-
         const { row: inlineArtistRow } = this._createSwitchRow(settings, {
             key: 'inline-artist',
             title: _('Inline Artist'),
             subtitle: _('Show "Title • Artist" when the widget is squeezed'),
+            icon: 'format-justify-left-symbolic',
             sensitiveKey: 'show-artist',
         });
-        artistExpander.add_row(this._createIntComboRow(settings, {
-            key: 'pill-bottom-line',
-            title: _('Bottom Line'),
-            subtitle: _('Shows the artist when the player reports no album'),
-            labels: [_('Artist'), _('Album'), _('Artist \u2022 Album')],
-            sensitiveKey: 'show-artist',
-        }));
-        artistExpander.add_row(inlineArtistRow);
-        genGroup.add(artistExpander);
+        const lineRows = [createTopLineRow(settings), createBottomLineRow(settings)];
+        for (const row of lineRows) {
+            settings.bind('hide-text', row, 'sensitive', Gio.SettingsBindFlags.GET | Gio.SettingsBindFlags.INVERT_BOOLEAN);
+            textGroup.add(row);
+        }
+        textGroup.add(inlineArtistRow);
 
         const { row: hideTextRow } = this._createSwitchRow(settings, {
             key: 'hide-text',
@@ -800,7 +817,7 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
             subtitle: _('Hide title and artist'),
             icon: 'view-conceal-symbolic',
         });
-        genGroup.add(hideTextRow);
+        textGroup.add(hideTextRow);
 
         // Scrolling Text ExpanderRow
         const { expander: scrollTextExpander } = this._createExpanderSwitchRow(settings, {
@@ -825,32 +842,25 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
             sensitiveKey: 'scroll-text',
         });
         scrollTextExpander.add_row(scrollPauseRow);
-        genGroup.add(scrollTextExpander);
+        textGroup.add(scrollTextExpander);
 
-        mainPage.add(genGroup);
+        mainPage.add(textGroup);
 
-        // --- Group 2: Positioning & Multi-Monitor ---
+        window._layout.addPage(mainPage);
+
+        // --- Position & size page ---
+        const placePage = new Adw.PreferencesPage({
+            title: _('Position & Size'),
+            icon_name: 'view-fullscreen-symbolic',
+        });
+        placePage.add(createPillPreview(settings));
+
         const posGroup = new Adw.PreferencesGroup({
             title: _('Positioning'),
         });
 
-        const targetRow = this._createIntComboRow(settings, {
-            key: 'target-container',
-            title: _('Container Target'),
-            subtitle: _('Select which UI element should host the music pill'),
-            icon: 'view-grid-symbolic',
-            labels: [_('Dock'), _('Panel: Left Box'), _('Panel: Center Box'), _('Panel: Right Box')],
-        });
-        posGroup.add(targetRow);
-
-        const monitorsRow = this._createIntComboRow(settings, {
-            key: 'dock-monitors',
-            title: _('Multiple Monitors'),
-            subtitle: _('Which monitors show the pill (dock or top bar)'),
-            icon: 'video-display-symbolic',
-            labels: [_('Main Monitor Only'), _('All Monitors'), _('Secondary Monitors Only')],
-        });
-        posGroup.add(monitorsRow);
+        posGroup.add(createTargetRow(settings));
+        posGroup.add(createMonitorsRow(settings));
 
         const { row: dynWidthRow } = this._createSwitchRow(settings, {
             key: 'pill-dynamic-width',
@@ -860,14 +870,7 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
         });
         posGroup.add(dynWidthRow);
 
-        const modeRow = this._createIntComboRow(settings, {
-            key: 'position-mode',
-            title: _('Alignment Preset'),
-            subtitle: _('How the widget aligns relative to other items'),
-            icon: 'format-justify-center-symbolic',
-            labels: [_('Manual Index'), _('First (Start)'), _('Center'), _('Last (End)')],
-        });
-        posGroup.add(modeRow);
+        posGroup.add(createAlignmentRow(settings));
 
         const indexRow = this._createSpinRow(settings, {
             key: 'dock-position',
@@ -924,7 +927,7 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
         });
         posGroup.add(marginEndRow);
 
-        mainPage.add(posGroup);
+        placePage.add(posGroup);
 
         // --- Group 3: Dimensions (Dock Mode) ---
         const dockDimGroup = new Adw.PreferencesGroup({
@@ -951,7 +954,7 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
             upper: 100,
             step: 4,
         }));
-        mainPage.add(dockDimGroup);
+        placePage.add(dockDimGroup);
 
         // --- Group 4: Dimensions (Panel Mode) ---
         const panelDimGroup = new Adw.PreferencesGroup({
@@ -979,7 +982,7 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
             upper: 60,
             step: 2,
         }));
-        mainPage.add(panelDimGroup);
+        placePage.add(panelDimGroup);
 
         const updateGroupVisibility = () => {
             const isDock = settings.get_int('target-container') === 0;
@@ -989,7 +992,7 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
         settings.connect('changed::target-container', updateGroupVisibility);
         updateGroupVisibility();
 
-        window.add(mainPage);
+        window._layout.addPage(placePage);
     }
 
     // =========================================================================
@@ -1002,10 +1005,12 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
             icon_name: 'view-more-symbolic',
         });
 
-        // --- Group 1: Pop-up Appearance, Sizing & Inheritance ---
-        const popupGroup = new Adw.PreferencesGroup({
-            title: _('Pop-up Appearance'),
-        });
+        popupPage.add(createPopupPreview(settings));
+
+        const popupContentGroup = new Adw.PreferencesGroup({ title: _('Contents') });
+        const popupLookGroup = new Adw.PreferencesGroup({ title: _('Pop-up Appearance') });
+        const popupSizeGroup = new Adw.PreferencesGroup({ title: this._escapeMarkup(_('Position & Size')) });
+        const popupBehaviorGroup = new Adw.PreferencesGroup({ title: _('Behavior') });
 
         const { row: hideOnLeaveRow } = this._createSwitchRow(settings, {
             key: 'popup-hide-on-leave',
@@ -1013,7 +1018,7 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
             subtitle: _('Automatically hide the pop-up when you move the cursor away'),
             icon: 'window-close-symbolic',
         });
-        popupGroup.add(hideOnLeaveRow);
+        popupBehaviorGroup.add(hideOnLeaveRow);
 
         const { row: keepDockVisibleRow } = this._createSwitchRow(settings, {
             key: 'popup-keep-dock-visible',
@@ -1021,7 +1026,7 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
             subtitle: _('Prevent dock or taskbar autohide and intellihide while the pop-up is open'),
             icon: 'view-pin-symbolic',
         });
-        popupGroup.add(keepDockVisibleRow);
+        popupBehaviorGroup.add(keepDockVisibleRow);
 
         const { row: popAlbumRow } = this._createSwitchRow(settings, {
             key: 'popup-show-album-title',
@@ -1029,7 +1034,7 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
             subtitle: _('Display album name next to the artist (Artist \u2022 Album)'),
             icon: 'media-optical-cd-audio-symbolic',
         });
-        popupGroup.add(popAlbumRow);
+        popupContentGroup.add(popAlbumRow);
 
         const { row: hoursRow } = this._createSwitchRow(settings, {
             key: 'show-hours-format',
@@ -1037,7 +1042,7 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
             subtitle: _('Display hours in the time labels when media is longer than 60 minutes'),
             icon: 'preferences-system-time-symbolic',
         });
-        popupGroup.add(hoursRow);
+        popupContentGroup.add(hoursRow);
 
         const { row: popShadowRow } = this._createSwitchRow(settings, {
             key: 'popup-enable-shadow',
@@ -1045,7 +1050,7 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
             subtitle: _('Show drop shadow behind the pop-up menu'),
             icon: 'weather-overcast-symbolic',
         });
-        popupGroup.add(popShadowRow);
+        popupLookGroup.add(popShadowRow);
 
         const { row: popTransRow } = this._createSwitchRow(settings, {
             key: 'popup-follow-transparency',
@@ -1053,7 +1058,7 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
             subtitle: _('Inherit opacity settings from the main pill'),
             icon: 'preferences-desktop-wallpaper-symbolic',
         });
-        popupGroup.add(popTransRow);
+        popupLookGroup.add(popTransRow);
 
         const { row: popRadRow } = this._createSwitchRow(settings, {
             key: 'popup-follow-radius',
@@ -1061,7 +1066,7 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
             subtitle: _('Inherit corner roundness from the main pill'),
             icon: 'preferences-desktop-appearance-symbolic',
         });
-        popupGroup.add(popRadRow);
+        popupLookGroup.add(popRadRow);
 
         const { row: popCustomBgRow } = this._createSwitchRow(settings, {
             key: 'popup-follow-custom-bg',
@@ -1069,7 +1074,7 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
             subtitle: _('Use the custom background color for the pop-up (if active)'),
             sensitiveKey: 'use-custom-colors',
         });
-        popupGroup.add(popCustomBgRow);
+        popupLookGroup.add(popCustomBgRow);
 
         const { row: popCustomTextRow } = this._createSwitchRow(settings, {
             key: 'popup-follow-custom-text',
@@ -1077,7 +1082,7 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
             subtitle: _('Use the custom text color for the pop-up (if active)'),
             sensitiveKey: 'use-custom-colors',
         });
-        popupGroup.add(popCustomTextRow);
+        popupLookGroup.add(popCustomTextRow);
 
         // Custom Width ExpanderRow (places Custom Width Value directly inside)
         const { expander: popCustomWidthExpander } = this._createExpanderSwitchRow(settings, {
@@ -1107,7 +1112,7 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
         updateWidthBound();
 
         popCustomWidthExpander.add_row(popCustomWidthRow);
-        popupGroup.add(popCustomWidthExpander);
+        popupSizeGroup.add(popCustomWidthExpander);
 
         const popVOffsetRow = this._createSpinRow(settings, {
             key: 'popup-vertical-offset',
@@ -1117,7 +1122,7 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
             upper: 100,
             step: 1,
         });
-        popupGroup.add(popVOffsetRow);
+        popupSizeGroup.add(popVOffsetRow);
 
         const popHOffsetRow = this._createSpinRow(settings, {
             key: 'popup-horizontal-offset',
@@ -1127,7 +1132,7 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
             upper: 100,
             step: 1,
         });
-        popupGroup.add(popHOffsetRow);
+        popupSizeGroup.add(popHOffsetRow);
 
         // --- Vinyl / Album Art ExpanderRow (all vinyl options grouped together) ---
         const { expander: vinylExpander } = this._createExpanderSwitchRow(settings, {
@@ -1182,7 +1187,7 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
         settings.connect('changed::popup-vinyl-rotate', updateVinylRotationSensitivity);
         updateVinylRotationSensitivity();
 
-        popupGroup.add(vinylExpander);
+        popupContentGroup.add(vinylExpander);
 
         // --- Player Selector ExpanderRow ---
         const { expander: selectorExpander } = this._createExpanderSwitchRow(settings, {
@@ -1209,8 +1214,8 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
         });
         selectorExpander.add_row(hideAutoRow);
 
-        popupGroup.add(selectorExpander);
-        popupPage.add(popupGroup);
+        popupContentGroup.add(selectorExpander);
+        popupPage.add(popupContentGroup);
 
         // --- Group 2: Playback & Custom Control Buttons ---
         const customBtnGroup = new Adw.PreferencesGroup({
@@ -1267,8 +1272,15 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
 
         customBtnGroup.add(customBtnsExpander);
         popupPage.add(customBtnGroup);
-        popupPage.add(this._buildSpotifyGroup(window, settings));
-        window.add(popupPage);
+        [popupLookGroup, popupSizeGroup, popupBehaviorGroup].forEach(group => popupPage.add(group));
+        window._layout.addPage(popupPage);
+
+        const spotifyPage = new Adw.PreferencesPage({
+            title: _('Spotify'),
+            icon_name: 'media-playlist-consecutive-symbolic',
+        });
+        spotifyPage.add(this._buildSpotifyGroup(window, settings));
+        window._layout.addPage(spotifyPage);
     }
 
     // Optional Spotify playlist features: on/off switches, Client ID and account.
@@ -1613,7 +1625,7 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
         tabletGroup.add(controlsPosRow);
 
         controlsPage.add(tabletGroup);
-        window.add(controlsPage);
+        window._layout.addPage(controlsPage);
     }
 
     // =========================================================================
@@ -1626,13 +1638,15 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
             icon_name: 'audio-x-generic-symbolic',
         });
 
+        lyricsPage.add(createLyricsPreview(settings));
+
         // --- Group 1: Interactive Hint Banner ---
         const hintGroup = new Adw.PreferencesGroup();
         const hintRow = new Adw.ActionRow({
             title: this._escapeMarkup(_('Interactive Pop-up Lyrics')),
             subtitle: this._escapeMarkup(_('Tip: Clicking the album art or vinyl in the expanded player pop-up instantly opens the synchronized lyrics view!')),
         });
-        this._addRowIcon(hintRow, 'emblem-music-symbolic');
+        this._addRowIcon(hintRow, 'dialog-information-symbolic');
         hintGroup.add(hintRow);
         lyricsPage.add(hintGroup);
 
@@ -1693,7 +1707,13 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
         // --- Group 3: Online Lyrics Sources ---
         lyricsPage.add(this._createLyricsSourcesGroup(settings));
 
-        // --- Group 4: Local & Imported Lyrics ---
+        window._layout.addPage(lyricsPage);
+
+        // --- Local & imported lyrics page ---
+        const savedLyricsPage = new Adw.PreferencesPage({
+            title: _('Imported Lyrics'),
+            icon_name: 'folder-documents-symbolic',
+        });
         const localGroup = new Adw.PreferencesGroup({
             title: this._escapeMarkup(_('Local & Imported Lyrics')),
             description: this._escapeMarkup(_(
@@ -1987,7 +2007,7 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
                 writeIndex(entries);
 
                 refreshImportedList();
-                window.add_toast(new Adw.Toast({
+                window._layout.addToast(new Adw.Toast({
                     title: _('Imported lyrics for "%s"').replace('%s', trackTitle || origFileName),
                 }));
             });
@@ -2009,11 +2029,11 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
         importActionRow.activatable_widget = importFileBtn;
         localGroup.add(importActionRow);
 
-        lyricsPage.add(localGroup);
+        savedLyricsPage.add(localGroup);
         refreshImportedList();
-        lyricsPage.add(importedGroup);
+        savedLyricsPage.add(importedGroup);
 
-        window.add(lyricsPage);
+        window._layout.addPage(savedLyricsPage);
     }
 
     // =========================================================================
@@ -2094,6 +2114,8 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
             icon_name: 'applications-graphics-symbolic',
         });
 
+        stylePage.add(createPillPreview(settings));
+
         // --- Group 1: Theme & Custom Colors ---
         const colorGroup = new Adw.PreferencesGroup({
             title: _('Custom Colors'),
@@ -2156,7 +2178,7 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
                 if (!bms) missing.push('"Blur my Shell"');
                 if (!round) missing.push('"gnome-rounded-blur"');
                 const msg = _('Please install %s for dynamic blur.').replace('%s', missing.join(' ' + _('and') + ' '));
-                window.add_toast(new Adw.Toast({ title: msg }));
+                window._layout.addToast(new Adw.Toast({ title: msg }));
                 return false;
             }
             return true;
@@ -2413,24 +2435,20 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
         shadowGroup.add(shadowExpander);
         stylePage.add(shadowGroup);
 
-        // --- Group 5: Audio Visualizer ---
+        window._layout.addPage(stylePage);
+
+        // --- Visualizer page ---
+        const visualizerPage = new Adw.PreferencesPage({
+            title: _('Audio Visualizers'),
+            icon_name: 'audio-volume-high-symbolic',
+        });
+        visualizerPage.add(createPillPreview(settings));
+
         const lookGroup = new Adw.PreferencesGroup({
             title: _('Audio Visualizers'),
         });
 
-        const visRow = this._createIntComboRow(settings, {
-            key: 'visualizer-style',
-            title: _('Visualizer Animation'),
-            subtitle: _('Select the style of the audio reaction bars'),
-            icon: 'audio-volume-high-symbolic',
-            labels: [
-                _('Off (Disabled)'),
-                _('Wave (Smooth)'),
-                _('Beat (Jumpy)'),
-                _('Real-Time (Cava needed)'),
-            ],
-        });
-        lookGroup.add(visRow);
+        lookGroup.add(createVisualizerRow(settings));
 
         const cavaNote = new Gtk.Label({
             label: _("Note: 'Real-Time' mode requires the 'cava' package to be installed on your Linux system."),
@@ -2539,8 +2557,8 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
 
         lookGroup.add(popVisExpander);
 
-        stylePage.add(lookGroup);
-        window.add(stylePage);
+        visualizerPage.add(lookGroup);
+        window._layout.addPage(visualizerPage);
     }
 
     // =========================================================================
@@ -2549,7 +2567,7 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
 
     _buildSystemPage(window, settings) {
         const systemPage = new Adw.PreferencesPage({
-            title: _('System & Reset'),
+            title: _('System'),
             icon_name: 'utilities-terminal-symbolic',
         });
 
@@ -2939,6 +2957,13 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
         refreshAppMappings();
         updateDetectedPlayers();
 
+        window._layout.addPage(systemPage);
+
+        const backupPage = new Adw.PreferencesPage({
+            title: _('Backup & Restore'),
+            icon_name: 'document-save-symbolic',
+        });
+
         // --- Group 4: Backup & Restore ---
         const backupGroup = new Adw.PreferencesGroup({
             title: this._escapeMarkup(_('Backup & Restore')),
@@ -3006,7 +3031,7 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
         });
         importRow.add_suffix(importBtn);
         backupGroup.add(importRow);
-        systemPage.add(backupGroup);
+        backupPage.add(backupGroup);
 
         // --- Group 5: Art Cache ---
         const cacheGroup = new Adw.PreferencesGroup({
@@ -3073,7 +3098,7 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
 
         cacheRow.add_suffix(clearCacheBtn);
         cacheGroup.add(cacheRow);
-        systemPage.add(cacheGroup);
+        backupPage.add(cacheGroup);
 
         // --- Group 6: Danger Zone ---
         const resetGroup = new Adw.PreferencesGroup({
@@ -3095,9 +3120,9 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
         });
         resetRow.add_suffix(resetBtn);
         resetGroup.add(resetRow);
-        systemPage.add(resetGroup);
+        backupPage.add(resetGroup);
 
-        window.add(systemPage);
+        window._layout.addPage(backupPage);
     }
 
     // =========================================================================
@@ -3211,6 +3236,6 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
         });
 
         aboutPage.add(whatsNewGroup);
-        window.add(aboutPage);
+        window._layout.addPage(aboutPage);
     }
 }

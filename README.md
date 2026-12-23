@@ -205,7 +205,7 @@ Spotify needs a free developer app (one-time setup, ~2 minutes; the account that
 2. Click **Create app**. Any name and description is fine.
 3. Add the Redirect URI `http://127.0.0.1:8898/callback`.
 4. Tick **Web API**, accept the terms and save.
-5. Copy the **Client ID** and paste it in **Settings → Pop-up Menu → Spotify → Spotify Client ID**, then press ✓.
+5. Copy the **Client ID** and paste it in **Settings → Spotify → Spotify Client ID**, then press ✓.
 6. Turn on a Spotify button in the same section, open the pop-up player, press the button and choose **Connect Spotify…**. Log in in your browser.
 
 Your login is stored only on your computer (`~/.config/dynamic-music-pill/spotify.json`). Use **Disconnect** in the same settings section to log out.
