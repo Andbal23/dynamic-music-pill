@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: Dynamic Music Pill\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-23 00:28+0000\n"
-"PO-Revision-Date: 2026-12-22 09:51+0000\n"
+"PO-Revision-Date: 2026-12-28 09:51+0000\n"
 "Last-Translator: Ocin4ever <85343782+Ocin4ever@users.noreply.github.com>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/dynamic-music-"
 "pill/settings/fr/>\n"
@@ -16,10 +16,8 @@ msgstr ""
 "X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: prefs.js:493
-#, fuzzy
-#| msgid "Lyrics & Karaoke"
 msgid "Lyrics Sources"
-msgstr "Paroles et karaoké"
+msgstr "Sources des paroles"
 
 #: prefs.js:494
 msgid ""
@@ -67,7 +65,7 @@ msgstr ""
 
 #: prefs.js:716
 msgid "Main Pill"
-msgstr "Pastille principale"
+msgstr "Pastille"
 
 #: prefs.js:724
 msgid "General Settings"
@@ -113,7 +111,7 @@ msgstr "Afficher l'artiste dans la pastille"
 
 #: prefs.js:810
 msgid "Show \"Title • Artist\" when the widget is squeezed"
-msgstr "Affiche \"Morceau • Artiste\" quand le widget est réduit"
+msgstr "Affiche \"Morceau • Artiste\" quand la pastille est réduite"
 
 #: prefs.js:823
 msgid "Compact Mode (Hide Text)"
@@ -129,7 +127,7 @@ msgstr "Texte défilant"
 
 #: prefs.js:833
 msgid "Animate long track titles and artist names"
-msgstr "Anime les titres longs et noms d'artistes"
+msgstr "Fait défiler les titres et les artistes s'ils sont longs"
 
 #: prefs.js:839
 msgid "Scroll Only on Hover"
@@ -141,7 +139,7 @@ msgstr "Le texte reste statique jusqu'au survol de la pastille"
 
 #: prefs.js:847
 msgid "Freeze Scroll on Pause"
-msgstr "Geler le défilement en pause"
+msgstr "Mettre le défilement en pause"
 
 #: prefs.js:848
 msgid "Stop the text scrolling animation when the media player is paused"
@@ -198,7 +196,7 @@ msgstr "Marge de début (gauche / haut)"
 
 #: prefs.js:921
 msgid "Outer spacing before the pill in the dock or panel"
-msgstr "Espacement extérieur avant la pilule dans le dock ou le panneau"
+msgstr "Espacement extérieur avant la pastille dans le dock ou le panneau"
 
 #: prefs.js:930
 msgid "End Margin (Right / Bottom)"
@@ -206,7 +204,7 @@ msgstr "Marge de fin (droite / bas)"
 
 #: prefs.js:931
 msgid "Outer spacing after the pill in the dock or panel"
-msgstr "Espacement extérieur après la pilule dans le dock ou le panneau"
+msgstr "Espacement extérieur après la pastille dans le dock ou le panneau"
 
 #: prefs.js:942
 msgid "Dimensions (Dock Mode)"
@@ -218,11 +216,11 @@ msgstr "Taille de la pochette d'album"
 
 #: prefs.js:953 prefs.js:980
 msgid "Widget Width"
-msgstr "Largeur du widget"
+msgstr "Largeur de la pastille"
 
 #: prefs.js:960 prefs.js:987
 msgid "Widget Height"
-msgstr "Hauteur du widget"
+msgstr "Hauteur de la pastille"
 
 #: prefs.js:969
 msgid "Dimensions (Panel Mode)"
@@ -231,12 +229,12 @@ msgstr "Dimensions (Mode Top Bar)"
 #: prefs.js:988
 msgid "Set to 32 or higher to display Title above Artist on two lines"
 msgstr ""
-"Réglez sur 32 ou plus pour afficher le titre au-dessus de l'artiste sur deux "
+"Régler sur 32 ou plus pour afficher le titre au-dessus de l'artiste sur deux "
 "lignes"
 
 #: prefs.js:1012
 msgid "Pop-up Menu"
-msgstr "Menu pop-up"
+msgstr "Pop-up"
 
 #: prefs.js:1018
 #, fuzzy
@@ -268,8 +266,8 @@ msgstr "Garder le dock visible à l'ouverture"
 msgid ""
 "Prevent dock or taskbar autohide and intellihide while the pop-up is open"
 msgstr ""
-"Empêcher le masquage automatique et intelligent du dock ou de la barre des "
-"tâches tant que la fenêtre contextuelle est ouverte"
+"Empêcher le masquage automatique du dock ou de la barre des tâches tant que "
+"le pop-up est ouvert"
 
 #: prefs.js:1041
 msgid "Show Album Title"
@@ -301,7 +299,7 @@ msgstr "Faire correspondre la transparence"
 
 #: prefs.js:1066
 msgid "Inherit opacity settings from the main pill"
-msgstr "Hérite de l'opacité de la pastille principale"
+msgstr "Hérite de l'opacité de la pastille"
 
 #: prefs.js:1073
 msgid "Follow Border Radius"
@@ -309,7 +307,7 @@ msgstr "Suivre l'arrondi des bordures"
 
 #: prefs.js:1074
 msgid "Inherit corner roundness from the main pill"
-msgstr "Hérite l'arrondi de la pastille principale"
+msgstr "Hérite l'arrondi de la pastille"
 
 #: prefs.js:1081
 msgid "Follow Custom Background Color"
@@ -342,7 +340,7 @@ msgstr "Largeur personnalisée"
 
 #: prefs.js:1148
 msgid "Show Vinyl"
-msgstr "Afficher la pochette"
+msgstr "Afficher la pochette de l'album"
 
 #: prefs.js:1149
 msgid "Display the album art in the pop-up"
@@ -362,8 +360,7 @@ msgstr "Ombre de la pochette"
 
 #: prefs.js:1164
 msgid "Show drop shadow behind the album art in the pop-up"
-msgstr ""
-"Afficher une ombre portée derrière la pochette dans la fenêtre contextuelle"
+msgstr "Affiche l'ombre derrière la pochette dans le pop-up"
 
 #: prefs.js:1171
 msgid "Rotate Vinyl"
@@ -459,7 +456,7 @@ msgstr "Activer les boutons personnalisés"
 #: prefs.js:1246
 msgid "Show additional action buttons next to Shuffle and Loop"
 msgstr ""
-"Afficher des boutons d'action supplémentaires à côté de \"aléatoire\" et de "
+"Affiche des boutons d'action supplémentaires à côté de \"aléatoire\" et de "
 "\"répétition\""
 
 #: prefs.js:1251 prefs.js:1461
@@ -546,7 +543,7 @@ msgstr "Afficher les playlists sous l'artiste"
 
 #: prefs.js:1341
 msgid "\"In: Liked Songs · My Playlist\" in the pop-up"
-msgstr "« Dans : Titres likés · Ma playlist » dans la fenêtre contextuelle"
+msgstr "« Dans : Titres likés · Ma playlist » dans le pop-up"
 
 #: prefs.js:1347
 msgid "Playlist suggestions"
@@ -640,8 +637,7 @@ msgstr "Connecté"
 
 #: prefs.js:1420
 msgid "Not connected — use Connect Spotify… in the pop-up"
-msgstr ""
-"Non connecté — utilisez Connecter Spotify… dans la fenêtre contextuelle"
+msgstr "Non connecté — utilisez Connecter Spotify… dans le pop-up"
 
 #: prefs.js:1451
 msgid "Controls"
@@ -771,11 +767,11 @@ msgstr "Défiler vers le haut/bas pour les actions sur les pistes et le volume"
 
 #: prefs.js:1583
 msgid "Scroll Animation"
-msgstr "Animation au défilement"
+msgstr "Animation de défilement"
 
 #: prefs.js:1584
 msgid "Animate the pill with a jump effect when scrolling"
-msgstr "Animer la pilule avec un effet de saut lors du défilement"
+msgstr "Donne un effet de saut à la pastille lors du défilement"
 
 #: prefs.js:1590
 msgid "Invert Scroll Animation"
@@ -787,7 +783,7 @@ msgstr "Modifie la direction de l'effet de saut (naturel vs traditionnel)"
 
 #: prefs.js:1610
 msgid "On-Pill Buttons (Tablet Mode)"
-msgstr "Boutons sur la pilule (mode tablette)"
+msgstr "Boutons sur la pastille (mode tablette)"
 
 #: prefs.js:1615
 msgid "Tablet Mode Controls"
@@ -795,7 +791,7 @@ msgstr "Commandes du mode tablette"
 
 #: prefs.js:1616
 msgid "Show media buttons directly on the pill"
-msgstr "Afficher les boutons média sur la pastille"
+msgstr "Affiche les boutons média sur la pastille"
 
 #: prefs.js:1618
 msgid "Off"
@@ -819,7 +815,7 @@ msgstr "Position des commandes"
 
 #: prefs.js:1625
 msgid "Where to place the tablet controls on the pill"
-msgstr "Définir la position des commandes du mode tablette sur la pastille"
+msgstr "Définit la position des commandes du mode tablette sur la pastille"
 
 #: prefs.js:1626
 msgid "Before Text"
@@ -839,15 +835,15 @@ msgstr "Paroles"
 
 #: prefs.js:1654
 msgid "Interactive Pop-up Lyrics"
-msgstr "Paroles interactives dans la fenêtre contextuelle"
+msgstr "Paroles interactives dans le pop-up"
 
 #: prefs.js:1655
 msgid ""
 "Tip: Clicking the album art or vinyl in the expanded player pop-up instantly "
 "opens the synchronized lyrics view!"
 msgstr ""
-"Astuce : cliquer sur la pochette ou le vinyle dans la fenêtre du lecteur "
-"étendu ouvre instantanément la vue des paroles synchronisées !"
+"Astuce : cliquer sur la pochette ou le vinyle dans le pop-up ouvre le menu "
+"des paroles synchronisées !"
 
 #: prefs.js:1663
 msgid "Lyrics & Karaoke"
@@ -869,15 +865,15 @@ msgstr "Affiche les paroles synchronisées en temps réel du morceau actuel"
 
 #: prefs.js:1676
 msgid "Word-level Karaoke in Pill"
-msgstr "Karaoké mot à mot dans la pilule"
+msgstr "Karaoké mot à mot dans la pastille"
 
 #: prefs.js:1677
 msgid ""
 "Highlight individual words on the main pill when available (pop-up always "
 "uses word-level)."
 msgstr ""
-"Surligner chaque mot sur la pilule principale lorsque c'est possible (la "
-"fenêtre contextuelle utilise toujours le mode mot à mot)."
+"Surligner chaque mot sur la pastille lorsque c'est possible (le pop-up "
+"utilise toujours le mode mot à mot)."
 
 #: prefs.js:1683
 msgid "Lyrics language preference"
@@ -1026,8 +1022,8 @@ msgstr "Mode clair"
 #: prefs.js:2141
 msgid "Use a bright pastel palette for dynamic backgrounds and dark text/icons"
 msgstr ""
-"Utiliser une palette pastel claire pour les arrière-plans dynamiques et du "
-"texte/icônes sombres"
+"Utilise une palette pastel claire pour les arrière-plans dynamiques, le "
+"texte et les icônes sombres"
 
 #: prefs.js:2148
 msgid "Sync GNOME Accent Color"
@@ -1036,7 +1032,7 @@ msgstr "Synchroniser avec la couleur d'accentuation de GNOME"
 #: prefs.js:2149
 msgid "Dynamically change the GNOME Shell accent color to match the album art"
 msgstr ""
-"Change dynamiquement la couleur d'accentuation de GNOME Shell selon la "
+"Change dynamiquement la couleur d'accentuation de GNOME en fonction de la "
 "pochette"
 
 #: prefs.js:2156
@@ -1075,15 +1071,15 @@ msgstr "Flou dynamique (Blur my Shell)"
 #: prefs.js:2204
 msgid "Apply native Dual Kawase Gaussian blur behind the pill and pop-up."
 msgstr ""
-"Appliquer un flou gaussien Dual Kawase natif derrière la pilule et la "
-"fenêtre contextuelle."
+"Appliquer un flou gaussien Dual Kawase natif derrière la pastille et le pop-"
+"up."
 
 #: prefs.js:2205
 msgid ""
 "Apply Gaussian blur behind the pill and pop-up using Blur my Shell or gnome-"
 "rounded-blur."
 msgstr ""
-"Appliquer un flou gaussien derrière la pilule et le pop-up avec Blur my "
+"Appliquer un flou gaussien derrière la pastille et le pop-up avec Blur my "
 "Shell ou gnome-rounded-blur."
 
 #: prefs.js:2213
@@ -1093,11 +1089,11 @@ msgstr "Remarque : le flou dynamique nécessite l'installation de %s."
 
 #: prefs.js:2227
 msgid "Enable Blur for Pill"
-msgstr "Activer le flou pour la pilule"
+msgstr "Activer le flou pour la pastille"
 
 #: prefs.js:2228
 msgid "Blur the background behind the music pill"
-msgstr "Flouter l’arrière-plan derrière la pilule musicale"
+msgstr "Floute l'arrière-plan derrière la pastille"
 
 #: prefs.js:2239
 msgid "Enable Blur for Pop-up"
@@ -1105,7 +1101,7 @@ msgstr "Activer le flou pour le pop-up"
 
 #: prefs.js:2240
 msgid "Blur the background behind the expanded player pop-up"
-msgstr "Flouter l’arrière-plan derrière le lecteur étendu"
+msgstr "Floute l'arrière-plan derrière le pop-up"
 
 #: prefs.js:2251
 msgid "Tint Blur with Album Art Color"
@@ -1115,9 +1111,7 @@ msgstr "Teinter le flou avec la couleur de la pochette"
 msgid ""
 "Blend dynamic album colors over the blurred background instead of neutral "
 "frosted glass"
-msgstr ""
-"Mélanger les couleurs dynamiques de l’album sur l’arrière-plan flouté au "
-"lieu d’un verre dépoli neutre"
+msgstr "Teinte le flou avec les couleurs de l'album"
 
 #: prefs.js:2258
 msgid "Blur Radius (Sigma)"
@@ -1125,7 +1119,7 @@ msgstr "Rayon de flou (Sigma)"
 
 #: prefs.js:2259 prefs.js:2278
 msgid "Strength of the Gaussian blur effect"
-msgstr "Intensité de l’effet de flou gaussien"
+msgstr "Intensité de l'effet de flou gaussien"
 
 #: prefs.js:2268
 msgid "Follow Blur my Shell Pipelines"
@@ -1133,7 +1127,7 @@ msgstr "Suivre les pipelines de Blur my Shell"
 
 #: prefs.js:2269
 msgid "Use the blur pipelines and effects configured in Blur my Shell"
-msgstr "Utiliser les pipelines et effets de flou configurés dans Blur my Shell"
+msgstr "Utilise les pipelines et les effets de Blur my Shell pour le flou"
 
 #: prefs.js:2277
 msgid "Controlled by Blur my Shell pipeline"
@@ -1145,7 +1139,7 @@ msgstr "Extension Blur my Shell"
 
 #: prefs.js:2289
 msgid "Native Dual Kawase blur backend active (v76+)"
-msgstr "Moteur de flou Dual Kawase natif actif (v76+)"
+msgstr "Utilise le flou natif Dual Kawase (v76+)"
 
 #: prefs.js:2290
 msgid "Recommended for native Wayland dynamic blur"
@@ -1161,7 +1155,7 @@ msgstr "Bibliothèque gnome-rounded-blur"
 
 #: prefs.js:2304
 msgid "Installation guide for native rounded corners blur"
-msgstr "Guide d’installation pour le flou natif à coins arrondis"
+msgstr "Guide d'installation pour le flou natif à coins arrondis"
 
 #: prefs.js:2307
 msgid "Guide"
@@ -1225,7 +1219,7 @@ msgstr "Afficher le contour de la pastille"
 
 #: prefs.js:2422
 msgid "Display a subtle border around the main pill"
-msgstr "Affiche une bordure discrète autour de la pastille principale"
+msgstr "Affiche une bordure discrète autour de la pastille"
 
 #: prefs.js:2433
 msgid "Shadow Intensity"
@@ -1295,9 +1289,7 @@ msgstr "Masquer le visualiseur de la pastille"
 
 #: prefs.js:2540
 msgid "Creates a \"moving\" effect by hiding the main pill visualizer"
-msgstr ""
-"Crée un effet de mouvement en masquant le visualiseur de la pastille "
-"principale"
+msgstr "Crée un effet de mouvement en masquant le visualiseur de la pastille"
 
 #: prefs.js:2547
 msgid "Popup Visualizer Bar Count"
@@ -1711,11 +1703,8 @@ msgid "Multiple Monitors"
 msgstr "Multi-écrans"
 
 #: src/prefs/choiceCards.js:217
-#, fuzzy
-#| msgid "Which docks show the pill when the dock is on all monitors"
 msgid "Which monitors show the pill (dock or top bar)"
-msgstr ""
-"Quels docks affichent la pilule lorsque le dock est sur tous les écrans"
+msgstr "Définit l'écran sur lequel doit être affiché la pastille"
 
 #: src/prefs/choiceCards.js:225
 msgid "Manual Index"
@@ -1740,7 +1729,7 @@ msgstr "Alignement de la pastille"
 #: src/prefs/choiceCards.js:248
 msgid "How the widget aligns relative to other items"
 msgstr ""
-"Définit comment le widget doit s'aligner par rapport aux autres éléments"
+"Définit comment la pastille doit s'aligner par rapport aux autres éléments"
 
 #: src/prefs/choiceCards.js:256
 msgid "Off (Disabled)"
@@ -1892,10 +1881,8 @@ msgid "Liked Songs"
 msgstr "Titres likés"
 
 #: src/uiExpandedPlayer.js:2068
-#, fuzzy
-#| msgid "No players found"
 msgid "No playlists you can edit"
-msgstr "Aucun lecteur trouvé"
+msgstr "Aucune playlist modifiable"
 
 #: src/uiExpandedPlayer.js:2073
 msgid "Finding the best playlist…"
@@ -1967,7 +1954,7 @@ msgstr "Annuler la minuterie"
 
 #: src/uiExpandedPlayer.js:2441
 msgid "Runs inside the shell — works on lock screen"
-msgstr "Tourne à l’intérieur du shell — fonctionne sur l’écran de verrouillage"
+msgstr "Tourne à l'intérieur du shell — fonctionne sur l'écran de verrouillage"
 
 #: src/uiExpandedPlayer.js:2460
 msgid "This player does not support playback speed"
@@ -1995,7 +1982,7 @@ msgstr "Inconnu"
 
 #: src/uiExpandedPlayer.js:2619
 msgid "Clear History"
-msgstr "Supprimer l’historique"
+msgstr "Supprimer l'historique"
 
 #: src/uiMusicPill.js:1162 src/uiMusicPill.js:1645
 msgid "No Media"
