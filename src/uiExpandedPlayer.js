@@ -15,6 +15,7 @@ import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.j
 import { getMixerControl } from 'resource:///org/gnome/shell/ui/status/volume.js';
 import { PixelSnappedBox, ScrollLabel, CrossfadeArt, _addBtnPressAnim } from './uiWidgets.js';
 import { WaveformVisualizer } from './uiVisualizers.js';
+import { parseChannel } from './colorChannel.js';
 import { LyricsClient } from './LyricsClient.js';
 import { LyricsWidget } from './uiLyricsWidget.js';
 import { ActorBlurController, checkBlurRequirements } from './blurHelper.js';
@@ -1395,9 +1396,9 @@ export const ExpandedPlayer = GObject.registerClass(
             if (!isBlurActive || blurBlend) {
                 if (this._settings.get_boolean('use-custom-colors') && this._settings.get_boolean('popup-follow-custom-bg')) {
                     let customBg = this._settings.get_string('custom-bg-color').split(',');
-                    r = parseInt(customBg[0]) || 40;
-                    g = parseInt(customBg[1]) || 40;
-                    b = parseInt(customBg[2]) || 40;
+                    r = parseChannel(customBg[0], 40);
+                    g = parseChannel(customBg[1], 40);
+                    b = parseChannel(customBg[2], 40);
                 }
             } else {
                 r = isLightMode ? 242 : 25;
@@ -1409,9 +1410,9 @@ export const ExpandedPlayer = GObject.registerClass(
             let isLight = br > 160;
             if (this._settings.get_boolean('use-custom-colors') && this._settings.get_boolean('popup-follow-custom-text')) {
                 let customTextStr = this._settings.get_string('custom-text-color').split(',');
-                let tr = parseInt(customTextStr[0]) || 255;
-                let tg = parseInt(customTextStr[1]) || 255;
-                let tb = parseInt(customTextStr[2]) || 255;
+                let tr = parseChannel(customTextStr[0], 255);
+                let tg = parseChannel(customTextStr[1], 255);
+                let tb = parseChannel(customTextStr[2], 255);
                 return {
                     tc: `rgb(${tr},${tg},${tb})`,
                     ta: `rgba(${tr},${tg},${tb},0.6)`,
