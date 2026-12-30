@@ -15,6 +15,7 @@ import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.j
 import { getMixerControl } from 'resource:///org/gnome/shell/ui/status/volume.js';
 import { PixelSnappedBox, ScrollLabel, CrossfadeArt, _addBtnPressAnim } from './uiWidgets.js';
 import { WaveformVisualizer } from './uiVisualizers.js';
+import { parseChannel } from './colorChannel.js';
 import { LyricsClient } from './LyricsClient.js';
 import { LyricsWidget } from './uiLyricsWidget.js';
 import { ActorBlurController, checkBlurRequirements } from './blurHelper.js';
@@ -1088,14 +1089,12 @@ export const ExpandedPlayer = GObject.registerClass(
             let safeG = (typeof g === 'number' && !isNaN(g)) ? Math.floor(g) : defChan;
             let safeB = (typeof b === 'number' && !isNaN(b)) ? Math.floor(b) : (isLightMode ? 245 : 40);
 
-            let parseChan = (v, def) => { let n = parseInt(v); return isNaN(n) ? def : n; };
-
             if (!isBlurActive || blurBlend) {
                 if (this._settings.get_boolean('use-custom-colors') && this._settings.get_boolean('popup-follow-custom-bg')) {
                     let customBg = this._settings.get_string('custom-bg-color').split(',');
-                    safeR = parseChan(customBg[0], 40);
-                    safeG = parseChan(customBg[1], 40);
-                    safeB = parseChan(customBg[2], 40);
+                    safeR = parseChannel(customBg[0], 40);
+                    safeG = parseChannel(customBg[1], 40);
+                    safeB = parseChannel(customBg[2], 40);
                 }
             } else {
                 safeR = isLightMode ? 242 : 25;
@@ -1145,9 +1144,9 @@ export const ExpandedPlayer = GObject.registerClass(
             if (this._visualizer) {
                 if (this._settings.get_boolean('use-custom-colors')) {
                     let customVis = this._settings.get_string('custom-vis-color').split(',');
-                    let vr = parseChan(customVis[0], 255);
-                    let vg = parseChan(customVis[1], 255);
-                    let vb = parseChan(customVis[2], 255);
+                    let vr = parseChannel(customVis[0], 255);
+                    let vg = parseChannel(customVis[1], 255);
+                    let vb = parseChannel(customVis[2], 255);
                     this._visualizer.setColor({ r: vr, g: vg, b: vb, exact: true });
                 } else {
                     let rawR = (typeof r === 'number' && !isNaN(r)) ? Math.floor(r) : null;
@@ -1180,9 +1179,9 @@ export const ExpandedPlayer = GObject.registerClass(
 
             if (this._settings.get_boolean('use-custom-colors') && this._settings.get_boolean('popup-follow-custom-text')) {
                 let customTextStr = this._settings.get_string('custom-text-color').split(',');
-                fgR = parseChan(customTextStr[0], 255);
-                fgG = parseChan(customTextStr[1], 255);
-                fgB = parseChan(customTextStr[2], 255);
+                fgR = parseChannel(customTextStr[0], 255);
+                fgG = parseChannel(customTextStr[1], 255);
+                fgB = parseChannel(customTextStr[2], 255);
             } else if (isLightBg) {
                 fgR = 28; fgG = 28; fgB = 30;
             }
@@ -1395,9 +1394,9 @@ export const ExpandedPlayer = GObject.registerClass(
             if (!isBlurActive || blurBlend) {
                 if (this._settings.get_boolean('use-custom-colors') && this._settings.get_boolean('popup-follow-custom-bg')) {
                     let customBg = this._settings.get_string('custom-bg-color').split(',');
-                    r = parseInt(customBg[0]) || 40;
-                    g = parseInt(customBg[1]) || 40;
-                    b = parseInt(customBg[2]) || 40;
+                    r = parseChannel(customBg[0], 40);
+                    g = parseChannel(customBg[1], 40);
+                    b = parseChannel(customBg[2], 40);
                 }
             } else {
                 r = isLightMode ? 242 : 25;
@@ -1409,9 +1408,9 @@ export const ExpandedPlayer = GObject.registerClass(
             let isLight = br > 160;
             if (this._settings.get_boolean('use-custom-colors') && this._settings.get_boolean('popup-follow-custom-text')) {
                 let customTextStr = this._settings.get_string('custom-text-color').split(',');
-                let tr = parseInt(customTextStr[0]) || 255;
-                let tg = parseInt(customTextStr[1]) || 255;
-                let tb = parseInt(customTextStr[2]) || 255;
+                let tr = parseChannel(customTextStr[0], 255);
+                let tg = parseChannel(customTextStr[1], 255);
+                let tb = parseChannel(customTextStr[2], 255);
                 return {
                     tc: `rgb(${tr},${tg},${tb})`,
                     ta: `rgba(${tr},${tg},${tb},0.6)`,

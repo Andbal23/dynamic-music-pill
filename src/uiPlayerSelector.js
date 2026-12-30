@@ -7,6 +7,7 @@ import { disableDockAutohide, restoreDockAutohide, getPlayerIcon } from './utils
 import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 import { _addBtnPressAnim } from './uiWidgets.js';
 import { ActorBlurController } from './blurHelper.js';
+import { parseChannel } from './colorChannel.js';
 
 export const PlayerSelectorMenu = GObject.registerClass(
     class PlayerSelectorMenu extends St.Widget {
@@ -194,9 +195,9 @@ export const PlayerSelectorMenu = GObject.registerClass(
 
             if (this._settings.get_boolean('use-custom-colors') && this._settings.get_boolean('popup-follow-custom-bg')) {
                 let customBg = this._settings.get_string('custom-bg-color').split(',');
-                r = parseInt(customBg[0]) || 40;
-                g = parseInt(customBg[1]) || 40;
-                b = parseInt(customBg[2]) || 40;
+                r = parseChannel(customBg[0], 40);
+                g = parseChannel(customBg[1], 40);
+                b = parseChannel(customBg[2], 40);
             }
 
             if (isBlurActive && !blurBlend) {
@@ -357,9 +358,9 @@ export const PlayerSelectorMenu = GObject.registerClass(
             if (!isBlurActive || blurBlend) {
                 if (this._settings.get_boolean('use-custom-colors') && this._settings.get_boolean('popup-follow-custom-bg')) {
                     let customBg = this._settings.get_string('custom-bg-color').split(',');
-                    safeR = parseInt(customBg[0]) || 40;
-                    safeG = parseInt(customBg[1]) || 40;
-                    safeB = parseInt(customBg[2]) || 40;
+                    safeR = parseChannel(customBg[0], 40);
+                    safeG = parseChannel(customBg[1], 40);
+                    safeB = parseChannel(customBg[2], 40);
                 }
             } else {
                 safeR = isLightMode ? 242 : 25;
@@ -440,9 +441,9 @@ export const PlayerSelectorMenu = GObject.registerClass(
             let r = c.r, g = c.g, b = c.b;
             if (this._settings.get_boolean('use-custom-colors') && this._settings.get_boolean('popup-follow-custom-bg')) {
                 let customBg = this._settings.get_string('custom-bg-color').split(',');
-                r = parseInt(customBg[0]) || 40;
-                g = parseInt(customBg[1]) || 40;
-                b = parseInt(customBg[2]) || 40;
+                r = parseChannel(customBg[0], 40);
+                g = parseChannel(customBg[1], 40);
+                b = parseChannel(customBg[2], 40);
             }
 
             this._updateStyle(r, g, b);
