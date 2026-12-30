@@ -9,6 +9,7 @@ import { getAverageColor, getClosestGnomeAccent } from './utils.js';
 import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 import { CrossfadeArt, ScrollLabel, PillTextWrapper, _addBtnPressAnim } from './uiWidgets.js';
 import { WaveformVisualizer } from './uiVisualizers.js';
+import { parseChannel } from './colorChannel.js';
 import { ActorBlurController, checkBlurRequirements } from './blurHelper.js';
 
 export const MusicPill = GObject.registerClass(
@@ -2107,10 +2108,9 @@ export const MusicPill = GObject.registerClass(
 
             if (this._settings.get_boolean('use-custom-colors')) {
                 let visColorStr = this._settings.get_string('custom-vis-color').split(',');
-                let parseChan = (v, def) => { let n = parseInt(v); return isNaN(n) ? def : n; };
-                let r = parseChan(visColorStr[0], 255);
-                let g = parseChan(visColorStr[1], 255);
-                let b = parseChan(visColorStr[2], 255);
+                let r = parseChannel(visColorStr[0], 255);
+                let g = parseChannel(visColorStr[1], 255);
+                let b = parseChannel(visColorStr[2], 255);
                 this._visualizer.setColor({ r, g, b, exact: true });
             } else if (this._settings.get_boolean('light-mode')) {
                 let base = (this._lastArtUrl && this._targetColor) ? this._targetColor : { r: 65, g: 65, b: 70 };
@@ -2184,10 +2184,9 @@ export const MusicPill = GObject.registerClass(
 
             if (this._settings.get_boolean('use-custom-colors')) {
                 let customBg = this._settings.get_string('custom-bg-color').split(',');
-                let parseChan = (v, def) => { let n = parseInt(v); return isNaN(n) ? def : n; };
-                r = parseChan(customBg[0], 40);
-                g = parseChan(customBg[1], 40);
-                b = parseChan(customBg[2], 40);
+                r = parseChannel(customBg[0], 40);
+                g = parseChannel(customBg[1], 40);
+                b = parseChannel(customBg[2], 40);
             }
             if (!this._body || !this._body.get_parent()) return;
 
