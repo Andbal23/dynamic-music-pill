@@ -43,9 +43,17 @@ const PREFS_KEYS = [
 
 const CHANGELOG_ENTRIES = [
     {
+        version: '2.0.2',
+        subtitle: 'Custom Pop-up Color Fix & Translation Updates',
+        expanded: true,
+        notes: 'Bug Fixes & Other Changes:\n' +
+            '• Fixed custom pop-up subpage and player selector colors replacing zero RGB channels (such as pure red text or a pure black background) with white or dark gray (#230).\n' +
+            '• Updated 14 translations from Weblate (Arabic, Chinese Simplified, French, German, Indonesian, Italian, Portuguese (Brazil), Russian, Spanish, Swedish, Tamil, Turkish, Ukrainian, Vietnamese).',
+    },
+    {
         version: '2.0.1',
         subtitle: 'Dash to Panel Next to the GNOME Top Bar',
-        expanded: true,
+        expanded: false,
         notes: 'New Features:\n' +
             '• Panel to Use (#162): When Dash to Panel keeps the GNOME top bar on the same monitor, choose which of the two shows the pill.',
     },
