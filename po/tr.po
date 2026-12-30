@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-23 00:28+0000\n"
-"PO-Revision-Date: 2026-11-24 08:51+0000\n"
+"PO-Revision-Date: 2026-12-31 18:52+0000\n"
 "Last-Translator: Yiğithan Karabel <yk38@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/dynamic-music-"
 "pill/settings/tr/>\n"
@@ -17,29 +17,31 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: prefs.js:493
-#, fuzzy
-#| msgid "Lyrics & Karaoke"
 msgid "Lyrics Sources"
-msgstr "Şarkı Sözleri & Karaoke"
+msgstr "Şarkı Sözü Kaynakları"
 
 #: prefs.js:494
 msgid ""
 "Online sources are used from top to bottom. Local, imported, and player-"
 "provided synced lyrics always come first."
 msgstr ""
+"Çevrim içi kaynaklar yukarıdan aşağı doğru kullanılır. Yerel, içe aktarılan "
+"ve oynatıcının sağladığı senkronize şarkı sözleri her zaman önce gelir."
 
 #: prefs.js:499
 msgid "Prefer Word-by-Word Lyrics"
-msgstr ""
+msgstr "Kelime Kelime Şarkı Sözlerini Tercih Et"
 
 #: prefs.js:500
 msgid ""
 "Use word-by-word lyrics from any enabled source, even if a source above it "
 "only has line-by-line lyrics"
 msgstr ""
+"Üstteki bir kaynak sadece satır satır şarkı sözleri sunsa bile etkin bir "
+"kaynaktan kelime kelime sözleri kullanın"
 
 #: prefs.js:505 prefs.js:508 prefs.js:510
 msgid "Often word-by-word"
@@ -47,7 +49,7 @@ msgstr ""
 
 #: prefs.js:506
 msgid "Includes BetterLyrics and lrc.red (formerly BiniLyrics)"
-msgstr ""
+msgstr "BetterLyrics ve lrc.red'i (önceden BiniLyrics) İçerir"
 
 #: prefs.js:511
 msgid "Large Asian catalog. Not reachable from every country."
@@ -109,7 +111,7 @@ msgstr "Varsayılan Görüntü Seçin"
 
 #: prefs.js:805
 msgid "Text on the Pill"
-msgstr ""
+msgstr "Simgenin Üzerindeki Metin"
 
 #: prefs.js:809
 msgid "Inline Artist"
@@ -152,10 +154,8 @@ msgid "Stop the text scrolling animation when the media player is paused"
 msgstr "Medya oynatıcı duraklatıldığında metin kaydırma animasyonunu durdurun"
 
 #: prefs.js:860 prefs.js:1020
-#, fuzzy
-#| msgid "Positioning"
 msgid "Position & Size"
-msgstr "Konumlandırma"
+msgstr "Konum ve Boyut"
 
 #: prefs.js:866
 msgid "Positioning"
@@ -252,7 +252,7 @@ msgstr "Açılır Menü Görünümü"
 
 #: prefs.js:1021
 msgid "Behavior"
-msgstr ""
+msgstr "Davranış"
 
 #: prefs.js:1025
 msgid "Close on Mouse Leave"
@@ -484,11 +484,11 @@ msgstr "Parça Geçmişi"
 
 #: prefs.js:1258 prefs.js:1470
 msgid "Add to Playlist (Spotify)"
-msgstr ""
+msgstr "Çalma Listesine Ekle (Spotify)"
 
 #: prefs.js:1259
 msgid "Play a Playlist (Spotify)"
-msgstr ""
+msgstr "Çalma Listesini Oynat (Spotify)"
 
 #: prefs.js:1265
 msgid "Custom Button 1"
@@ -511,26 +511,24 @@ msgid "Spotify"
 msgstr ""
 
 #: prefs.js:1298
-#, fuzzy
-#| msgid "Display extra controls in the pop-up"
 msgid "Playlist features in the pop-up player"
-msgstr "Açılır menüde ekstra kontrolleri gösterin"
+msgstr "Açılır menüde çalma listesi özellikleri"
 
 #: prefs.js:1335
 msgid "Add to Playlist button (+)"
-msgstr ""
+msgstr "Çalma listesine ekle düğmesi (+)"
 
 #: prefs.js:1335
 msgid "Adds the current song to Liked Songs or a playlist"
-msgstr ""
+msgstr "Mevcut şarkıyı Beğenilenler veya bir çalma listesine ekler"
 
 #: prefs.js:1336
 msgid "Play a Playlist button"
-msgstr ""
+msgstr "Bir Çalma Listesi Oynat düğmesi"
 
 #: prefs.js:1336
 msgid "Pick a playlist and start it in Spotify"
-msgstr ""
+msgstr "Bir çalma listesi seçin ve Spotify'da başlatın"
 
 #: prefs.js:1340
 msgid "Show playlists under the artist"
@@ -542,7 +540,7 @@ msgstr ""
 
 #: prefs.js:1347
 msgid "Playlist suggestions"
-msgstr ""
+msgstr "Çalma listesi önerileri"
 
 #: prefs.js:1348
 msgid "★ best-matching playlists at the top of the Add to Playlist page"
