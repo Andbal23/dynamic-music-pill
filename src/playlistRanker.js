@@ -34,30 +34,82 @@ export class PlaylistRanker {
     // api: async (method, path) => json   (same as SpotifyPlaylistMenu._api)
     constructor(api) {
         this._api = api;
-        this._cache = this._load();
+        this._cache = { version: CACHE_VERSION, playlists: {}, history: {} };
+        this._cancellable = new Gio.Cancellable();
+        this._saveChain = Promise.resolve();
+        this._loadPromise = this._load();
         this._building = null;
         this._retryAt = 0;
     }
 
-    _load() {
+    destroy() {
+        if (this._cancellable) {
+            this._cancellable.cancel();
+            this._cancellable = null;
+        }
+    }
+
+    async _load() {
+        const file = Gio.File.new_for_path(CACHE_FILE);
         try {
-            const [ok, contents] = GLib.file_get_contents(CACHE_FILE);
-            if (ok) {
-                const c = JSON.parse(new TextDecoder().decode(contents));
-                if (c.version === CACHE_VERSION) return c;
+            const contents = await new Promise((resolve, reject) => {
+                file.load_contents_async(this._cancellable, (f, res) => {
+                    try {
+                        const [ok, data] = f.load_contents_finish(res);
+                        resolve(ok ? data : null);
+                    } catch (e) {
+                        reject(e);
+                    }
+                });
+            });
+            if (!contents || !this._cancellable || this._cancellable.is_cancelled()) return;
+            const c = JSON.parse(new TextDecoder().decode(contents));
+            if (c && c.version === CACHE_VERSION) {
+                const loadedPlaylists = c.playlists || {};
+                const loadedHistory = c.history || {};
+                for (const [id, idx] of Object.entries(this._cache.playlists))
+                    loadedPlaylists[id] = idx;
+                for (const [artist, counts] of Object.entries(this._cache.history)) {
+                    const target = loadedHistory[artist] || (loadedHistory[artist] = {});
+                    for (const [pid, n] of Object.entries(counts))
+                        target[pid] = (target[pid] || 0) + n;
+                }
+                this._cache = {
+                    version: CACHE_VERSION,
+                    playlists: loadedPlaylists,
+                    history: loadedHistory,
+                };
             }
-        } catch (e) { /* no cache yet */ }
-        return { version: CACHE_VERSION, playlists: {}, history: {} };
+        } catch (e) { /* no cache yet or cancelled */ }
     }
 
     _save() {
-        try {
-            GLib.mkdir_with_parents(CACHE_DIR, 0o700);
-            GLib.file_set_contents_full(CACHE_FILE, JSON.stringify(this._cache),
-                GLib.FileSetContentsFlags.CONSISTENT, 0o600);
-        } catch (e) {
-            console.debug(`[Dynamic Music Pill] playlist index save failed: ${e.message}`);
-        }
+        const bytes = new GLib.Bytes(new TextEncoder().encode(JSON.stringify(this._cache)));
+        this._saveChain = this._saveChain.then(async () => {
+            try {
+                GLib.mkdir_with_parents(CACHE_DIR, 0o700);
+                const file = Gio.File.new_for_path(CACHE_FILE);
+                await new Promise((resolve, reject) => {
+                    file.replace_contents_bytes_async(
+                        bytes,
+                        null,
+                        false,
+                        Gio.FileCreateFlags.PRIVATE | Gio.FileCreateFlags.REPLACE_DESTINATION,
+                        null,
+                        (f, res) => {
+                            try {
+                                f.replace_contents_finish(res);
+                                resolve();
+                            } catch (e) {
+                                reject(e);
+                            }
+                        }
+                    );
+                });
+            } catch (e) {
+                console.debug(`[Dynamic Music Pill] playlist index save failed: ${e.message}`);
+            }
+        });
     }
 
     async _fetchPlaylist(p) {
@@ -85,6 +137,8 @@ export class PlaylistRanker {
         if (this._building) return this._building;
         if (Date.now() < this._retryAt) return;
         this._building = (async () => {
+            await this._loadPromise;
+            if (!this._cancellable || this._cancellable.is_cancelled()) return;
             let changed = false;
             const keep = new Set(playlists.map(p => p.id));
             for (const id of Object.keys(this._cache.playlists)) {

@@ -778,7 +778,7 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
                         fallbackRow.subtitle = this._escapeMarkup(path);
                     }
                 } catch (e) {
-                    console.error(e);
+                    console.debug(`[Dynamic Music Pill Prefs] Fallback art dialog error: ${e.message}`);
                 }
             });
         });
@@ -1392,7 +1392,7 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
         }
         const dashBtn = new Gtk.Button({ label: _('Open Dashboard'), valign: Gtk.Align.CENTER });
         dashBtn.connect('clicked', () => {
-            try { Gio.AppInfo.launch_default_for_uri('https://developer.spotify.com/dashboard', null); } catch (e) { console.error(e); }
+            try { Gio.AppInfo.launch_default_for_uri('https://developer.spotify.com/dashboard', null); } catch (e) { console.debug(`[Dynamic Music Pill Prefs] Spotify dashboard launch error: ${e.message}`); }
         });
         help.add_suffix(dashBtn);
         group.add(help);
@@ -1414,7 +1414,7 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
             delete cfg.refresh_token;
             delete cfg.expires_at;
             delete cfg.scope;
-            try { writeConfig(cfg); } catch (e) { console.error(e); }
+            try { writeConfig(cfg); } catch (e) { console.debug(`[Dynamic Music Pill Prefs] Spotify config save error: ${e.message}`); }
             settings.set_int('spotify-disconnect-request', settings.get_int('spotify-disconnect-request') + 1);
             refreshAccount();
         });
@@ -3011,7 +3011,7 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
                         file.replace_contents_bytes_async(bytes, null, false, Gio.FileCreateFlags.REPLACE_DESTINATION, null, null);
                     }
                 } catch (e) {
-                    console.error(e);
+                    console.debug(`[Dynamic Music Pill Prefs] Export settings error: ${e.message}`);
                 }
             });
         });
@@ -3042,12 +3042,12 @@ export default class DynamicMusicPrefs extends ExtensionPreferences {
                                     updateDetectedPlayers();
                                 }
                             } catch (e) {
-                                console.error(e);
+                                console.debug(`[Dynamic Music Pill Prefs] Import settings parse error: ${e.message}`);
                             }
                         });
                     }
                 } catch (e) {
-                    console.error(e);
+                    console.debug(`[Dynamic Music Pill Prefs] Import settings dialog error: ${e.message}`);
                 }
             });
         });

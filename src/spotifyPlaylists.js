@@ -49,7 +49,14 @@ export class SpotifyPlaylistMenu {
     constructor(controller) {
         this._controller = controller;
         this._session = new Soup.Session({ timeout: 15 });
-        this._config = this._loadConfig();
+        this._config = {};
+        this._configVersion = 0;
+        this._cancellable = new Gio.Cancellable();
+        this._saveChain = Promise.resolve();
+        this._configMonitor = null;
+        this._configMonitorChangedId = 0;
+        this._configReady = this._loadConfigAsync();
+        this._setupConfigMonitor();
         this._playlists = null;
         this._playlistsTime = 0;
         this._userId = null;
@@ -62,12 +69,28 @@ export class SpotifyPlaylistMenu {
         this._ranker = new PlaylistRanker((method, path) => this._api(method, path));
         this._settings = controller._settings;
         // The settings window's "Disconnect" button bumps this key.
-        this._settings?.connectObject('changed::spotify-disconnect-request', () => this._logout(), this);
+        this._settings?.connectObject('changed::spotify-disconnect-request', () => this.logout(), this);
     }
 
     destroy() {
         this._settings?.disconnectObject(this);
         this._settings = null;
+        if (this._configMonitor) {
+            if (this._configMonitorChangedId) {
+                this._configMonitor.disconnect(this._configMonitorChangedId);
+                this._configMonitorChangedId = 0;
+            }
+            this._configMonitor.cancel();
+            this._configMonitor = null;
+        }
+        if (this._cancellable) {
+            this._cancellable.cancel();
+            this._cancellable = null;
+        }
+        if (this._ranker) {
+            this._ranker.destroy();
+            this._ranker = null;
+        }
         this._closeMenu();
         this._stopServer();
         if (this._session) {
@@ -79,20 +102,82 @@ export class SpotifyPlaylistMenu {
 
     // ---------- config ----------
 
-    _loadConfig() {
+    _setupConfigMonitor() {
         try {
-            const [ok, contents] = GLib.file_get_contents(CONFIG_FILE);
-            if (ok) return JSON.parse(new TextDecoder().decode(contents));
+            const file = Gio.File.new_for_path(CONFIG_FILE);
+            this._configMonitor = file.monitor_file(Gio.FileMonitorFlags.NONE, null);
+            this._configMonitorChangedId = this._configMonitor.connect('changed', (_monitor, _f, _other, eventType) => {
+                if (!this._session) return;
+                if (eventType === Gio.FileMonitorEvent.CHANGES_DONE_HINT ||
+                    eventType === Gio.FileMonitorEvent.CREATED ||
+                    eventType === Gio.FileMonitorEvent.DELETED) {
+                    this._loadConfigAsync().catch(() => {});
+                }
+            });
         } catch (e) {
+            this._configMonitor = null;
+        }
+    }
+
+    async _loadConfigAsync() {
+        await this._saveChain;
+        if (!this._session) return this._config;
+        const file = Gio.File.new_for_path(CONFIG_FILE);
+        const startVersion = this._configVersion;
+        try {
+            const contents = await new Promise((resolve, reject) => {
+                file.load_contents_async(this._cancellable, (f, res) => {
+                    try {
+                        const [ok, data] = f.load_contents_finish(res);
+                        resolve(ok ? data : null);
+                    } catch (e) {
+                        reject(e);
+                    }
+                });
+            });
+            if (!this._session || this._configVersion !== startVersion)
+                return this._config;
+            if (contents) {
+                this._config = JSON.parse(new TextDecoder().decode(contents)) || {};
+                return this._config;
+            }
+        } catch (e) {
+            if (e instanceof GLib.Error && e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED))
+                return this._config;
             // missing or invalid file
         }
-        return {};
+        if (this._session && this._configVersion === startVersion)
+            this._config = {};
+        return this._config;
     }
 
     _saveConfig() {
-        GLib.mkdir_with_parents(CONFIG_DIR, 0o700);
-        GLib.file_set_contents_full(CONFIG_FILE, JSON.stringify(this._config, null, 2),
-            GLib.FileSetContentsFlags.CONSISTENT, 0o600);
+        const bytes = new GLib.Bytes(new TextEncoder().encode(JSON.stringify(this._config, null, 2)));
+        this._saveChain = this._saveChain.then(async () => {
+            try {
+                GLib.mkdir_with_parents(CONFIG_DIR, 0o700);
+                const file = Gio.File.new_for_path(CONFIG_FILE);
+                await new Promise((resolve, reject) => {
+                    file.replace_contents_bytes_async(
+                        bytes,
+                        null,
+                        false,
+                        Gio.FileCreateFlags.PRIVATE | Gio.FileCreateFlags.REPLACE_DESTINATION,
+                        null,
+                        (f, res) => {
+                            try {
+                                f.replace_contents_finish(res);
+                                resolve();
+                            } catch (e) {
+                                reject(e);
+                            }
+                        }
+                    );
+                });
+            } catch (e) {
+                console.debug(`[Dynamic Music Pill] Spotify config save failed: ${e.message}`);
+            }
+        });
     }
 
     // ---------- current track ----------
@@ -155,10 +240,12 @@ export class SpotifyPlaylistMenu {
         this._config.expires_at = Date.now() + (json.expires_in - 60) * 1000;
         if (json.refresh_token) this._config.refresh_token = json.refresh_token;
         if (json.scope) this._config.scope = json.scope;
+        this._configVersion++;
         this._saveConfig();
     }
 
     async _accessToken() {
+        await this._configReady;
         if (this._config.access_token && Date.now() < (this._config.expires_at || 0))
             return this._config.access_token;
         if (!this._config.refresh_token) throw new Error('NOT_LOGGED_IN');
@@ -175,6 +262,7 @@ export class SpotifyPlaylistMenu {
             if (e.code !== 'invalid_grant') throw e;
             delete this._config.refresh_token;
             delete this._config.access_token;
+            this._configVersion++;
             this._saveConfig();
             throw new Error('NOT_LOGGED_IN');
         }
@@ -225,8 +313,11 @@ export class SpotifyPlaylistMenu {
 
     // ---------- login (OAuth PKCE via loopback) ----------
 
-    _startLogin() {
-        if (!this._config.client_id) this._config = this._loadConfig(); // may have been set in Settings
+    async _startLogin() {
+        await this._configReady;
+        if (!this._session) return;
+        if (!this._config.client_id) await this._loadConfigAsync(); // may have been set in Settings
+        if (!this._session) return;
         if (!this._config.client_id) {
             Main.notify('Add to playlist', "Spotify isn't set up yet. Follow \"How to connect Spotify\" in Settings → Spotify.");
             try { this._controller?.openSettings(); } catch (e) { /* settings window unavailable */ }
@@ -320,13 +411,17 @@ export class SpotifyPlaylistMenu {
         }
     }
 
-    _logout() {
+    async _logout() {
+        await this._configReady;
+        if (!this._session) return;
         const wasLoggedIn = !!this._config.refresh_token;
         // Re-read first: the settings window may have just changed the Client ID.
-        this._config = this._loadConfig();
+        await this._loadConfigAsync();
+        if (!this._session) return;
         delete this._config.access_token;
         delete this._config.refresh_token;
         delete this._config.expires_at;
+        this._configVersion++;
         if (this._config.client_id || Object.keys(this._config).length) this._saveConfig();
         this._userId = null;
         this._playlists = null;
@@ -338,7 +433,6 @@ export class SpotifyPlaylistMenu {
 
     // 'no_client' | 'logged_out' | 'ok'
     get state() {
-        if (!this._config.client_id) this._config = this._loadConfig(); // may have been set in Settings
         if (!this._config.client_id) return 'no_client';
         if (!this._config.refresh_token) return 'logged_out';
         // New features need new permissions: ask to reconnect once if the saved login lacks any.
@@ -352,11 +446,15 @@ export class SpotifyPlaylistMenu {
     }
 
     startLogin() {
-        this._startLogin();
+        this._startLogin().catch(e => {
+            console.debug(`[Dynamic Music Pill] Spotify login start failed: ${e.message}`);
+        });
     }
 
     logout() {
-        this._logout();
+        this._logout().catch(e => {
+            console.debug(`[Dynamic Music Pill] Spotify logout failed: ${e.message}`);
+        });
     }
 
     // Resolves to the list of playlists the user can add to. Rejects with Error('NOT_LOGGED_IN') when needed.
@@ -396,9 +494,12 @@ export class SpotifyPlaylistMenu {
 
     // Names of your playlists (plus "Liked Songs") that already contain the track. [] if unknown.
     async playlistsContaining(track) {
-        if (!track?.uri || !this._config.refresh_token) return [];
+        await this._configReady;
+        if (!this._session || !this._ranker || !track?.uri || !this._config.refresh_token) return [];
         const playlists = await this._getPlaylists();
+        if (!this._session || !this._ranker) return [];
         await this._ranker.refresh(playlists);
+        if (!this._session || !this._ranker) return [];
         const { alreadyIn } = this._ranker.rank(playlists, track, track.uri);
         const names = playlists.filter(p => alreadyIn.has(p.id)).map(p => p.name || 'Untitled');
         try {
@@ -411,7 +512,11 @@ export class SpotifyPlaylistMenu {
     // Resolves to { suggestions: [{playlist, reason}], alreadyIn: Set<playlistId>, liked: bool } for the track.
     async suggest(track, playlists = null) {
         playlists = playlists || await this._getPlaylists();
+        if (!this._session || !this._ranker)
+            return { suggestions: [], alreadyIn: new Set(), liked: false };
         await this._ranker.refresh(playlists);
+        if (!this._session || !this._ranker)
+            return { suggestions: [], alreadyIn: new Set(), liked: false };
         const result = this._ranker.rank(playlists, track, track.uri);
         if (this._settings && !this._settings.get_boolean('enable-playlist-suggestions'))
             result.suggestions = [];
@@ -435,11 +540,11 @@ export class SpotifyPlaylistMenu {
                 return 'Added to Liked Songs';
             }
             await this._api('POST', `/playlists/${target.id}/items`, { uris: [t.uri] });
-            this._ranker.recordPick(track, target.id, t.uri);
+            this._ranker?.recordPick(track, target.id, t.uri);
             return `Added to ${target.name}${t.matched ? ` (matched: ${t.title} — ${t.artist})` : ''}`;
         } catch (e) {
             if (e.message === 'NOT_LOGGED_IN') {
-                this._startLogin();
+                this.startLogin();
                 throw new Error('Log in to Spotify in your browser, then try again');
             }
             throw e;
@@ -543,7 +648,7 @@ export class SpotifyPlaylistMenu {
 
         const state = this.state;
         if (state !== 'ok') {
-            menu.addAction(state === 'no_client' ? 'Set up Spotify…' : 'Connect Spotify…', () => this._startLogin());
+            menu.addAction(state === 'no_client' ? 'Set up Spotify…' : 'Connect Spotify…', () => this.startLogin());
         } else if (track) {
             menu.addMenuItem(this._playlistRow(menu, 'Liked Songs', 'emblem-favorite-symbolic', 'liked', track));
 
@@ -595,7 +700,7 @@ export class SpotifyPlaylistMenu {
                 if (e.message === 'NOT_LOGGED_IN') {
                     loading.label.text = 'Login expired — click to reconnect';
                     loading.reactive = true;
-                    loading.connect('activate', () => this._startLogin());
+                    loading.connect('activate', () => this.startLogin());
                 } else {
                     loading.label.text = e.message;
                 }
@@ -604,7 +709,7 @@ export class SpotifyPlaylistMenu {
 
         menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
         menu.addAction('Open player', () => this._controller?.toggleMenu());
-        if (state === 'ok') menu.addAction('Disconnect Spotify', () => this._logout());
+        if (state === 'ok') menu.addAction('Disconnect Spotify', () => this.logout());
 
         menu.open(true);
     }
